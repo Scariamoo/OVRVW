@@ -306,9 +306,9 @@ button{font:inherit;color:inherit}
 <main class="wrap">
   <div class="games" id="games"></div>
 </main>
-<!-- Home: best bets (Top Bets block, refreshed by the build script) + yesterday's result. Shown only on Home. -->
+<!-- Top Bets tab (block refreshed by the build script) + yesterday's result. Home shows a short preview of these 5. -->
 <div class="wrap hb" id="t5w" hidden>
-<div class="h2s"><h2>Best bets</h2><button data-goto="res">Pick record ›</button></div>
+<div class="h2s"><h2>Top Bets</h2><button data-goto="res">Pick record ›</button></div>
 <p class="hsub" style="margin:4px 2px 0">Our analysis of five spots worth a look, to weigh against your own read. OVRVW is not a pick service: these are not betting advice, and every one is logged and graded on Results.</p>
 <details class="t5" open>
   <summary><h2>Five spots worth a look</h2><span>Written 10:00 AM ET<br>Model check 10:00 AM ET (NHL v1.1)</span></summary>
@@ -1000,8 +1000,12 @@ function renderHome() {
       <p class="hsub" style="margin:0 2px">NHL model v1.1, blended 25% with 75% of the market. Unvalidated test.</p>
       <div class="lst">${ANA.nhl.map(g => { const v = verdict(g); return `<button class="lr" data-open="nhl|g-nhl-${esc(g.a)}-${esc(g.h)}|model"><span><b>${esc(g.a)} at ${esc(g.h)}</b><small>${esc(g.time)} ET · best side ${esc(v.side)} ${esc(v.price)} · model ${pc0(g.raw[1])} ${esc(g.h)}, market ${pc0(g.k[1])}</small></span><span class="r"><b class="${v.ev >= EV_LEAN ? "pos" : v.ev < 0 ? "neg" : ""}">${evTxt(v.ev)}</b><small>${v.lvl === "pass" ? "no edge" : VLAB[v.lvl]}</small></span></button>`; }).join("")}</div>
       <p class="osrc" style="margin:0 2px">Expected return per $1 at the DraftKings price. NBA, NFL, MLB and MMA models are still in the lab.</p>
+      <div class="h2s"><h2>Top Bets</h2><button data-goto="bets">Open Top Bets ›</button></div>
+      <p class="hsub" style="margin:0 2px">Five spots worth a look, as analysis to weigh against your own read. Not betting advice.</p>
+      <div class="lst">${[...document.querySelectorAll("#t5w .t5 li")].map((li, i) => { const bt = li.querySelector(".bet"), gm = li.querySelector(".gm"), cf = li.querySelector(".conf");
+        return `<button class="lr" data-goto="bets"><span><b>${i + 1}. ${esc(bt ? bt.textContent : "")}</b><small>${esc(gm ? gm.textContent.split(" · Price")[0] : "")}${cf && /onflict/.test(cf.textContent) ? " · conflicts with our model" : ""}</small></span><span class="r"><small>details ›</small></span></button>`; }).join("") || `<div class="none">No Top Bets posted today.</div>`}</div>
+      <button class="ystd" data-goto="res" style="margin:4px 0 0">${ystdHTML()}</button>
     </div></div>`;
-  $("ystd").innerHTML = ystdHTML(); $("ystd").hidden = !$("ystd").innerHTML;
 }
 function renderProps() {
   const R = propRows().filter(p => pf === "all" || !p.star).sort((a, b) => (b.side ? 1 : 0) - (a.side ? 1 : 0) || b.str - a.str);
@@ -1047,8 +1051,8 @@ function openTarget(dest, id, panel) {
   if (!(id && revealRow(id, panel))) window.scrollTo({top:0});
 }
 
-const ORDER = ["home","props","nhl","nba","nfl","mma","mlb","res","ana"];
-const ALIAS = {top:"home", bets:"home"};
+const ORDER = ["home","bets","props","nhl","nba","nfl","mma","mlb","res","ana"];
+const ALIAS = {top:"home"};
 let league = "home", filter = "all", q = "";
 try { filter = localStorage.getItem("inj-filter") || "all"; } catch(e) {}
 const fromHash = () => { let h = location.hash.slice(1); h = ALIAS[h] || h; return ORDER.includes(h) ? h : null; };
@@ -1177,7 +1181,7 @@ function render(){
   $("when").textContent = L.label + " · " + L.when;
   $("upd").textContent = L.upd || DATA.updated;
   const all = players(L), cnt = s => all.filter(p => p.s === s).length;
-  $("t5w").hidden = !L.home;
+  $("t5w").hidden = !L.bets; $("ystd").innerHTML = ystdHTML(); $("ystd").hidden = !$("ystd").innerHTML;
   $("games").classList.toggle("rows", !!(L.games || L.mma));
   $("tally").textContent = (L.off||L.res||L.top||L.mma||L.ana||L.bets||L.home||L.props) ? "" : `${L.games.length} games · ${cnt("out")} out · ${cnt("doubtful")} doubtful · ${cnt("questionable")} questionable`;
   $("bar").hidden = !L.games; $("jump").hidden = !L.mma; $("alerts").innerHTML = ""; $("exp").innerHTML = "";
