@@ -60,7 +60,7 @@ button{font:inherit;color:inherit}
 <header class="top">
   <div class="wrap">
     <div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="OVRVW logo"><rect x="1" y="1" width="62" height="62" rx="15" fill="#0D0F11" stroke="#2E333B" stroke-width="1.5"/><g fill="none" stroke="#35C794" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="27" rx="21" ry="9"/><ellipse cx="32" cy="27" rx="14" ry="5.6"/><path d="M11 27V35A21 9 0 0 0 53 35V27"/><path stroke-width="1.8" d="M12.3 30.1V38.1M17.2 33.4V41.4M24.8 35.5V43.5M32.0 36.0V44.0M39.2 35.5V43.5M46.8 33.4V41.4M51.7 30.1V38.1"/></g><g fill="#478FF5"><rect x="26.2" y="27.2" width="3" height="3.2" rx=".6"/><rect x="30.5" y="24.8" width="3" height="5.6" rx=".6"/><rect x="34.8" y="22.2" width="3" height="8.2" rx=".6"/></g></svg><div class="lk"><span class="wm">OVRVW</span><span class="ds">Sports Intelligence</span></div></div>
-    <h1>Today's <span>game</span> board</h1>
+    <h1 class="sr">OVRVW · Sports Intelligence</h1>
     <div class="meta">
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
@@ -90,33 +90,7 @@ button{font:inherit;color:inherit}
 .t5 .mcn{padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);margin:0}
 .t5 .conf{display:inline-block;margin-top:8px;font:700 12px Inter,system-ui,sans-serif;padding:4px 8px;border-radius:6px;background:var(--panel2);color:var(--mute)}
 </style>
-<!-- Top Bets tab: shown only when the Top Bets tab is selected, never above the sport tabs -->
-<div class="wrap" id="t5w" hidden>
-<details class="t5" open>
-  <summary><h2>Claude's 5 most intriguing bets</h2><span>Written 10:00 AM ET<br>Model check 10:00 AM ET (NHL v1.1)</span></summary>
-  <p class="disc">Analysis to compare against your own, not betting advice. Built from the injuries, line moves, goalies and expert picks on this board. Every price shows its book and when it was taken. Written in the morning so the 1 PM hockey game is still ahead; NBA injury news can change before tip-off, so re-check statuses. No betting splits could be read today.</p>
-  <ol>
-    <li><div class="bet">Cowboys +6.5 (-108) at Seahawks</div><div class="gm">NFL · Mon 8:15 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
-      <div class="why"><b>The case:</b> The line has moved 2 points toward Seattle since DraftKings opened -4.5, so you now get the better number. Seattle is missing two offensive line starters (right tackle Abraham Lucas, guard Anthony Bradford) and defensive tackle Jarran Reed, and Dallas has 11 days of rest. Covers' Jason Logan also leans Dallas +6.5. <b>Against it:</b> Dallas is without tight end Jake Ferguson and returner KaVontae Turpin, Seattle at home on Monday night is a tough spot, and +6.5 sits just under the key number of 7.</div>
-      <span class="conf">Pick: Cowboys +6.5 · no NFL model in the app yet</span></li>
-    <li><div class="bet">Bulls -3.5 (-108) vs Nets</div><div class="gm">NBA · 8:00 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
-      <div class="why"><b>The case:</b> The market moved toward Chicago (from -2.5 and -138 to -3.5 and -155) even though ESPN lists Norman Powell out, which suggests the move is about Brooklyn: the Nets are without Moritz Wagner and Nolan Traore, and Egor Demin is day-to-day. Dimers' model has Chicago at 64% to win. <b>Against it:</b> Both teams are 8-13 or worse, and if Powell is cleared late the number moves again; you may already have missed the best price.</div>
-      <span class="conf">Pick: Bulls -3.5 · no NBA model in the app yet</span></li>
-    <li><div class="bet">Heat–Pacers Under 236.5 (-110)</div><div class="gm">NBA · 7:00 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
-      <div class="why"><b>The case:</b> Two separate sources lean under: Dimers' model (52% at 236.5) and TheRx (Under 237.5). Miami has gone under in 7 of 10 road games, Indiana averages 104.9 at home, and Giannis Antetokounmpo is questionable with a toe injury; if he sits, Miami's best scorer is out. DraftKings already dropped it a point from 237.5. <b>Against it:</b> Their first meeting went 145-125, both teams' recent games ran high, and a Giannis return would push this up.</div>
-      <span class="conf">Pick: Under 236.5 · no NBA model in the app yet</span></li>
-    <li><div class="bet">Hornets +6.5 (-116) at Raptors</div><div class="gm">NBA · 7:30 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
-      <div class="why"><b>The case:</b> Toronto is without Kawhi Leonard, RJ Barrett and Trayce Jackson-Davis, yet the spread hasn't moved off its -6.5 opener. A short-handed 8-13 team laying more than six points is a lot. <b>Against it:</b> Charlotte is 5-15, Kon Knueppel is out and Coby White is day-to-day with a sore back; the moneyline moved to Toronto (-212 to -237), so the market still likes the Raptors, and the price is a little worse than standard (-116).</div>
-      <span class="conf">Pick: Hornets +6.5 · no NBA model in the app yet</span></li>
-    <li><div class="bet">Avalanche–Islanders Under 6.5 (-125)</div><div class="gm">NHL · 1:00 PM ET · Price: DraftKings via ESPN, read Mon ~9:45 AM ET</div>
-      <div class="why"><b>The case:</b> Colorado is without Nathan MacKinnon and Mackenzie Blackwood, the Islanders without Ryan Pulock, and Ilya Sorokin (+12 goals saved above expected, best on today's board) is likely in net. Our model projects 5.8 goals, and Dimers' model also names the under its best bet. This is the one NHL total where everything points the same way. <b>Against it:</b> The price. At -125 the under needs 56% to break even, and the blend of our model and the market has it at 55%.</div>
-      <span class="conf">Pick: Under 6.5 · <b>Conflicts with our model</b></span>
-      <div class="mc"><b>Model check (NHL v1.1 total, testing):</b> at -125 this needs the under to hit <b>56%</b> of the time to break even. Our model alone has <b>59%</b>, the market about 53%, and the blend <b>55%</b>, an expected return of about <b>-2%</b>. The model's verdict on this total is stay away; this pick goes against it on purpose because the injuries and the goalie point the same way, and it is logged as an override.</div></li>
-  </ol>
-  <p class="mcn">Model check (NHL only, v1.1): all four NHL games are stay-aways today, on the moneyline and the total. The one NHL pick above (Under 6.5) conflicts with the model at its price and is logged as an override, so the record will show whether overriding was right. The NFL and NBA picks have no model check because those models are still in the lab.</p>
-</details>
 
-</div>
 
 <style>
 .lnote{color:var(--mute);font-size:15px;margin:16px 0 0}
@@ -125,7 +99,7 @@ button{font:inherit;color:inherit}
 .jump a small{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--mute)}
 </style>
 <div class="wrap">
-  <p class="lnote" id="lnote"></p>
+  <div class="lnote" id="lnote"></div>
   <div id="alerts"></div>
   <nav class="jump" id="jump" aria-label="Jump to game"></nav>
 </div>
@@ -332,6 +306,37 @@ button{font:inherit;color:inherit}
 <main class="wrap">
   <div class="games" id="games"></div>
 </main>
+<!-- Home: best bets (Top Bets block, refreshed by the build script) + yesterday's result. Shown only on Home. -->
+<div class="wrap hb" id="t5w" hidden>
+<div class="h2s"><h2>Best bets</h2><button data-goto="res">Pick record ›</button></div>
+<p class="hsub" style="margin:4px 2px 0">Our analysis of five spots worth a look, to weigh against your own read. OVRVW is not a pick service: these are not betting advice, and every one is logged and graded on Results.</p>
+<details class="t5" open>
+  <summary><h2>Five spots worth a look</h2><span>Written 10:00 AM ET<br>Model check 10:00 AM ET (NHL v1.1)</span></summary>
+  <p class="disc">Analysis to compare against your own, not betting advice. Built from the injuries, line moves, goalies and expert picks on this board. Every price shows its book and when it was taken. Written in the morning so the 1 PM hockey game is still ahead; NBA injury news can change before tip-off, so re-check statuses. No betting splits could be read today.</p>
+  <ol>
+    <li><div class="bet">Cowboys +6.5 (-108) at Seahawks</div><div class="gm">NFL · Mon 8:15 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
+      <div class="why"><b>The case:</b> The line has moved 2 points toward Seattle since DraftKings opened -4.5, so you now get the better number. Seattle is missing two offensive line starters (right tackle Abraham Lucas, guard Anthony Bradford) and defensive tackle Jarran Reed, and Dallas has 11 days of rest. Covers' Jason Logan also leans Dallas +6.5. <b>Against it:</b> Dallas is without tight end Jake Ferguson and returner KaVontae Turpin, Seattle at home on Monday night is a tough spot, and +6.5 sits just under the key number of 7.</div>
+      <span class="conf">Pick: Cowboys +6.5 · no NFL model in the app yet</span></li>
+    <li><div class="bet">Bulls -3.5 (-108) vs Nets</div><div class="gm">NBA · 8:00 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
+      <div class="why"><b>The case:</b> The market moved toward Chicago (from -2.5 and -138 to -3.5 and -155) even though ESPN lists Norman Powell out, which suggests the move is about Brooklyn: the Nets are without Moritz Wagner and Nolan Traore, and Egor Demin is day-to-day. Dimers' model has Chicago at 64% to win. <b>Against it:</b> Both teams are 8-13 or worse, and if Powell is cleared late the number moves again; you may already have missed the best price.</div>
+      <span class="conf">Pick: Bulls -3.5 · no NBA model in the app yet</span></li>
+    <li><div class="bet">Heat–Pacers Under 236.5 (-110)</div><div class="gm">NBA · 7:00 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
+      <div class="why"><b>The case:</b> Two separate sources lean under: Dimers' model (52% at 236.5) and TheRx (Under 237.5). Miami has gone under in 7 of 10 road games, Indiana averages 104.9 at home, and Giannis Antetokounmpo is questionable with a toe injury; if he sits, Miami's best scorer is out. DraftKings already dropped it a point from 237.5. <b>Against it:</b> Their first meeting went 145-125, both teams' recent games ran high, and a Giannis return would push this up.</div>
+      <span class="conf">Pick: Under 236.5 · no NBA model in the app yet</span></li>
+    <li><div class="bet">Hornets +6.5 (-116) at Raptors</div><div class="gm">NBA · 7:30 PM ET · Price: DraftKings via ESPN (copy Mon 7:51 AM ET)</div>
+      <div class="why"><b>The case:</b> Toronto is without Kawhi Leonard, RJ Barrett and Trayce Jackson-Davis, yet the spread hasn't moved off its -6.5 opener. A short-handed 8-13 team laying more than six points is a lot. <b>Against it:</b> Charlotte is 5-15, Kon Knueppel is out and Coby White is day-to-day with a sore back; the moneyline moved to Toronto (-212 to -237), so the market still likes the Raptors, and the price is a little worse than standard (-116).</div>
+      <span class="conf">Pick: Hornets +6.5 · no NBA model in the app yet</span></li>
+    <li><div class="bet">Avalanche–Islanders Under 6.5 (-125)</div><div class="gm">NHL · 1:00 PM ET · Price: DraftKings via ESPN, read Mon ~9:45 AM ET</div>
+      <div class="why"><b>The case:</b> Colorado is without Nathan MacKinnon and Mackenzie Blackwood, the Islanders without Ryan Pulock, and Ilya Sorokin (+12 goals saved above expected, best on today's board) is likely in net. Our model projects 5.8 goals, and Dimers' model also names the under its best bet. This is the one NHL total where everything points the same way. <b>Against it:</b> The price. At -125 the under needs 56% to break even, and the blend of our model and the market has it at 55%.</div>
+      <span class="conf">Pick: Under 6.5 · <b>Conflicts with our model</b></span>
+      <div class="mc"><b>Model check (NHL v1.1 total, testing):</b> at -125 this needs the under to hit <b>56%</b> of the time to break even. Our model alone has <b>59%</b>, the market about 53%, and the blend <b>55%</b>, an expected return of about <b>-2%</b>. The model's verdict on this total is stay away; this pick goes against it on purpose because the injuries and the goalie point the same way, and it is logged as an override.</div></li>
+  </ol>
+  <p class="mcn">Model check (NHL only, v1.1): all four NHL games are stay-aways today, on the moneyline and the total. The one NHL pick above (Under 6.5) conflicts with the model at its price and is logged as an override, so the record will show whether overriding was right. The NFL and NBA picks have no model check because those models are still in the lab.</p>
+</details>
+
+<button class="ystd" id="ystd" data-goto="res" hidden></button>
+<p class="disc2">Information only, not betting advice.</p>
+</div>
 
 <style>
 .ref{margin:14px 0 30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -343,6 +348,110 @@ button{font:inherit;color:inherit}
 .key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:14px}
 .key span{display:inline-flex;gap:6px;align-items:center}
 .key i{width:10px;height:10px;border-radius:2px;background:var(--c)}
+</style>
+<style>
+/* ===== OVRVW v2 layout (Dec 7): Home + Props + collapsed game rows ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{padding:16px 0 10px}
+.brand{margin-bottom:6px}
+.meta{margin-top:4px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:12px;padding:5px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-height:44px;padding:0 14px;white-space:nowrap}
+@media(max-width:760px){.tabs{grid-template-columns:none}.tab{flex:none}}
+.hm{display:grid;gap:18px;padding:4px 0 4px}
+@media(min-width:1000px){.hm{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}}
+.hm-col{display:grid;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.tile b{display:block;font:800 22px/1.1 Inter,system-ui,sans-serif}
+.tile span{font-size:12px;color:var(--mute);line-height:1.25;display:block}
+@media(max-width:420px){.tile b{font-size:18px}.tile span{font-size:11px}.tiles{gap:6px}.tile{padding:6px 8px}}
+.kick{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.14em;color:var(--acc);text-transform:uppercase;margin:4px 2px -8px}
+.hsec{margin:0 2px;font-size:clamp(24px,4vw,30px);line-height:1.1}
+.hsub{margin:-6px 2px 0;font-size:14px;color:var(--mute)}
+.h2s{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:10px 2px -4px}
+.h2s h2{margin:0;font-size:21px}
+.h2s button{border:0;background:none;color:var(--acc);font-weight:600;font-size:14px;min-height:40px;cursor:pointer}
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.fchips::-webkit-scrollbar{display:none}
+.fc{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#C9CFD6;font-weight:600;font-size:14px;cursor:pointer}
+.fc[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0D0F11}
+.fc small{opacity:.7;font-weight:500;margin-left:3px}
+.fd{display:grid;gap:10px}
+.mi{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;color:inherit}
+.mi:hover{border-color:#3D444E}
+.mi .k{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--mute)}
+.mi .k i{font-style:normal;padding:2px 7px;border-radius:5px;background:var(--c);color:#0D0F11}
+.mi .t{font:700 17px/1.3 Inter,system-ui,sans-serif;margin-top:6px}
+.mi .mvl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mi .mvl span{font-size:14px;background:var(--panel2);border-radius:8px;padding:5px 10px}
+.mi .mvl span b{color:var(--ink)}
+.mi .d{font-size:14px;color:#C9CFD6;margin-top:6px;line-height:1.45}
+@media(max-width:700px){.mi.cl .d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+.more{min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--acc);font-weight:600;cursor:pointer}
+.mi .f{font-size:12px;color:var(--mute);margin-top:6px}
+.mi .f .op{color:var(--acc);font-weight:600}
+.fnote{font-size:13px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:10px 12px}
+.lst{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.lr{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;text-align:left;font-size:14px;cursor:pointer}
+.lr:last-child{border-bottom:0}
+.lr small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.lr .r{text-align:right;flex:none}
+.lr .r b{display:block}
+.pos{color:var(--acc)}.neg{color:var(--out)}.amb{color:var(--q)}
+.hb{margin-top:6px}
+.hb .t5{margin-top:8px}
+.ystd{display:block;width:100%;text-align:left;margin:14px 0 4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:inherit;font-size:14px;cursor:pointer}
+.ystd b{font-size:16px}
+.ystd span{color:var(--mute)}
+.disc2{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 18px}
+/* game rows */
+.games{gap:10px}
+.gr .grow{display:block;width:100%;background:none;border:0;color:inherit;text-align:left;padding:10px 14px 12px;cursor:pointer}
+.gr[data-open] {border-color:var(--acc)}
+.grt{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.grt .chev{color:var(--acc);font-weight:600;flex:none}
+.grg{display:grid;grid-template-columns:minmax(0,1fr) 92px 74px 54px;gap:3px 8px;align-items:baseline;font-size:15px}
+.grg .hd{font-size:11px;color:var(--mute);letter-spacing:.04em}
+.grg .r{text-align:right}
+.grg .tmn{font:800 18px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grg .tmn small{font:500 12px Inter,system-ui,sans-serif;color:var(--mute);margin-left:5px}
+.grg .px{color:var(--mute);font-size:12px;margin-left:3px}
+.grg>*{white-space:nowrap}
+@media(max-width:480px){.grg{grid-template-columns:minmax(0,1fr) 92px 92px 50px;gap:3px 6px}.grg .tmn small{display:none}}
+@media(min-width:700px){.grg{grid-template-columns:minmax(0,1fr) 130px 120px 80px}}
+@media(max-width:360px){.grg{grid-template-columns:minmax(0,1fr) 84px 84px 46px;font-size:14px}}
+.gbody{border-top:1px solid var(--line)}
+.gtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 10px;background:var(--panel2)}
+.gtabs::-webkit-scrollbar{display:none}
+.gt{flex:none;min-height:38px;padding:0 12px;border-radius:8px;border:0;background:transparent;color:#C9CFD6;font-weight:600;font-size:14px;cursor:pointer}
+.gt[aria-selected=true]{background:var(--acc);color:#0D0F11}
+.gp .sh:first-child{padding-top:12px}
+.gp .odds,.gp .blk{border-bottom:0}
+.mvp{padding:10px 16px 14px}
+.mvp .why{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--panel2);font-size:14px;color:#d5d8de}
+.mvp .why b{display:block;color:var(--ink);margin-bottom:2px}
+.nosp{margin-top:10px;font-size:13px;color:var(--mute)}
+/* props tab */
+.ptb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.ptb th{font:600 11px Inter,system-ui,sans-serif;color:var(--mute);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);letter-spacing:.03em}
+.ptb th:first-child,.ptb td:first-child{text-align:left;padding-left:0}
+.ptb td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}
+.ptb tr[data-open]{cursor:pointer}
+.ptb tr[data-open]:hover td{background:rgba(255,255,255,.02)}
+.ptb td small{display:block;color:var(--mute);font-size:12px}
+.lab{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:#C9CFD6}
+.fgh.gr .grg{grid-template-columns:minmax(0,1fr) 80px}
+</style>
+<style>
+.bar .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.bar .chip{flex:none;min-height:36px;font-size:14px}
+.bar .srch{flex:0 0 190px;min-height:36px}
+.lnd{margin:12px 0 0;color:var(--mute);font-size:14px}
+.lnd summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px}
+.lnd p{margin:4px 0 0}
 </style>
 <section class="wrap">
   <div class="ref">
@@ -374,6 +483,8 @@ const DATA = {
 
     top: { label:"Top News", when:"All sports · Mon, Dec 7", top:true, upd:"news 10:00 AM ET · lines DraftKings via ESPN, read ~9:45 AM ET", note:"Breaking injury and lineup news first, then every line that has moved past the major-move threshold since it opened. Tap any item to open its game." },
     bets: { label:"Top Bets", when:"Claude's 5 most intriguing bets · Mon, Dec 7", bets:true, upd:"picks and model check 10:00 AM ET", note:"" },
+    home: { label:"Home", home:true, note:"" },
+    props: { label:"Props", props:true, note:"" },
     ana: { label:"Analytics", when:"NHL model v1.1 vs market (test) · Mon, Dec 7", ana:true, upd:"model run 9:50 AM ET with DraftKings prices read ~9:45 AM ET · verdicts logged 9:57 AM ET", note:"" },
     mlb: { label:"MLB", when:"Offseason", off:true, note:"" },
     mma: { label:"MMA", when:"No UFC card today · next card Sat, Dec 12", mma:true, upd:"results added Sat, Dec 5, 6:30 PM ET; next card not rechecked today", note:"No UFC event today. Saturday's Riyadh card is shown with results; its expert picks are graded in the Pick record. The next card (UFC 335, Sat, Dec 12) is below; it was not rechecked this morning." },
@@ -493,7 +604,7 @@ EXPERTS.mma = [["Sean Zerillo, Action Network","Model-based fight picks with a s
 const MST = {res:{l:"Result",c:"var(--ok)"}, wd:{l:"Withdrawn",c:"var(--out)"}, off:{l:"Bout off",c:"var(--out)"}, sn:{l:"Short notice",c:"var(--dbt)"}, lay:{l:"Long layoff",c:"var(--q)"}, wt:{l:"Weight change",c:"var(--q)"}};
 
 // Top News: curated breaking items. go = [tab, element id] to open.
-const TOP = {"gaps": "Moves are measured only within one book: every NBA, NHL and NFL line today is DraftKings' own opener against its current line (via ESPN). MLB is in the offseason; no UFC card today.", "news": [{"lg": "nhl", "hot": true, "h": "Our NHL model switches to v1.1 today: all four games say stay away", "d": "The new model blends 25% our numbers with 75% the market price, because backtests showed the market is at least as accurate as our model. It needs +5% expected return to call a pick. Today nothing clears +3% on the moneyline or the total, so every game gets 'No edge: stay away', and each verdict is still logged and graded. Totals are shown as testing, and player shots on goal are now tracked on each game.", "when": "Today", "src": "OVRVW model lab", "u": "", "go": ["ana", "t-ana"]}, {"lg": "nhl", "hot": true, "h": "Lightning total drops from 6.5 to 5.5 with Hedman, Hagel and Cernak on IR", "d": "DraftKings opened Columbus–Tampa Bay at 6.5 and now has 5.5 (over -130). Tampa Bay also moved from -162 to -148. ESPN lists Hedman, Hagel and Cernak on injured reserve with a return around today, and Kucherov, Cirelli and O'Reilly as day-to-day, so check Tampa Bay's lineup at the morning skate. Our model, which can't see these absences, has the over at 54% on the blend: no edge either way at these prices.", "when": "Today · 7:00 PM ET", "src": "ESPN", "u": "https://www.espn.com/nhl/injuries/_/platform", "go": ["nhl", "g-nhl-CBJ-TB"]}, {"lg": "nfl", "hot": true, "h": "Seahawks move from -4.5 to -6.5 for Monday night; total up 3", "d": "DraftKings opened Seattle -4.5 and 48.5 and now has -6.5 and 51.5. Dallas is without tight end Jake Ferguson and returner KaVontae Turpin; Seattle is without right tackle Abraham Lucas, guard Anthony Bradford and defensive tackle Jarran Reed. Cooper Kupp has no game status and is expected to play.", "when": "Sat report · tonight 8:15 PM ET", "src": "Seahawks.com", "u": "https://www.seahawks.com/news/week-13-injury-report-seahawks-vs-cowboys", "go": ["nfl", "g-nfl-DAL-SEA"]}, {"lg": "nba", "hot": true, "h": "Giannis questionable for Miami at Indiana (toe)", "d": "Antetokounmpo is questionable with left toe soreness on the NBA's 3:45 AM report (per TheRx). DraftKings has Indiana -1.5 and moved the moneyline from Miami -104 to +101. Two of the expert picks on this game depend on his status.", "when": "Mon 3:45 AM report · 7:00 PM ET", "src": "TheRx", "u": "https://www.therx.com/nba/heat-pacers-betting-odds-dec-7-2026/56840/", "go": ["nba", "g-nba-MIA-IND"]}, {"lg": "nba", "h": "Curry a game-time decision; Warriors total up 3", "d": "Stephen Curry has missed nine games with a torn oblique. Steve Kerr calls him a game-time decision with about a 30-minute cap if he plays; ESPN still lists him out. DraftKings moved the total from 228.5 to 231.5 and Golden State from -143 to -155.", "when": "Today · 8:00 PM ET", "src": "Bettors Insider", "u": "https://bettorsinsider.com/nba/2026/12/07/warriors-vs-pelicans-prediction-curry-returns-to-new-orleans", "go": ["nba", "g-nba-GS-NO"]}, {"lg": "nba", "h": "Raptors without Leonard and Barrett; still -6.5 against Charlotte", "d": "Kawhi Leonard (knee) and RJ Barrett (hamstring) are out, along with Trayce Jackson-Davis. The spread hasn't moved from -6.5, but the moneyline went from -212 to -237.", "when": "Today · 7:30 PM ET", "src": "ESPN", "u": "https://www.espn.com/nba/injuries", "go": ["nba", "g-nba-CHA-TOR"]}, {"lg": "nba", "h": "Bulls move to -3.5 against Brooklyn even with Powell out", "d": "DraftKings opened Chicago -2.5 (-138) and now has -3.5 (-155), and the total fell from 233.5 to 230.5. ESPN lists Norman Powell out; Brooklyn is without Moritz Wagner and Nolan Traore, and Egor Demin is day-to-day.", "when": "Today · 8:00 PM ET", "src": "ESPN", "u": "https://www.espn.com/nba/injuries", "go": ["nba", "g-nba-BKN-CHI"]}, {"lg": "nhl", "h": "Avalanche without MacKinnon and Blackwood at the Islanders (1 PM)", "d": "Colorado is still without Nathan MacKinnon (injured reserve) and Mackenzie Blackwood (ankle); Scott Wedgewood is projected. Islanders defenseman Ryan Pulock is out, and Ilya Sorokin is likely to start.", "when": "Today · 1:00 PM ET", "src": "ESPN · Daily Faceoff", "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-07", "go": ["nhl", "g-nhl-COL-NYI"]}, {"lg": "nhl", "h": "Rangers turn to Dylan Garand against the seven-game-winning Devils", "d": "Igor Shesterkin is out for the season and Adam Fox is day-to-day. New Jersey is without Jesper Bratt but has won seven straight; DraftKings moved the Devils from -142 to -155.", "when": "Today · 7:00 PM ET", "src": "Bettors Insider", "u": "https://bettorsinsider.com/nhl/2026/12/07/devils-vs-rangers-prediction-hellebuyck-backs-nj-streak/", "go": ["nhl", "g-nhl-NJ-NYR"]}, {"lg": "nhl", "h": "Canucks' starter unsettled; Capitals -285", "d": "Daily Faceoff switched Vancouver's projected goalie from Kevin Lankinen to Leevi Merilainen between its 5:43 AM and later copies. Vancouver (6-24-2) is without Filip Chytil, and Elias Pettersson is on IR with no clear timeline. DraftKings moved Washington from -270 to -285.", "when": "Today · 9:00 PM ET", "src": "Daily Faceoff", "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-07", "go": ["nhl", "g-nhl-WSH-VAN"]}, {"lg": "nhl", "h": "Sunday: Crosby and Barron win it in overtime; Top Bets 3-2", "d": "Sidney Crosby and Justin Barron scored the overtime winners; neither was among our OT names. Sunday's Top Bets went 3-2 (Kraken, 49ers -7.5 and Kings +14.5 won; Jets and the Commanders–Titans under lost). Full grading is on the Results tab.", "when": "Sun · final", "src": "NHL.com", "u": "https://api-web.nhle.com/v1/score/2026-12-06", "go": ["res", "t-res"]}, {"lg": "mma", "h": "UFC 335: Ewert replaces Susurkaev against Pinas", "d": "Baisangur Susurkaev is out of Saturday's card. Joe Pyfer vs. Bo Nickal was removed earlier. Not rechecked this morning.", "when": "Thu, Dec 3 · Sat, Dec 12", "src": "UFCalendar", "u": "https://www.ufcalendar.com/events/ufc-335-2026-12-13", "go": ["mma", "f-next"]}]};
+const TOP = {"gaps": "Moves are measured only within one book: every NBA, NHL and NFL line today is DraftKings' own opener against its current line (via ESPN). MLB is in the offseason; no UFC card today.", "news": [{"lg": "nhl", "hot": true, "h": "Our NHL model switches to v1.1 today: all four games say stay away", "d": "The new model blends 25% our numbers with 75% the market price, because backtests showed the market is at least as accurate as our model. It needs +5% expected return to call a pick. Today nothing clears +3% on the moneyline or the total, so every game gets 'No edge: stay away', and each verdict is still logged and graded. Totals are shown as testing, and player shots on goal are now tracked on each game.", "when": "Today", "src": "OVRVW model lab", "u": "", "go": ["ana", "t-ana"]}, {"lg": "nhl", "hot": true, "h": "Lightning total drops from 6.5 to 5.5 with Hedman, Hagel and Cernak on IR", "d": "DraftKings opened Columbus–Tampa Bay at 6.5 and now has 5.5 (over -130). Tampa Bay also moved from -162 to -148. ESPN lists Hedman, Hagel and Cernak on injured reserve with a return around today, and Kucherov, Cirelli and O'Reilly as day-to-day, so check Tampa Bay's lineup at the morning skate. Our model, which can't see these absences, has the over at 54% on the blend: no edge either way at these prices.", "when": "Today · 7:00 PM ET", "src": "ESPN", "u": "https://www.espn.com/nhl/injuries/_/platform", "go": ["nhl", "g-nhl-CBJ-TB"]}, {"lg": "nfl", "hot": true, "h": "Seahawks move from -4.5 to -6.5 for Monday night; total up 3", "d": "DraftKings opened Seattle -4.5 and 48.5 and now has -6.5 and 51.5. Dallas is without tight end Jake Ferguson and returner KaVontae Turpin; Seattle is without right tackle Abraham Lucas, guard Anthony Bradford and defensive tackle Jarran Reed. Cooper Kupp has no game status and is expected to play.", "when": "Sat report · tonight 8:15 PM ET", "src": "Seahawks.com", "u": "https://www.seahawks.com/news/week-13-injury-report-seahawks-vs-cowboys", "go": ["nfl", "g-nfl-DAL-SEA"], "k": "money"}, {"lg": "nba", "hot": true, "h": "Giannis questionable for Miami at Indiana (toe)", "d": "Antetokounmpo is questionable with left toe soreness on the NBA's 3:45 AM report (per TheRx). DraftKings has Indiana -1.5 and moved the moneyline from Miami -104 to +101. Two of the expert picks on this game depend on his status.", "when": "Mon 3:45 AM report · 7:00 PM ET", "src": "TheRx", "u": "https://www.therx.com/nba/heat-pacers-betting-odds-dec-7-2026/56840/", "go": ["nba", "g-nba-MIA-IND"]}, {"lg": "nba", "h": "Curry a game-time decision; Warriors total up 3", "d": "Stephen Curry has missed nine games with a torn oblique. Steve Kerr calls him a game-time decision with about a 30-minute cap if he plays; ESPN still lists him out. DraftKings moved the total from 228.5 to 231.5 and Golden State from -143 to -155.", "when": "Today · 8:00 PM ET", "src": "Bettors Insider", "u": "https://bettorsinsider.com/nba/2026/12/07/warriors-vs-pelicans-prediction-curry-returns-to-new-orleans", "go": ["nba", "g-nba-GS-NO"]}, {"lg": "nba", "h": "Raptors without Leonard and Barrett; still -6.5 against Charlotte", "d": "Kawhi Leonard (knee) and RJ Barrett (hamstring) are out, along with Trayce Jackson-Davis. The spread hasn't moved from -6.5, but the moneyline went from -212 to -237.", "when": "Today · 7:30 PM ET", "src": "ESPN", "u": "https://www.espn.com/nba/injuries", "go": ["nba", "g-nba-CHA-TOR"]}, {"lg": "nba", "h": "Bulls move to -3.5 against Brooklyn even with Powell out", "d": "DraftKings opened Chicago -2.5 (-138) and now has -3.5 (-155), and the total fell from 233.5 to 230.5. ESPN lists Norman Powell out; Brooklyn is without Moritz Wagner and Nolan Traore, and Egor Demin is day-to-day.", "when": "Today · 8:00 PM ET", "src": "ESPN", "u": "https://www.espn.com/nba/injuries", "go": ["nba", "g-nba-BKN-CHI"], "k": "money"}, {"lg": "nhl", "h": "Avalanche without MacKinnon and Blackwood at the Islanders (1 PM)", "d": "Colorado is still without Nathan MacKinnon (injured reserve) and Mackenzie Blackwood (ankle); Scott Wedgewood is projected. Islanders defenseman Ryan Pulock is out, and Ilya Sorokin is likely to start.", "when": "Today · 1:00 PM ET", "src": "ESPN · Daily Faceoff", "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-07", "go": ["nhl", "g-nhl-COL-NYI"]}, {"lg": "nhl", "h": "Rangers turn to Dylan Garand against the seven-game-winning Devils", "d": "Igor Shesterkin is out for the season and Adam Fox is day-to-day. New Jersey is without Jesper Bratt but has won seven straight; DraftKings moved the Devils from -142 to -155.", "when": "Today · 7:00 PM ET", "src": "Bettors Insider", "u": "https://bettorsinsider.com/nhl/2026/12/07/devils-vs-rangers-prediction-hellebuyck-backs-nj-streak/", "go": ["nhl", "g-nhl-NJ-NYR"], "k": "goalie"}, {"lg": "nhl", "h": "Canucks' starter unsettled; Capitals -285", "d": "Daily Faceoff switched Vancouver's projected goalie from Kevin Lankinen to Leevi Merilainen between its 5:43 AM and later copies. Vancouver (6-24-2) is without Filip Chytil, and Elias Pettersson is on IR with no clear timeline. DraftKings moved Washington from -270 to -285.", "when": "Today · 9:00 PM ET", "src": "Daily Faceoff", "u": "https://www.dailyfaceoff.com/starting-goalies/2026-12-07", "go": ["nhl", "g-nhl-WSH-VAN"], "k": "goalie"}, {"lg": "nhl", "h": "Sunday: Crosby and Barron win it in overtime; Top Bets 3-2", "d": "Sidney Crosby and Justin Barron scored the overtime winners; neither was among our OT names. Sunday's Top Bets went 3-2 (Kraken, 49ers -7.5 and Kings +14.5 won; Jets and the Commanders–Titans under lost). Full grading is on the Results tab.", "when": "Sun · final", "src": "NHL.com", "u": "https://api-web.nhle.com/v1/score/2026-12-06", "go": ["res", "t-res"]}, {"lg": "mma", "h": "UFC 335: Ewert replaces Susurkaev against Pinas", "d": "Baisangur Susurkaev is out of Saturday's card. Joe Pyfer vs. Bo Nickal was removed earlier. Not rechecked this morning.", "when": "Thu, Dec 3 · Sat, Dec 12", "src": "UFCalendar", "u": "https://www.ufcalendar.com/events/ufc-335-2026-12-13", "go": ["mma", "f-next"]}]};
 
 // Line moves for any league, measured against the opening line. r = size relative to the major threshold.
 const centsD = (a, b) => { a = parseFloat(a); b = parseFloat(b); if (isNaN(a)||isNaN(b)) return 0;
@@ -704,7 +815,10 @@ function renderMMA() {
   const mvb = m => `<span class="mvb ${m.lvl}">${m.lvl==="maj"?"Major move · ":m.lvl==="note"?"Notable · ":""}${esc(m.t)}</span>`;
   const card = (f, i) => {
     const wp = noVig(f), favA = parseFloat(f.ml[0]) < parseFloat(f.ml[1]), mv = lineMoves("mma", f), P = f.picks || [], N = f.news || [];
-    return `<article class="game fgh" id="f-${i}">
+    const fo = OPEN["f-" + i];
+    return `<article class="game fgh gr" id="f-${i}"${fo ? " data-open" : ""}><button class="grow" data-tg="f-${i}" aria-expanded="${!!fo}"><div class="grt"><span>${esc(f.card==="main"?E.main:E.pre)} · ${esc(f.wc)}${N.some(n => n.s === "res") ? " · " + esc(N.find(n => n.s === "res").n) : ""}</span><span class="chev">${fo ? "Close −" : "Details +"}</span></div>
+      <div class="grg"><span class="hd">FIGHTER</span><span class="hd r">ML</span><span class="tmn">${esc(f.a.last)}</span><b class="r${favA ? " fav" : ""}">${esc(f.ml[0])}</b><span class="tmn">${esc(f.b.last)}</span><b class="r${favA ? "" : " fav"}">${esc(f.ml[1])}</b></div></button>
+      <div class="gbody"${fo ? "" : " hidden"}>
       <div class="gh">
         <div class="tm">${esc(f.a.last)}<small>${esc(f.a.n)}</small></div>
         <div class="at">vs.<b>${esc(f.card==="main"?E.main:E.pre)}</b></div>
@@ -723,7 +837,7 @@ function renderMMA() {
       <div class="sh">Expert picks <span>${P.length} picks</span></div><div class="blk">${P.length ? P.map(p => `<div class="pk"><div class="w">${lnk(p.u, p.who)}</div><div class="p">${esc(p.what)}</div>${p.why?`<div class="y">${esc(p.why)}</div>`:""}${pickMeta(p)}</div>`).join("") : `<div class="none">No picks from our expert list yet.</div>`}</div>
       <div class="sh">Injury &amp; withdrawal news</div><div class="blk">${N.length ? N.map(newsRow).join("") : `<div class="none">No injury, withdrawal or weight news found.</div>`}</div>
       ${verdictHTML(null)}
-    </article>`;
+    </div></article>`;
   };
   const idx = MMA.fights.map((f, i) => [f, i]);
   const nxh = `<div class="rg" id="f-next"><h3>Next card: ${esc(Nx.name)}</h3><div class="osrc" style="margin:0 0 6px">${esc(Nx.date)} · ${esc(Nx.where)} · ${esc(Nx.time)} · Odds from ${lnk(Nx.u, Nx.src)} (book not named), as of ${esc(Nx.asOf)}. Opening lines from ${lnk(Nx.openU, "DraftKings Network")} (Oct 3).</div>
@@ -731,7 +845,7 @@ function renderMMA() {
     <h3 style="font-size:18px">Card changes</h3>${Nx.news.map(newsRow).join("")}<div style="height:10px"></div></div>`;
   const majors = idx.map(([f, i]) => ({f, i, m: lineMoves("mma", f).filter(x => x.lvl === "maj")})).filter(x => x.m.length);
   $("alerts").innerHTML = majors.length ? `<div class="alert"><b>Major line moves</b><ul>${majors.map(x => `<li><a href="#f-${x.i}" data-j="f-${x.i}">${esc(x.f.a.last)} vs. ${esc(x.f.b.last)}</a>: ${x.m.map(m => esc(m.t)).join("; ")}</li>`).join("")}</ul></div>` : "";
-  $("alerts").onclick = e => { const a = e.target.closest("a[data-j]"); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.j); if (el) el.scrollIntoView({behavior:"smooth"}); };
+  $("alerts").onclick = e => { const a = e.target.closest("a[data-j]"); if (!a) return; e.preventDefault(); revealRow(a.dataset.j); };
   $("tally").textContent = `${MMA.fights.length} fights today · ${majors.length} major line moves`;
   $("jump").innerHTML = idx.map(([f, i]) => `<a href="#f-${i}" data-j="f-${i}">${esc(f.a.last)} vs. ${esc(f.b.last)}<small>${f.card==="main"?"Main card":"Prelims"}</small></a>`).join("") + `<a href="#f-next" data-j="f-next">${esc(Nx.name.split(":")[0])}<small>${esc(Nx.date)}</small></a>`;
   $("games").innerHTML = `<div class="ev"><h2>${esc(E.name)}</h2><div class="s">${esc(E.date)} · ${esc(E.where)} · Card from ${lnk(E.u, E.src)}</div><div class="tm2">${E.times.map(t => `<span>${esc(t[0])} <b>${esc(t[1])}</b>${t[2]?" · "+esc(t[2]):""}</span>`).join("")}</div></div>`
@@ -786,12 +900,162 @@ function lwHTML(lg, key) {
   return `<div class="lwg"><div class="sh" style="margin:0">Live watch <span>Experimental</span></div><ul>${items.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>`;
 }
 
-const ORDER = ["top","bets","ana","nba","nhl","nfl","mlb","mma","res"];
-let league = "nba", filter = "all", q = "";
+// ===== OVRVW v2 layout (Dec 7): Home ("Market Intelligence"), Props tab, collapsed game rows =====
+// Home replaces the Top News and Top Bets tabs: everything they showed is on Home (news + major moves in the feed, best bets lower down).
+// TOP.news items may carry k = "money" | "injury" | "goalie" | "model" | "result" | "news" (card label + filter). "money" = a line that moved against the news.
+// Props: players in PROP_STARS are hidden by default on the Props tab (non-stars are the differentiator). Leans need 55%+ (same rule as SOG.intro).
+const PROP_STARS = ["Cale Makar","Nikita Kucherov","Jack Hughes","Zach Werenski","Nazem Kadri","Matthew Schaefer","Bo Horvat","Jake Guentzel"];
+const PLEAN = 55;
+const OPEN = {};             // game row id -> open panel key
+let mif = "all", pf = "ns", miAll = false;  // Home feed filter, Props filter
+const propRows = () => (SOG.players || []).map(p => { const po = p.p_over, pu = 100 - po;
+  const side = po >= PLEAN ? "Over" : pu >= PLEAN ? "Under" : "";
+  return {...p, star: PROP_STARS.includes(p.n), side, pct: side === "Over" ? po : pu, str: Math.abs(po - 50), gid: "g-nhl-" + p.g.replace("@", "-")}; });
+const propSpots = () => propRows().filter(p => p.side && !p.star).sort((a, b) => b.str - a.str);
+const MIK = {money:{l:"Money",c:"var(--blue)",f:"money"}, line:{l:"Line move",c:"var(--glacier)",f:"lines"}, injury:{l:"Injury",c:"var(--out)",f:"news"},
+  goalie:{l:"Goalie",c:"var(--dbt)",f:"news"}, news:{l:"News",c:"#C9CFD6",f:"news"}, prop:{l:"Prop spot",c:"var(--q)",f:"props"},
+  model:{l:"Model",c:"var(--acc)",f:"model"}, result:{l:"Result",c:"#C9CFD6",f:"news"}};
+const anySplits = () => ["nba","nhl","nfl"].some(lg => Object.values(X[lg] || {}).some(m => m.splits && m.splits.length));
+function miItems() {
+  const mv = topMoves(), used = new Set(), out = [], GN = {};
+  ["nba","nhl","nfl"].forEach(lg => (DATA.leagues[lg].games || []).forEach(g => GN["g-" + lg + "-" + g.away.ab + "-" + g.home.ab] = `${g.away.ab} at ${g.home.ab}`));
+  TOP.news.forEach((n, i) => {
+    const go = n.go || [], mine = mv.filter(x => x.go[1] === go[1]);
+    mine.forEach(x => used.add(x));
+    const k = MIK[n.k] ? n.k : go[0] === "res" ? "result" : go[0] === "ana" ? "model" : "injury";
+    const tab = k === "model" ? "model" : k === "goalie" || (k === "injury" && !mine.length) ? "inj" : "money";
+    out.push({k, lg:n.lg, game:GN[go[1]] || "", when:n.when, t:n.h, d:n.d, src:n.src, u:n.u, mv:mine.map(x => x.m.t), go, tab,
+      score:(n.hot ? 100 : 50) + (k === "money" ? 5 : 0) - (k === "result" ? 45 : 0) - i * 0.1, cats:[MIK[k].f].concat(mine.length ? ["lines"] : [])});
+  });
+  mv.filter(x => !used.has(x)).forEach(x => out.push({k:"line", lg:x.lg, game:x.name, when:x.when, t:`Major move: ${x.name}`, d:"", mv:[x.m.t], go:x.go, tab:"money", score:60 + x.m.r * 5, cats:["lines"]}));
+  ["nba","nhl","nfl"].forEach(lg => (DATA.leagues[lg].games || []).forEach(g => {
+    const M = (X[lg] || {})[g.away.ab + "@" + g.home.ab] || {};
+    (M.splits || []).forEach(r => { const b = parseFloat(r[2]), m = parseFloat(r[3]); if (isNaN(b) || isNaN(m) || m - b < 15) return;
+      out.push({k:"money", lg, game:`${g.away.ab} at ${g.home.ab}`, when:g.time, t:`Bigger bets on ${r[1]} (${r[0]}): ${r[3]} of the money on ${r[2]} of the tickets`,
+        d:"More money than tickets on one side usually means larger bettors are on it. Splits are one book's numbers, not the whole market.", src:(M.splitSrc || [])[0], u:(M.splitSrc || [])[1],
+        mv:[], go:[lg, "g-" + lg + "-" + g.away.ab + "-" + g.home.ab], tab:"money", score:97, cats:["money"]}); });
+  }));
+  propSpots().slice(0, 3).forEach((p, i) => out.push({k:"prop", lg:"nhl", game:p.g.replace("@", " at "), when:p.time + " ET",
+    t:`${p.n} projects ${p.proj.toFixed(2)} shots on goal against a ${p.avg.toFixed(2)} average`,
+    mv:[`${p.side} ${p.line}: model ${Math.round(p.pct)}%`], d:`${p.t} ${p.pos} vs ${p.opp}${p.note ? " · " + p.note : ""}. A role-player prop most sites skip. No sportsbook shots line was read today, so ${p.line} is a reference line (season average rounded down, plus 0.5).`,
+    src:"OVRVW shots-on-goal model (lab)", go:["nhl", p.gid], tab:"props", score:72 - i, cats:["props"]}));
+  ANA.nhl.forEach(g => { const v = verdict(g), i = Math.abs(g.raw[1] - g.k[1]) >= Math.abs(g.raw[0] - g.k[0]) ? 1 : 0, gap = Math.abs(g.raw[i] - g.k[i]), tm = i ? g.h : g.a;
+    if (v.lvl === "pass" && gap < 8) return;
+    out.push({k:"model", lg:"nhl", game:`${g.a} at ${g.h}`, when:g.time + " ET",
+      t: v.lvl === "pass" ? `Model disagrees with the market on ${tm}: ${pc0(g.raw[i])} vs ${pc0(g.k[i])}` : `${VLAB[v.lvl]}: ${v.side} ${v.price}`,
+      mv:[`Best side ${v.side} ${v.price}: ${evTxt(v.ev)} per $1`], d: v.lvl === "pass" ? `Blended with the market (25% model, 75% market) that is ${evTxt(v.ev)} expected return, under our +3% bar, so no edge yet. ${g.why}` : v.why || g.why,
+      src:"NHL model v1.1 (unvalidated test)", go:["nhl", "g-nhl-" + g.a + "-" + g.h], tab:"model", score:66 + gap / 2, cats:["model"]}); });
+  return out.sort((a, b) => b.score - a.score);
+}
+const miCard = x => { const L = DATA.leagues[x.lg], dest = x.go[0];
+  const op = DATA.leagues[dest] && (DATA.leagues[dest].games || dest === "nhl") && x.go[1] && /^g-/.test(x.go[1]) ? "Open game" : "Open " + (DATA.leagues[dest] ? DATA.leagues[dest].label : "");
+  return `<div class="mi${/^g-/.test(x.go[1] || "") ? " cl" : ""}" role="button" tabindex="0" data-open="${esc(dest)}|${esc(x.go[1] || "")}|${esc(x.tab || "")}">
+    <div class="k"><i style="--c:${MIK[x.k].c}">${MIK[x.k].l}</i><span>${esc(L ? L.label : "")}${x.game ? " · " + esc(x.game) : ""}${x.when ? " · " + esc(x.when) : ""}</span></div>
+    <div class="t">${esc(x.t)}</div>
+    ${x.mv.length ? `<div class="mvl">${x.mv.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+    ${x.d ? `<div class="d">${esc(x.d)}</div>` : ""}
+    <div class="f">${x.src ? "Source: " + lnk(x.u, x.src) + " · " : ""}<span class="op">${esc(op)} ›</span></div></div>`; };
+function ystdHTML() {
+  const B = BETSIM; if (!B || !B.bets || !B.bets.length) return "";
+  const STK = B.stake || 10, dec = a => { const n = parseFloat(String(a).replace("+", "")); return isNaN(n) ? null : n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n); };
+  let net = 0, unk = false; const r = {win:0, loss:0, push:0, void:0, pend:0};
+  B.bets.forEach(b => { if (r[b.result] === undefined) { r.pend++; unk = true; return; } r[b.result]++;
+    if (b.result === "loss") net -= STK; else if (b.result === "win") { const d = dec(b.price); if (d == null) unk = true; else net += STK * (d - 1); } });
+  return `<b>${esc(B.date)}: best bets went ${r.win}-${r.loss}${r.push ? "-" + r.push : ""}${r.pend ? ` (${r.pend} pending)` : ""}${unk ? "" : `, ${net >= 0 ? "+" : "−"}$${Math.abs(net).toFixed(2)} at $${STK} each`}</b><br>
+    <span>Every pick is graded on result and closing line, with the round robin, the full pick record and last night's board. Open Results ›</span>`;
+}
+function renderHome() {
+  const items = miItems(), spots = propSpots(), mv = topMoves(), LG3 = ["nba","nhl","nfl"];
+  const nGames = LG3.reduce((a, lg) => a + (DATA.leagues[lg].games || []).length, 0);
+  const gtd = LG3.reduce((a, lg) => a + gtdCount(DATA.leagues[lg]), 0);
+  const edges = ANA.nhl.filter(g => verdict(g).lvl !== "pass").length;
+  $("tally").textContent = `${nGames} games · ${mv.length} major line moves · ${TOP.news.length} news items`;
+  const F = [["all","All"],["money","Money"],["lines","Lines"],["news","News"],["props","Props"],["model","Model"]];
+  const cnt = f => f === "all" ? items.length : items.filter(x => x.cats.includes(f)).length;
+  const shown = items.filter(x => mif === "all" || x.cats.includes(mif));
+  const moneyNote = mif === "money" ? `<div class="fnote">${anySplits() ? "Money cards come from betting splits (more money than tickets on a side) and from lines that moved against the news." : "No betting splits could be read today, so there is no money-vs-tickets data. Money cards here are lines that moved against the injury news, which usually means money rather than news moved them."}</div>` : "";
+  const day = (DATA.leagues.top.when || "").replace(/^All sports · /, "");
+  $("games").innerHTML = `<div class="hm">
+    <div class="hm-col">
+      <div class="tiles">
+        <div class="tile"><b style="color:var(--glacier)">${mv.length}</b><span>major line moves</span></div>
+        <div class="tile"><b style="color:var(--q)">${spots.length}</b><span>prop spots</span></div>
+        <div class="tile"><b style="color:var(--out)">${gtd}</b><span>game-time decisions</span></div>
+        <div class="tile"><b style="color:var(--acc)">${edges}</b><span>model edges</span></div>
+      </div>
+      <div class="kick">${esc(day)} · ${nGames} games</div>
+      <h2 class="hsec">Market Intelligence</h2>
+      <p class="hsub">Where the lines moved, where the money went, what the news changed, and where our model disagrees with the market.</p>
+      <div class="fchips" role="group" aria-label="Filter the feed">${F.map(([k, l]) => `<button class="fc" data-mf="${k}" aria-pressed="${mif === k}">${l}<small>${cnt(k)}</small></button>`).join("")}</div>
+      ${moneyNote}
+      <div class="fd">${shown.length ? shown.slice(0, miAll ? 999 : 8).map(miCard).join("") : `<div class="fnote">Nothing in this group today.</div>`}${shown.length > 8 && !miAll ? `<button class="more" data-miall="1">Show ${shown.length - 8} more</button>` : ""}</div>
+      <p class="osrc" style="margin:0 2px">${esc(TOP.gaps)} Line moves are measured from the opener at the same book.</p>
+    </div>
+    <div class="hm-col">
+      <div class="h2s"><h2>Under-the-radar props</h2><button data-goto="props">See all ›</button></div>
+      <p class="hsub" style="margin:0 2px">Role players our model projects well off their usual number. Few sites cover these.</p>
+      <div class="lst">${spots.length ? spots.slice(0, 5).map(p => `<button class="lr" data-open="nhl|${esc(p.gid)}|props"><span><b>${esc(p.n)}</b> <span class="pr">${esc(p.t)}</span><small>Shots on goal · avg ${p.avg.toFixed(2)}, projects ${p.proj.toFixed(2)} · ${esc(p.g.replace("@", " at "))}</small></span><span class="r"><b class="amb">${p.side} ${p.line}</b><small>model ${Math.round(p.pct)}%</small></span></button>`).join("") : `<div class="none">No non-star prop leans today.</div>`}</div>
+      <p class="osrc" style="margin:0 2px">NHL shots on goal only for now. No sportsbook prop lines were read today: each line is a reference (season average rounded down, plus 0.5), so compare with your book's number. NBA and NFL props are still being tested in our model lab.</p>
+      <div class="h2s"><h2>Model vs market</h2><button data-goto="ana">Analytics ›</button></div>
+      <p class="hsub" style="margin:0 2px">NHL model v1.1, blended 25% with 75% of the market. Unvalidated test.</p>
+      <div class="lst">${ANA.nhl.map(g => { const v = verdict(g); return `<button class="lr" data-open="nhl|g-nhl-${esc(g.a)}-${esc(g.h)}|model"><span><b>${esc(g.a)} at ${esc(g.h)}</b><small>${esc(g.time)} ET · best side ${esc(v.side)} ${esc(v.price)} · model ${pc0(g.raw[1])} ${esc(g.h)}, market ${pc0(g.k[1])}</small></span><span class="r"><b class="${v.ev >= EV_LEAN ? "pos" : v.ev < 0 ? "neg" : ""}">${evTxt(v.ev)}</b><small>${v.lvl === "pass" ? "no edge" : VLAB[v.lvl]}</small></span></button>`; }).join("")}</div>
+      <p class="osrc" style="margin:0 2px">Expected return per $1 at the DraftKings price. NBA, NFL, MLB and MMA models are still in the lab.</p>
+    </div></div>`;
+  $("ystd").innerHTML = ystdHTML(); $("ystd").hidden = !$("ystd").innerHTML;
+}
+function renderProps() {
+  const R = propRows().filter(p => pf === "all" || !p.star).sort((a, b) => (b.side ? 1 : 0) - (a.side ? 1 : 0) || b.str - a.str);
+  const spots = propSpots();
+  $("tally").textContent = `${spots.length} non-star prop spots · ${propRows().length} players projected`;
+  $("games").innerHTML = `<div class="hm" style="grid-template-columns:minmax(0,1fr)"><div class="hm-col">
+    <h2 class="hsec">Player props</h2>
+    <p class="hsub" style="margin:0 2px">Our projection against the player's season average and a reference line. Non-stars first: the role players most sites skip.</p>
+    <div class="fchips" role="group" aria-label="Which players">${[["ns","Non-stars"],["all","All players"]].map(([k, l]) => `<button class="fc" data-pf="${k}" aria-pressed="${pf === k}">${l}</button>`).join("")}</div>
+    <section class="lst" style="padding:6px 14px 10px"><div class="sh" style="padding:8px 0 4px">NHL · shots on goal <span>model run ${esc(SOG.posted)}</span></div>
+      <div class="an-sc"><table class="ptb"><thead><tr><th>Player</th><th>Avg</th><th>Proj</th><th>Line*</th><th>Model</th></tr></thead><tbody>
+      ${R.map(p => `<tr data-open="nhl|${esc(p.gid)}|props" tabindex="0"><td><b>${esc(p.n)}</b>${p.star ? ' <span class="pr">star</span>' : ""}<small>${esc(p.t)} ${esc(p.pos)} · ${esc(p.g.replace("@", " at "))} ${esc(p.time)}${p.note ? " · " + esc(p.note) : ""}</small></td><td>${p.avg.toFixed(2)}</td><td>${p.proj.toFixed(2)}</td><td>${p.line}</td><td class="${p.side ? "amb" : ""}"><b>${p.side ? p.side + " " + Math.round(p.pct) + "%" : "—"}</b><small>over ${Math.round(p.p_over)}%</small></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="osrc">* No sportsbook shots lines were read today, so each line is a reference (season average rounded down, plus 0.5). A lean needs ${PLEAN}% or more. ${esc(SOG.intro)}</p>
+      <p class="osrc">${esc(SOG.note)}</p></section>
+    <div class="lab"><b>NBA role-player points, rebounds and assists</b> and <b>NFL yards and receptions</b> are being built and backtested in our model lab. They show up here once they pass testing.</div>
+  </div></div>`;
+}
+function paintRow(id) {
+  const el = document.getElementById(id); if (!el) return;
+  const tab = OPEN[id], b = el.querySelector(".gbody"), t = el.querySelector(".grow");
+  if (tab) el.setAttribute("data-open", ""); else el.removeAttribute("data-open");
+  if (b) b.hidden = !tab;
+  if (t) { t.setAttribute("aria-expanded", !!tab); const c = t.querySelector(".chev"); if (c) c.textContent = tab ? "Close −" : "Details +"; }
+  el.querySelectorAll("[data-gt]").forEach(x => x.setAttribute("aria-selected", x.dataset.gt.split("|")[1] === tab));
+  el.querySelectorAll(".gp").forEach(p => p.hidden = p.dataset.p !== tab);
+}
+function revealRow(id, panel) {
+  const el = document.getElementById(id); if (!el) return false;
+  if (el.classList.contains("gr")) { OPEN[id] = panel || OPEN[id] || (el.querySelector(".gtabs") ? "money" : "all"); paintRow(id); }
+  el.scrollIntoView({behavior:"smooth", block:"start"}); return true;
+}
+function setLeague(k) {
+  league = k;
+  try { localStorage.setItem("inj-league", league); } catch(err) {}
+  try { history.replaceState(null, "", "#" + league); } catch(err) {}
+  render();
+}
+function openTarget(dest, id, panel) {
+  if (!DATA.leagues[dest]) return;
+  if (dest === "top" || dest === "bets") dest = "home";
+  setLeague(dest);
+  if (!(id && revealRow(id, panel))) window.scrollTo({top:0});
+}
+
+const ORDER = ["home","props","nhl","nba","nfl","mma","mlb","res","ana"];
+const ALIAS = {top:"home", bets:"home"};
+let league = "home", filter = "all", q = "";
 try { filter = localStorage.getItem("inj-filter") || "all"; } catch(e) {}
-const fromHash = () => { const h = location.hash.slice(1); return ORDER.includes(h) ? h : null; };
-league = fromHash() || (()=>{ try { return localStorage.getItem("inj-league"); } catch(e) { return null; } })() || "nba";
-if (!ORDER.includes(league)) league = "nba";
+const fromHash = () => { let h = location.hash.slice(1); h = ALIAS[h] || h; return ORDER.includes(h) ? h : null; };
+league = fromHash() || (()=>{ try { const v = localStorage.getItem("inj-league"); return ALIAS[v] || v; } catch(e) { return null; } })() || "home";
+if (!ORDER.includes(league)) league = "home";
+Object.assign(DATA.leagues.home, {when: "Market Intelligence · " + (DATA.leagues.top.when || "").replace(/^All sports · /, ""), upd: DATA.leagues.top.upd});
+Object.assign(DATA.leagues.props, {when: "Player props · " + (DATA.leagues.top.when || "").replace(/^All sports · /, ""), upd: "NHL shots-on-goal model " + SOG.posted});
 
 const $ = id => document.getElementById(id);
 $("upd").textContent = DATA.updated;
@@ -799,7 +1063,7 @@ const players = L => (L.games||[]).flatMap(g => g.players);
 const gtdCount = L => players(L).filter(p => ["questionable","doubtful","probable"].includes(p.s)).length;
 
 $("tabs").innerHTML = ORDER.map(k => { const L = DATA.leagues[k];
-  return `<button class="tab" role="tab" data-l="${k}" aria-selected="${k===league}">${L.label}<small>${L.res ? "Last night" : L.off ? "Offseason" : L.ana ? "Test · " + ANA.nhl.filter(g => verdict(g).lvl !== "pass").length + " calls" : L.bets ? "5 picks" : L.top ? (TOP.news.length + topMoves().length) + " alerts" : L.mma ? MMA.fights.length + " fights" : gtdCount(L) + " to watch"}</small></button>`; }).join("");
+  return `<button class="tab" role="tab" data-l="${k}" aria-selected="${k===league}">${L.label}<small>${L.home ? miItems().length + " signals" : L.props ? propSpots().length + " spots" : L.res ? "Last night" : L.off ? "Offseason" : L.ana ? "Test · " + ANA.nhl.filter(g => verdict(g).lvl !== "pass").length + " calls" : L.bets ? "5 picks" : L.top ? (TOP.news.length + topMoves().length) + " alerts" : L.mma ? MMA.fights.length + " fights" : gtdCount(L) + " to watch"}</small></button>`; }).join("");
 
 const chips = [["all","All",""],["questionable","Questionable","var(--q)"],["doubtful","Doubtful","var(--dbt)"],["probable","Expected to play","var(--prob)"],["out","Out","var(--out)"],["cleared","Cleared","var(--ok)"]];
 $("chips").innerHTML = chips.map(([k,l,c]) =>
@@ -913,11 +1177,14 @@ function render(){
   $("when").textContent = L.label + " · " + L.when;
   $("upd").textContent = L.upd || DATA.updated;
   const all = players(L), cnt = s => all.filter(p => p.s === s).length;
-  $("t5w").hidden = !L.bets;
-  $("tally").textContent = (L.off||L.res||L.top||L.mma||L.ana||L.bets) ? "" : `${L.games.length} games · ${cnt("out")} out · ${cnt("doubtful")} doubtful · ${cnt("questionable")} questionable`;
-  $("bar").hidden = !!(L.off||L.res||L.top||L.mma||L.ana||L.bets); $("jump").hidden = !!(L.off||L.res||L.top||L.ana||L.bets); $("alerts").innerHTML = ""; $("exp").innerHTML = "";
-  $("lnote").textContent = L.note || ""; $("lnote").hidden = !L.note;
+  $("t5w").hidden = !L.home;
+  $("games").classList.toggle("rows", !!(L.games || L.mma));
+  $("tally").textContent = (L.off||L.res||L.top||L.mma||L.ana||L.bets||L.home||L.props) ? "" : `${L.games.length} games · ${cnt("out")} out · ${cnt("doubtful")} doubtful · ${cnt("questionable")} questionable`;
+  $("bar").hidden = !L.games; $("jump").hidden = !L.mma; $("alerts").innerHTML = ""; $("exp").innerHTML = "";
+  $("lnote").innerHTML = L.note ? (L.games ? `<details class="lnd"><summary>About today’s ${esc(L.label)} data</summary><p>${esc(L.note)}</p></details>` : esc(L.note)) : ""; $("lnote").hidden = !L.note;
 
+  if (L.home) { renderHome(); return; }
+  if (L.props) { renderProps(); return; }
   if (L.res) {
     const G = RES.games.map(r => {
       const dog = r.fav === r.h ? r.a : r.h;
@@ -961,29 +1228,11 @@ function render(){
   const moves = g => lineMoves(league, g);
   const majors = L.games.map(g => ({g, m: moves(g).filter(x => x.lvl === "maj")})).filter(x => x.m.length);
   $("alerts").innerHTML = majors.length ? `<div class="alert"><b>Major line moves</b><ul>${majors.map(x => `<li><a href="#${gid(x.g)}" data-j="${gid(x.g)}">${esc(x.g.away.ab)} at ${esc(x.g.home.ab)}</a>: ${x.m.map(m=>esc(m.t)).join("; ")}</li>`).join("")}</ul></div>` : "";
-  $("alerts").onclick = e => { const a = e.target.closest("a[data-j]"); if (!a) return; e.preventDefault(); const el = document.getElementById(a.dataset.j); if (el) el.scrollIntoView({behavior:"smooth"}); };
+  $("alerts").onclick = e => { const a = e.target.closest("a[data-j]"); if (!a) return; e.preventDefault(); revealRow(a.dataset.j, "money"); };
   const EX = EXPERTS[league] || [];
   $("exp").innerHTML = EX.length ? `<h2>Experts we pull from</h2><p>Chosen for public, long-running track records where possible. Tout services that sell picks behind paywalls are left out, because their records can't be checked. Records marked self-reported come from the expert.</p><ul>${EX.map(e=>`<li><b>${esc(e[0])}</b>: ${esc(e[1])}</li>`).join("")}</ul>` : "";
   const thText = league==="nfl" ? "1+ point on the spread or total" : league==="nba" ? "1.5+ points on the spread or total, or 15¢+ on the moneyline (10¢ is flagged as notable)" : "1+ goal on the total, or 15¢+ on the moneyline (10¢ is flagged as notable)";
 
-  const extras = g => {
-    const M = (X[league]||{})[key(g)] || {};
-    const link = (u, s) => safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s||"");
-    let h = "";
-    h += `<div class="sh">Expert picks <span>${(M.picks||[]).length} picks</span></div><div class="blk">${(M.picks||[]).length ? M.picks.map(p => `
-      <div class="pk"><div class="w">${link(p.u, p.who)}</div><div class="p">${esc(p.what)}</div><div class="y">${esc(p.why)}</div>${pickMeta(p)}</div>`).join("") : `<div class="none">No picks from our expert list yet.</div>`}</div>`;
-    if (M.splits && M.splits.length) {
-      h += `<div class="sh">Public betting <span>${link(M.splitSrc[1], M.splitSrc[0])}</span></div><div class="blk"><table class="sp"><thead><tr><th>Market</th><th>Side</th><th>% bets</th><th>% money</th></tr></thead><tbody>${M.splits.map(r => { const gap = parseFloat(r[3]) - parseFloat(r[2]);
-        return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="${gap>=15?"sharp":""}">${esc(r[3])}</td></tr>`; }).join("")}</tbody></table>
-        <div class="osrc">Orange money % means bigger bets than tickets on that side, often a sign of sharp action. A dash means the source gave money share only.</div></div>`;
-    }
-    const cond = [];
-    if (M.lu) cond.push(`<div><b>${esc(M.lu.note || "Lineups")}</b>${esc(g.away.ab)}: ${esc(M.lu.a)}<br>${esc(g.home.ab)}: ${esc(M.lu.h)}${M.lu.src?`<div class="osrc">Source: ${link(M.lu.u, M.lu.src)}</div>`:""}</div>`);
-    if (M.wx) cond.push(`<div><b>Weather</b><span class="wx-${esc(M.wx.lvl)}">${esc(M.wx.t)}</span>${M.wx.src?`<div class="osrc">Source: ${link(M.wx.u, M.wx.src)}</div>`:""}</div>`);
-    if (M.rest && M.rest.length) cond.push(`<div><b>Rest &amp; schedule</b>${M.rest.map(esc).join("<br>")}</div>`);
-    if (cond.length) h += `<div class="sh">Game conditions</div><div class="blk cond">${cond.join("")}</div>`;
-    return h;
-  };
   const watch = g => g.players.filter(p => ["questionable","doubtful","probable"].includes(p.s)).length;
   $("jump").innerHTML = L.games.map(g => `<a href="#${gid(g)}" data-j="${gid(g)}">${esc(g.away.ab)} at ${esc(g.home.ab)}<small>${esc(g.time)}${watch(g)?" · "+watch(g)+" to watch":""}</small></a>`).join("");
 
@@ -1011,7 +1260,40 @@ function render(){
     </div>`;
   };
 
-  $("games").innerHTML = lwTop(league) + L.games.map(g => {
+  const T7 = [["money","Money & moves"],["lines","Lines"],["model","Model"],["inj","Injuries"],["exp","Experts"],["live","Live"],["props","Props"]];
+  const link = (u, s) => safeUrl(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s)}</a>` : esc(s||"");
+  const moneyHTML = g => {
+    const M = (X[league]||{})[key(g)] || {}, mv = moves(g);
+    const mvh = !M.open ? `<div class="osrc" style="margin-top:0">Opening line not found yet. Moves will be tracked from this refresh on.</div>`
+      : `<div class="osrc" style="margin:0 0 6px">OPEN → NOW · ${esc(M.open.bk || "book not named")}</div><div class="mv" style="margin-top:0">${mv.length ? mv.map(m => `<span class="mvb ${m.lvl}">${m.lvl==="maj"?"Major move · ":m.lvl==="note"?"Notable · ":""}${esc(m.t)}</span>`).join("") : `<span class="mvb">No movement since open</span>`}</div>
+        <div class="osrc">Opening line from ${esc(M.open.src)}. Moves are only measured within one book. Major = ${esc(thText)}.</div>`;
+    const why = TOP.news.filter(n => n.go && n.go[1] === gid(g)).map(n => `<div class="why"><b>${esc(n.h)}</b>${esc(n.d)}<div class="osrc">${esc(n.when)} · Source: ${link(n.u, n.src)}</div></div>`).join("");
+    const sp = (M.splits && M.splits.length) ? `<div class="sh" style="padding:14px 0 0">Public betting <span>${link(M.splitSrc[1], M.splitSrc[0])}</span></div><table class="sp"><thead><tr><th>Market</th><th>Side</th><th>% of bets</th><th>% of money</th></tr></thead><tbody>${M.splits.map(r => { const gap = parseFloat(r[3]) - parseFloat(r[2]);
+        return `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="${gap>=15?"sharp":""}">${esc(r[3])}</td></tr>`; }).join("")}</tbody></table>
+        <div class="osrc">Highlighted money % means bigger bets than tickets on that side, often a sign of sharp action. A dash means the source gave money share only.</div>`
+      : `<div class="nosp">Betting splits: none could be read for this game today. Multi-book prices and a full line-move timeline come with the odds feed.</div>`;
+    return `<div class="mvp">${mvh}${why}${sp}</div>`;
+  };
+  const expHTML = g => { const M = (X[league]||{})[key(g)] || {};
+    return `<div class="sh">Expert picks <span>${(M.picks||[]).length} picks</span></div><div class="blk">${(M.picks||[]).length ? M.picks.map(p => `
+      <div class="pk"><div class="w">${link(p.u, p.who)}</div><div class="p">${esc(p.what)}</div><div class="y">${esc(p.why)}</div>${pickMeta(p)}</div>`).join("") : `<div class="none">No expert picks found for this game yet.</div>`}</div>`; };
+  const condHTML = g => { const M = (X[league]||{})[key(g)] || {}, cond = [];
+    if (M.lu) cond.push(`<div><b>${esc(M.lu.note || "Lineups")}</b>${esc(g.away.ab)}: ${esc(M.lu.a)}<br>${esc(g.home.ab)}: ${esc(M.lu.h)}${M.lu.src?`<div class="osrc">Source: ${link(M.lu.u, M.lu.src)}</div>`:""}</div>`);
+    if (M.wx) cond.push(`<div><b>Weather</b><span class="wx-${esc(M.wx.lvl)}">${esc(M.wx.t)}</span>${M.wx.src?`<div class="osrc">Source: ${link(M.wx.u, M.wx.src)}</div>`:""}</div>`);
+    if (M.rest && M.rest.length) cond.push(`<div><b>Rest &amp; schedule</b>${M.rest.map(esc).join("<br>")}</div>`);
+    return cond.length ? `<div class="sh">Game conditions</div><div class="blk cond">${cond.join("")}</div>` : ""; };
+  const rowHTML = (g, open) => {
+    const O = (ODDS[league]||{})[key(g)], px = v => v ? `<span class="px">${esc(v)}</span>` : "";
+    const nm = t => `<span class="tmn">${esc(t.ab)}<small>${esc(t.name)}${t.rec ? " · " + esc(t.rec) : ""}</small></span>`;
+    const cells = i => O ? `<span>${esc(O.s[i*2])}${px(O.s[i*2+1])}</span><span>${i ? "U" : "O"} ${esc(O.o[0])}${px(O.o[1+i])}</span><b class="r${parseFloat(O.ml[i]) < parseFloat(O.ml[1-i]) ? " fav" : ""}">${esc(O.ml[i])}</b>` : `<span>—</span><span>—</span><b class="r">—</b>`;
+    return `<button class="grow" data-tg="${gid(g)}" aria-expanded="${!!open}"><div class="grt"><span>${esc(g.time)}${/ET$/.test(g.time) ? "" : " ET"}</span><span class="chev">${open ? "Close −" : "Details +"}</span></div>
+      <div class="grg"><span class="hd"></span><span class="hd">${league === "nhl" ? "PUCK LINE" : "SPREAD"}</span><span class="hd">TOTAL</span><span class="hd r">ML</span>
+      ${nm(g.away)}${cells(0)}${nm(g.home)}${cells(1)}</div>${O ? "" : `<div class="osrc">No lines posted yet.</div>`}</button>`; };
+  $("games").innerHTML = L.games.map(g => {
+    const id = gid(g);
+    const hit = q && g.players.some(p => (p.n + " " + g.away.name + " " + g.home.name + " " + g.away.ab + " " + g.home.ab).toLowerCase().includes(q));
+    if (hit && !OPEN[id]) OPEN[id] = "inj";
+    const tab = OPEN[id];
     const col = team => {
       const list = g.players.filter(p => p.t === team.ab)
         .filter(p => filter === "all" || p.s === filter)
@@ -1025,25 +1307,25 @@ function render(){
           ${safeUrl(p.u) ? `<div class="src">Source: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.src)}</a></div>` : ""}
         </div>`).join("") : `<div class="none">${g.players.some(p => p.t === team.ab) ? "No players match." : "No designations reported yet."}</div>`}</div>`;
     };
-    const rec = t => t.rec ? " · " + esc(t.rec) : "";
-    return `<article class="game" id="${gid(g)}">
-      <div class="gh">
-        <div class="tm">${esc(g.away.ab)}<small>${esc(g.away.name)}${rec(g.away)}</small></div>
-        <div class="at">at<b>${esc(g.time)}</b></div>
-        <div class="tm h">${esc(g.home.ab)}<small>${esc(g.home.name)}${rec(g.home)}</small></div>
-        <div class="gtag">${esc(g.tag)}</div>
-      </div>
-      ${oddsBlock(g)}
-      ${extras(g)}
-      <div class="sh">Injury report <span>${watch(g)} to watch · ${g.players.filter(p=>p.s==="out").length} out</span></div>
-      ${g.note ? `<div class="gnote" style="margin-top:10px">${esc(g.note)}</div>` : ""}
-      <div class="cols">${col(g.away)}${col(g.home)}</div>
-      ${verdictHTML(league === "nhl" ? ANA.nhl.find(x => x.a + "@" + x.h === key(g)) : null)}
-      ${league === "nhl" ? totHTML(key(g)) + sogHTML(key(g)) : ""}
-      ${lwHTML(league, key(g))}
+    const P = {
+      money: moneyHTML(g),
+      lines: oddsBlock(g),
+      model: verdictHTML(league === "nhl" ? ANA.nhl.find(x => x.a + "@" + x.h === key(g)) : null) + (league === "nhl" ? totHTML(key(g)) : ""),
+      inj: `<div class="sh">Injury report <span>${watch(g)} to watch · ${g.players.filter(p=>p.s==="out").length} out</span></div>
+        ${g.tag ? `<div class="osrc" style="padding:2px 16px 0">${esc(g.tag)}</div>` : ""}
+        ${g.note ? `<div class="gnote" style="margin-top:10px">${esc(g.note)}</div>` : ""}
+        <div class="cols">${col(g.away)}${col(g.home)}</div>${condHTML(g)}`,
+      exp: expHTML(g),
+      live: lwHTML(league, key(g)) || `<div class="blk"><div class="none">Nothing flagged for live betting in this game.</div></div>`,
+      props: (league === "nhl" ? sogHTML(key(g)) : "") || `<div class="blk"><div class="none">${league === "nhl" ? "No shooters projected for this game." : `Our ${esc(L.label)} props model is still being tested in the lab, and no sportsbook prop lines were read today.`}</div></div>`
+    };
+    return `<article class="game gr" id="${id}"${tab ? " data-open" : ""}>${rowHTML(g, tab)}
+      <div class="gbody"${tab ? "" : " hidden"}><div class="gtabs" role="tablist" aria-label="${esc(g.away.ab)} at ${esc(g.home.ab)} sections">${T7.map(([k, l]) => `<button class="gt" role="tab" data-gt="${id}|${k}" aria-selected="${k === tab}">${l}</button>`).join("")}</div>
+      ${T7.map(([k]) => `<div class="gp" data-p="${k}"${k === tab ? "" : " hidden"}>${P[k]}</div>`).join("")}</div>
     </article>`;
-  }).join("");
+  }).join("") + lwTop(league);
 }
+
 render();
 
 $("games").addEventListener("click", e => {
@@ -1058,17 +1340,32 @@ $("games").addEventListener("click", e => {
 
 $("tabs").addEventListener("click", e => {
   const b = e.target.closest(".tab"); if (!b) return;
-  league = b.dataset.l;
-  try { localStorage.setItem("inj-league", league); } catch(err) {}
-  try { history.replaceState(null, "", "#" + league); } catch(err) {}
-  render();
+  setLeague(b.dataset.l);
 });
 window.addEventListener("hashchange", () => { const h = fromHash(); if (h) { league = h; render(); } });
 $("jump").addEventListener("click", e => {
   const a = e.target.closest("a[data-j]"); if (!a) return;
-  e.preventDefault();
-  const el = document.getElementById(a.dataset.j); if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  e.preventDefault(); revealRow(a.dataset.j);
 });
+const v2click = e => {
+  if (e.target.closest("a")) return;
+  const tg = e.target.closest("[data-tg]");
+  if (tg) { const id = tg.dataset.tg; if (OPEN[id]) delete OPEN[id]; else OPEN[id] = document.getElementById(id).querySelector(".gtabs") ? "money" : "all"; paintRow(id); return; }
+  const gt = e.target.closest("[data-gt]");
+  if (gt) { const [id, k] = gt.dataset.gt.split("|"); OPEN[id] = k; paintRow(id); return; }
+  const op = e.target.closest("[data-open]");
+  if (op) { const [d, id, p] = op.dataset.open.split("|"); openTarget(d, id, p); return; }
+  const gto = e.target.closest("[data-goto]");
+  if (gto) { setLeague(gto.dataset.goto); window.scrollTo({top:0}); return; }
+  const mf = e.target.closest("[data-mf]");
+  if (mf) { mif = mf.dataset.mf; render(); return; }
+  if (e.target.closest("[data-miall]")) { miAll = true; render(); return; }
+  const pfb = e.target.closest("[data-pf]");
+  if (pfb) { pf = pfb.dataset.pf; render(); return; }
+};
+$("games").addEventListener("click", v2click);
+$("t5w").addEventListener("click", v2click);
+$("games").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-open][role=button], tr[data-open]")) { e.preventDefault(); e.target.click(); } });
 $("chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   filter = b.dataset.f;
