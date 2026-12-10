@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261210164508-e77118f6"><script>(function(){var me="20261210164508-e77118f6";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261210164956-6fa78fdf"><script>(function(){var me="20261210164956-6fa78fdf";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -1095,7 +1095,7 @@ const players = L => (L.games||[]).flatMap(g => g.players);
 const gtdCount = L => players(L).filter(p => ["questionable","doubtful","probable"].includes(p.s)).length;
 
 $("tabs").innerHTML = ORDER.map(k => { const L = DATA.leagues[k];
-  return `<button class="tab" role="tab" data-l="${k}" aria-selected="${k===league}">${L.label}<small>${L.home ? miItems().length + " signals" : L.props ? propSpots().length + " spots" : L.res ? "Last night" : L.off ? "Offseason" : L.ana ? "Test · " + ANA.nhl.filter(g => verdict(g).lvl !== "pass").length + " calls" : L.bets ? "None today" : L.top ? (TOP.news.length + topMoves().length) + " alerts" : L.mma ? MMA.fights.length + " fights" : gtdCount(L) + " to watch"}</small></button>`; }).join("");
+  return `<button class="tab" role="tab" data-l="${k}" aria-selected="${k===league}">${L.label}<small>${L.home ? miItems().length + " signals" : L.props ? propSpots().length + " spots" : L.res ? "Last night" : L.off ? "Offseason" : L.ana ? "Test · " + ANA.nhl.filter(g => verdict(g).lvl !== "pass").length + " calls" : L.bets ? "" : L.top ? (TOP.news.length + topMoves().length) + " alerts" : L.mma ? MMA.fights.length + " fights" : gtdCount(L) + " to watch"}</small></button>`; }).join("");
 
 const chips = [["all","All",""],["questionable","Questionable","var(--q)"],["doubtful","Doubtful","var(--dbt)"],["probable","Expected to play","var(--prob)"],["out","Out","var(--out)"],["cleared","Cleared","var(--ok)"]];
 $("chips").innerHTML = chips.map(([k,l,c]) =>
