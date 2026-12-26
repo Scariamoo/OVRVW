@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226155038-205f245c"><script>(function(){var me="20261226155038-205f245c";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226155218-5a96ffbb"><script>(function(){var me="20261226155218-5a96ffbb";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -1610,6 +1610,8 @@ const HTSIM = {"0.0":{"b":[[130,10.8],[131,18.7],[289,31.5],[186,37.6],[166,50.0
 const HTB = [[-14, -11], [-10, -8], [-7, -4], [-3, -1], [0, 0], [1, 3], [4, 7], [8, 10], [11, 14]], HTG = {};
 const htPc = v => Math.round(100 * v) + "%", htLab = m => m < 0 ? "Down " + -m : m ? "Up " + m : "Tied", htBand = b => b[0] === b[1] ? "Tied" : `${b[0] < 0 ? "Down" : "Up"} ${Math.min(...b.map(Math.abs))}–${Math.max(...b.map(Math.abs))}`;
 const htP = (s, m) => 1 / (1 + Math.exp(-(.14622905 * m + .11052499 * s)));           // s = points favored by (minus for the underdog)
+// Five tested formulas that also use the game total (lab PREREG-3-total.md). None beat the live one, so they only feed the "game total" note.
+const htTot = (s, m, o) => { const t = (o - 44) / 10, q = Math.sqrt(44 / o), v = [.1462 * m + .1105 * s - .005 * m * t, .1462 * m + .1108 * s - .0048 * m * t + .0107 * s * t, .1453 * m * q + .1092 * s * q, .1452 * m * q + .1105 * s, .1437 * m * q * q + .1074 * s * q * q].map(x => 1 / (1 + Math.exp(-x))); return [Math.min(...v), Math.max(...v)]; };
 const htImp = a => a < 0 ? -a / (-a + 100) : 100 / (a + 100);
 const htSim = (G, f) => { const S = HTSIM[Math.abs(G.s).toFixed(1)]; return S ? f(S) : null; };
 const htFlip = (x, dog) => x && (dog ? [x[0], 100 - x[1]] : x);
@@ -1648,14 +1650,15 @@ function htOut(G) {
 function htHTML(g) {
   const k = g.away.ab + "@" + g.home.ab, O = ODDS.nfl[k], sp = O && O.s && parseFloat(O.s[0]); if (!O || !isFinite(sp)) return "";
   const nm = x => parseFloat(String(x).replace("−", "-")), ml = (O.ml || []).map(nm), af = sp <= 0, s = Math.abs(sp), F = af ? g.away : g.home, U = af ? g.home : g.away;
-  const G = HTG[k] = {t: 0, m: -7, g: "-", a: "175", ...(HTG[k] || {}), s, ml: ml.length === 2 && ml.every(v => Math.abs(v) >= 100) ? (af ? ml : [ml[1], ml[0]]) : null, n: [esc(F.name), esc(U.name)]}, fn = G.n[0], x = htSim(G, S => S.t), p7 = htP(s, -7), q = htImp(-175), w0 = htPre({...G, t: 0}), R = htRange(G, false, -7);
+  const G = HTG[k] = {t: 0, m: -7, g: "-", a: "175", ...(HTG[k] || {}), s, ml: ml.length === 2 && ml.every(v => Math.abs(v) >= 100) ? (af ? ml : [ml[1], ml[0]]) : null, n: [esc(F.name), esc(U.name)]}, fn = G.n[0], x = htSim(G, S => S.t), p7 = htP(s, -7), q = htImp(-175), w0 = htPre({...G, t: 0}), tot = O.o ? parseFloat(O.o[0]) : NaN, tv = tot > 25 && tot < 75 ? htTot(s, -7, tot).map(htPc) : null, R = htRange(G, false, -7);
   const opt = (v, l, on) => `<option value="${v}"${on ? " selected" : ""}>${l}</option>`;
   const line = `${s ? `If the ${fn} trail by 7 or less` : `A team trailing by 7 or less in an even game`}, ${s ? "their" : "its"} win chance is ${htPc(p7)} to ${htPc(htP(s, -1))}${w0 == null ? "" : `, against ${htPc(w0)} before the game`}.`;
   return `<details open data-ht="${k}"><summary><b>If you're watching at halftime <em class="ht-t">Testing</em></b><i>Open</i><span>${line}</span></summary><div class="bk-b">
     <h4>1. Find the win chance</h4><p>${s ? `The ${fn} were ${s}-point favorites before the game.` : "The line had this game even."} ${x && x[0] >= 50 ? `Teams like them that trailed by 1 to 7 at the half won ${Math.round(x[1])}% of ${x[0]} games.` : ""} The smaller the deficit, the higher the chance in each row.${w0 == null ? "" : ` The change column is in points, against the ${htPc(w0)} the betting market gave them before kickoff.`}</p>
     <div data-htt>${htTable(G)}</div>
     <div class="bk-ev"><b>Is this about these two teams?</b> Yes, through the pregame spread. ${s ? `The ${fn} are ${s}-point favorites because of both offenses, both defenses, home field and what's at stake.` : "This game is even because of both offenses, both defenses, home field and what's at stake."} ${s >= 5 ? `A 3-point favorite down 7 at the half has a ${htPc(htP(3, -7))} chance. The ${fn} have ${htPc(p7)}.` : `A 10-point favorite down 7 at the half has a ${htPc(htP(10, -7))} chance. The ${fn} have ${htPc(p7)}.`}</div>
-    <div class="bk-ev"><b>Does a strong offense against a weak defense change it further?</b> Not that we can find. We tested offense, defense, points scored, the game total, and a team still in the race against one that's eliminated. Once the spread was counted, none of them reliably moved the halftime number.</div>
+    <div class="bk-ev"><b>Does a strong offense against a weak defense change it further?</b> Not that we can find. We tested offense, defense, points scored, and a team still in the race against one that's eliminated. Once the spread was counted, none of them reliably moved the halftime number.</div>
+    ${tv ? `<div class="bk-ev"><b>What about this game's total of ${tot}?</b> We tried five formulas that also use the total. For the ${fn} down 7 they say ${tv[0] === tv[1] ? tv[0] : tv[0].slice(0, -1) + " to " + tv[1]}, against ${htPc(p7)} here. None of them forecast 5,643 past games better, so we left the total out. Second halves swing almost as much in low-total games as in high-total ones. Favorites down 4 to 10 did come back a bit less often in low-total games, but there aren't enough of those games to be sure.</div>` : ""}
     <h4>2. Check your book's price</h4><p>A live moneyline is also a win chance. It tells you how often the team has to win for you to break even.</p>
     <div class="ht-f"><label>Team<select data-htf="t">${G.n.map((n, i) => opt(i, n, G.t === i)).join("")}</select></label>
     <label>At the half<select data-htf="m">${Array.from({length: 35}, (_, i) => i - 17).map(m => opt(m, htLab(m), G.m === m)).join("")}</select></label>
