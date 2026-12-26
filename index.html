@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226153546-4ce1b04b"><script>(function(){var me="20261226153546-4ce1b04b";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226154004-0d7c637f"><script>(function(){var me="20261226154004-0d7c637f";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Sat Dec 26, 10:34 AM ET</b></span>
+      <span class="pver">Page version <b>Sat Dec 26, 10:39 AM ET</b></span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -970,6 +970,9 @@ function lwTop(lg) {
 const injOf = (() => { const m = {}; for (const lg of Object.values(DATA.leagues || {})) for (const g of (lg.games || [])) for (const p of (g.players || [])) if (["out","doubtful","questionable"].includes(p.s)) m[p.n] = p.s; return n => m[n] || ""; })();
 const injTag = n => { const st = injOf(n); return st ? ` <span style="display:inline-block;padding:0 6px;border-radius:999px;font-size:10.5px;color:#0D0F11;background:${st === "out" ? "var(--out)" : "var(--q)"}">${st === "out" ? "Out" : st === "doubtful" ? "Doubtful" : "Questionable"}</span>` : ""; };
 
+/*LV-BADGE*/
+const lvBadge = l => { const c = /^Hot/.test(l) ? "#E06464" : /^Warm/.test(l) ? "#E5BF55" : /^Cold/.test(l) ? "#6BADE5" : "var(--mute)";
+  return `<span style="font:700 11px Inter,sans-serif;color:${c};border:1px solid ${c};border-radius:6px;padding:1px 6px;white-space:nowrap">${esc(l)}</span>`; };
 function scanPropsHTML(lg, k) {
   const S = (SCANP[lg] || {})[k]; if (!S) return "";
   const td = 'style="padding:7px 8px;vertical-align:top;white-space:normal"';
@@ -977,7 +980,7 @@ function scanPropsHTML(lg, k) {
     <div class="an-sc" style="padding:0 8px"><table class="sp"><thead><tr><th>Player</th><th>Line</th><th>Best Over</th><th>Best Under</th></tr></thead><tbody>${S.lines.map(r => `<tr><td ${td}>${esc(r.p)}<br><small class="pr">${esc(r.st)}</small></td><td ${td}>${esc(r.ln || "Yes")}</td><td ${td}>${esc(r.over)}</td><td ${td}>${esc(r.under)}</td></tr>`).join("")}</tbody></table></div>
     <div class="osrc">Real sportsbook prices (Canadian and US books via The Odds API). Lines only: our NFL props model is still in the lab, so these are not rated. Information only, not betting advice.</div>`;
   return `<div class="sh">Every prop we priced <span>${S.n} prices · ${S.players} players · read ${esc(SCANP.read)}</span></div>
-    <div class="an-sc" style="padding:0 8px"><table class="sp"><thead><tr><th>Player and bet</th><th>Best price</th><th>Level</th></tr></thead><tbody>${S.rows.map(r => `<tr><td ${td}>${esc(r.p)}${injTag(r.p)}<br><small class="pr">${esc(r.sd)} ${esc(r.ln)} ${esc(r.st)}</small></td><td ${td}>${esc(r.pr)}<br><small class="pr">${esc(r.bk)}</small></td><td ${td}>${esc(r.lv)}<br><small class="pr">${r.ch}% vs ${r.be}%</small></td></tr>${bpProp(lg, k, r)}`).join("")}</tbody></table></div>
+    <div class="an-sc" style="padding:0 8px"><table class="sp"><thead><tr><th>Player and bet</th><th>Best price</th><th>Level</th></tr></thead><tbody>${S.rows.map(r => `<tr><td ${td}>${esc(r.p)}${injTag(r.p)}<br><small class="pr">${esc(r.sd)} ${esc(r.ln)} ${esc(r.st)}</small></td><td ${td}>${esc(r.pr)}<br><small class="pr">${esc(r.bk)}</small></td><td ${td}>${lvBadge(r.lv)}<br><small class="pr">${r.ch}% vs ${r.be}%</small></td></tr>${bpProp(lg, k, r)}`).join("")}</tbody></table></div>
     <div class="osrc">The 8 best-rated props in this game from today's full scan (up to 8 books). Our chance comes from the other books' consensus after our honest discount; a spot needs Cold (52.4%+ at -110) to show as an opportunity. Hot is provisional until more are graded. Information only, not betting advice.</div>`;
 }
 
@@ -1136,14 +1139,12 @@ function renderProps() {
   const spots = propSpots();
   const ALL = scanAll(), RT = scanRated(), SH = ppf === "rated" ? RT : ALL, NFLL = nflPropLines();
   const td = 'style="padding:7px 8px;vertical-align:top;white-space:normal"';
-  $("tally").textContent = `${RT.length} rated prop spots · ${ALL.length} priced props shown${NFLL.length ? " · NFL lines for " + NFLL.length + " games" : ""}`;
-  const priced = `<section class="lst" style="padding:6px 14px 10px"><div class="sh" style="padding:8px 0 4px">Today's priced props · NBA and NHL <span>real sportsbook prices · read ${esc(SCANP.read)}</span></div>
-    <div class="fchips" role="group" aria-label="Which props">${[["rated","Rated spots (Cold or better)", RT.length],["all","Every prop shown", ALL.length]].map(([k, l, n]) => `<button class="fc" data-pp="${k}" aria-pressed="${ppf === k}">${l}<small>${n}</small></button>`).join("")}</div>
-    ${SH.length ? `<div class="an-sc"><table class="sp"><thead><tr><th>Player and bet</th><th>Best price</th><th>Level</th></tr></thead><tbody>${SH.map(r => `<tr data-open="${r.lg}|g-${r.lg}-${esc(r.k.replace("@", "-"))}|props" tabindex="0" style="cursor:pointer"><td ${td}><b>${esc(r.p)}</b>${injTag(r.p)}<br><small class="pr">${esc(r.sd)} ${esc(r.ln)} ${esc(r.st)} · ${r.lg.toUpperCase()} ${esc(r.k.replace("@", " at "))}</small></td><td ${td}>${esc(r.pr)}<br><small class="pr">${esc(r.bk)}</small></td><td ${td}>${esc(r.lv)}<br><small class="pr">${r.ch}% vs ${r.be}%</small></td></tr>`).join("")}</tbody></table></div>` : `<div class="fnote">No prop prices were read for today's games yet.</div>`}
-    <p class="osrc">The same props as the Opportunity Report and each game's Props tab: the best-rated props in every game from today's full scan (up to 8 books). Our chance comes from the other books' consensus after our honest discount; Cold needs 52.4%+ at -110. Hot is provisional until more are graded. Tap a row to open that game. Information only, not betting advice.</p></section>
-    ${NFLL.length ? `<section class="lst" style="padding:6px 14px 10px"><div class="sh" style="padding:8px 0 4px">NFL prop lines <span>best price across books, not rated</span></div>
-      <div class="an-sc"><table class="sp"><thead><tr><th>Player</th><th>Line</th><th>Best Over</th><th>Best Under</th></tr></thead><tbody>${NFLL.flatMap(([k, S]) => S.lines.map(r => `<tr data-open="nfl|g-nfl-${esc(k.replace("@", "-"))}|props" tabindex="0" style="cursor:pointer"><td ${td}><b>${esc(r.p)}</b><br><small class="pr">${esc(r.st)} · ${esc(k.replace("@", " at "))}</small></td><td ${td}>${esc(r.ln || "Yes")}</td><td ${td}>${esc(r.over)}</td><td ${td}>${esc(r.under)}</td></tr>`)).join("")}</tbody></table></div>
-      <p class="osrc">Real sportsbook prices. Our NFL props model is still in the lab, so these lines are not rated.</p></section>` : ""}`;
+  $("upd").textContent = "prop prices, read " + SCANP.read;
+  $("tally").textContent = `${RT.length} rated prop spots today across NBA and NHL`;
+  const priced = `<section class="lst" style="padding:6px 14px 10px"><div class="sh" style="padding:8px 0 4px">Rated props today · Cold to Hot <span>real sportsbook prices · read ${esc(SCANP.read)}</span></div>
+    ${SH.length ? `<div class="an-sc"><table class="sp"><thead><tr><th>Player and bet</th><th>Best price</th><th>Level</th></tr></thead><tbody>${SH.map(r => `<tr data-open="${r.lg}|g-${r.lg}-${esc(r.k.replace("@", "-"))}|props" tabindex="0" style="cursor:pointer"><td ${td}><b>${esc(r.p)}</b>${injTag(r.p)}<br><small class="pr">${esc(r.sd)} ${esc(r.ln)} ${esc(r.st)} · ${r.lg.toUpperCase()} ${esc(r.k.replace("@", " at "))}</small></td><td ${td}>${esc(r.pr)}<br><small class="pr">${esc(r.bk)}</small></td><td ${td}>${lvBadge(r.lv)}<br><small class="pr">${r.ch}% vs ${r.be}%</small></td></tr>`).join("")}</tbody></table></div>` : `<div class="fnote">No prop prices were read for today's games yet.</div>`}
+    <p class="osrc">Every prop from today's full scan (up to 8 books) that rates Cold or better. Each game's Props tab has the rest of that game's props, and NFL prop lines are in each NFL game's Props tab. Our chance comes from the other books' consensus after our honest discount; Cold needs 52.4%+ at -110. Hot is provisional until more are graded. Tap a row to open that game. Information only, not betting advice.</p></section>
+    `;
   $("games").innerHTML = `<div class="hm" style="grid-template-columns:minmax(0,1fr)"><div class="hm-col">
     <h2 class="hsec">Player props</h2>${priced}
     ${(SOG.players || []).length ? `
