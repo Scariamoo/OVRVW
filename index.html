@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226155525-3f83e8b5"><script>(function(){var me="20261226155525-3f83e8b5";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226160118-49b2bf7f"><script>(function(){var me="20261226160118-49b2bf7f";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Sat Dec 26, 10:52 AM ET</b></span>
+      <span class="pver">Page version <b>Sat Dec 26, 11:00 AM ET</b></span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -1163,6 +1163,18 @@ function wctHTML() {
     ${it.map(row).join("")}${more.length ? `<details><summary style="cursor:pointer;color:var(--acc);font-size:13px;padding-top:6px">Show ${more.length} more</summary>${more.map(row).join("")}</details>` : ""}
     <div class="osrc" style="margin-top:6px">Compared with the page we published before this one, not with a timed feed. Line moves from each game's opener are in Market Intelligence below.</div></div></details>`;
 }
+/*LIVE-PROMO*/
+function livePromoHTML() {
+  const call = lg => (DATA.leagues[lg] && DATA.leagues[lg].games || [])[0];
+  const L = [["nfl", "NFL"], ["nba", "NBA"]].map(([lg, n]) => [lg, n, call(lg)]).filter(x => x[2]);
+  if (!L.length) return "";
+  return `<div style="margin:12px 0 4px;padding:12px 14px;border:1px solid var(--acc);border-radius:14px;background:var(--panel)">
+    <div style="font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--acc)">NEW · TESTING</div>
+    <div style="font-size:16px;font-weight:700;margin:4px 0 2px">Check out our new Live Price Check tool</div>
+    <div style="font-size:14px;color:#C9CFD6">Watching a game? Type your book's live moneyline and see how it compares with our win chance for that score and time. It's in the Model tab of every NFL and NBA game.</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${L.map(([lg, n, g]) => `<button class="fc" data-open="${lg}|g-${lg}-${esc(g.away.ab)}-${esc(g.home.ab)}|model">Try it: ${n} · ${esc(g.away.ab)} at ${esc(g.home.ab)}</button>`).join("")}</div>
+  </div>`;
+}
 function renderHome() {
   const items = miItems(), spots = propSpots(), mv = topMoves(), LG3 = ["nba","nhl","nfl"];
   const nGames = LG3.reduce((a, lg) => a + (DATA.leagues[lg].games || []).length, 0);
@@ -1182,6 +1194,7 @@ function renderHome() {
         <div class="tile"><b style="color:var(--out)">${gtd}</b><span>game-time decisions</span></div>
         <div class="tile"><b style="color:var(--glacier)">${(HSPOTS.n.cold || 0) + (HSPOTS.n.nfl || 0)}</b><span>Cold</span></div>
       </div>
+      ${livePromoHTML()}
       ${wctHTML()}
       <div class="kick">${esc(day)} · ${nGames} games</div>
       <h2 class="hsec">Market Intelligence</h2>
