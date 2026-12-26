@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226153207-55edd51d"><script>(function(){var me="20261226153207-55edd51d";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261226153402-20a4ffff"><script>(function(){var me="20261226153402-20a4ffff";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -87,7 +87,7 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Sat Dec 26, 10:31 AM ET</b></span>
+      <span class="pver">Page version <b>Sat Dec 26, 10:33 AM ET</b></span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -1115,12 +1115,29 @@ function renderHome() {
       <button class="ystd" data-goto="res" style="margin:4px 0 0">${ystdHTML()}</button>
     </div></div>`;
 }
+/*PROPS-TAB-V2*/
+let ppf = "rated";
+const LVO = l => /^Hot/.test(l) ? 0 : /^Warm/.test(l) ? 1 : /^Cold/.test(l) ? 2 : 3;
+const scanAll = () => ["nba","nhl"].flatMap(lg => Object.entries(SCANP[lg] || {}).filter(([k, S]) => S && S.rows).flatMap(([k, S]) => S.rows.map(r => ({...r, lg, k}))))
+  .sort((a, b) => LVO(a.lv) - LVO(b.lv) || (b.ch - b.be) - (a.ch - a.be));
+const scanRated = () => scanAll().filter(r => LVO(r.lv) < 3);
+const nflPropLines = () => Object.entries(SCANP.nfl || {}).filter(([k, S]) => S && S.lines && S.lines.length);
 function renderProps() {
   const R = propRows().filter(p => pf === "all" || !p.star).sort((a, b) => (b.side ? 1 : 0) - (a.side ? 1 : 0) || b.str - a.str);
   const spots = propSpots();
-  $("tally").textContent = `${spots.length} non-star prop spots · ${propRows().length} players projected`;
+  const ALL = scanAll(), RT = scanRated(), SH = ppf === "rated" ? RT : ALL, NFLL = nflPropLines();
+  const td = 'style="padding:7px 8px;vertical-align:top;white-space:normal"';
+  $("tally").textContent = `${RT.length} rated prop spots · ${ALL.length} priced props shown${NFLL.length ? " · NFL lines for " + NFLL.length + " games" : ""}`;
+  const priced = `<section class="lst" style="padding:6px 14px 10px"><div class="sh" style="padding:8px 0 4px">Today's priced props · NBA and NHL <span>real sportsbook prices · read ${esc(SCANP.read)}</span></div>
+    <div class="fchips" role="group" aria-label="Which props">${[["rated","Rated spots (Cold or better)", RT.length],["all","Every prop shown", ALL.length]].map(([k, l, n]) => `<button class="fc" data-pp="${k}" aria-pressed="${ppf === k}">${l}<small>${n}</small></button>`).join("")}</div>
+    ${SH.length ? `<div class="an-sc"><table class="sp"><thead><tr><th>Player and bet</th><th>Best price</th><th>Level</th></tr></thead><tbody>${SH.map(r => `<tr data-open="${r.lg}|g-${r.lg}-${esc(r.k.replace("@", "-"))}|props" tabindex="0" style="cursor:pointer"><td ${td}><b>${esc(r.p)}</b>${injTag(r.p)}<br><small class="pr">${esc(r.sd)} ${esc(r.ln)} ${esc(r.st)} · ${r.lg.toUpperCase()} ${esc(r.k.replace("@", " at "))}</small></td><td ${td}>${esc(r.pr)}<br><small class="pr">${esc(r.bk)}</small></td><td ${td}>${esc(r.lv)}<br><small class="pr">${r.ch}% vs ${r.be}%</small></td></tr>`).join("")}</tbody></table></div>` : `<div class="fnote">No prop prices were read for today's games yet.</div>`}
+    <p class="osrc">The same props as the Opportunity Report and each game's Props tab: the best-rated props in every game from today's full scan (up to 8 books). Our chance comes from the other books' consensus after our honest discount; Cold needs 52.4%+ at -110. Hot is provisional until more are graded. Tap a row to open that game. Information only, not betting advice.</p></section>
+    ${NFLL.length ? `<section class="lst" style="padding:6px 14px 10px"><div class="sh" style="padding:8px 0 4px">NFL prop lines <span>best price across books, not rated</span></div>
+      <div class="an-sc"><table class="sp"><thead><tr><th>Player</th><th>Line</th><th>Best Over</th><th>Best Under</th></tr></thead><tbody>${NFLL.flatMap(([k, S]) => S.lines.map(r => `<tr data-open="nfl|g-nfl-${esc(k.replace("@", "-"))}|props" tabindex="0" style="cursor:pointer"><td ${td}><b>${esc(r.p)}</b><br><small class="pr">${esc(r.st)} · ${esc(k.replace("@", " at "))}</small></td><td ${td}>${esc(r.ln || "Yes")}</td><td ${td}>${esc(r.over)}</td><td ${td}>${esc(r.under)}</td></tr>`)).join("")}</tbody></table></div>
+      <p class="osrc">Real sportsbook prices. Our NFL props model is still in the lab, so these lines are not rated.</p></section>` : ""}`;
   $("games").innerHTML = `<div class="hm" style="grid-template-columns:minmax(0,1fr)"><div class="hm-col">
-    <h2 class="hsec">Player props</h2>
+    <h2 class="hsec">Player props</h2>${priced}
+    ${(SOG.players || []).length ? `
     <p class="hsub" style="margin:0 2px">Our projection against the player's season average and a reference line. Non-stars first: the role players most sites skip.</p>
     <div class="fchips" role="group" aria-label="Which players">${[["ns","Non-stars"],["all","All players"]].map(([k, l]) => `<button class="fc" data-pf="${k}" aria-pressed="${pf === k}">${l}</button>`).join("")}</div>
     <section class="lst" style="padding:6px 14px 10px"><div class="sh" style="padding:8px 0 4px">NHL · shots on goal <span>model run ${esc(SOG.posted)}</span></div>
@@ -1128,8 +1145,7 @@ function renderProps() {
       ${R.map(p => `<tr data-open="nhl|${esc(p.gid)}|props" tabindex="0"><td><b>${esc(p.n)}</b>${p.star ? ' <span class="pr">star</span>' : ""}<small>${esc(p.t)} ${esc(p.pos)} · ${esc(p.g.replace("@", " at "))} ${esc(p.time)}${p.note ? " · " + esc(p.note) : ""}</small></td><td>${p.avg.toFixed(2)}</td><td>${p.proj.toFixed(2)}</td><td>${p.line}</td><td class="${p.side ? "amb" : ""}"><b>${p.side ? p.side + " " + (p.side === "Under" ? 100 - Math.round(p.p_over) : Math.round(p.p_over)) + "%" : "—"}</b><small>over ${Math.round(p.p_over)}%</small></td></tr>`).join("")}
       </tbody></table></div>
       <p class="osrc">* Reference line, not a sportsbook line. A lean needs ${PLEAN}% or more. ${esc(SOG.intro)}</p>
-      <p class="osrc">${esc(SOG.note)}</p></section>
-    <div class="lab"><b>NBA role-player points, rebounds and assists</b> and <b>NFL yards and receptions</b> are being built and backtested in our model lab. They show up here once they pass testing.</div>
+      <p class="osrc">${esc(SOG.note)}</p></section>` : ""}
   </div></div>`;
 }
 function paintRow(id) {
@@ -1176,7 +1192,7 @@ const players = L => (L.games||[]).flatMap(g => g.players);
 const gtdCount = L => players(L).filter(p => ["questionable","doubtful","probable"].includes(p.s)).length;
 
 $("tabs").innerHTML = ORDER.map(k => { const L = DATA.leagues[k];
-  return `<button class="tab" role="tab" data-l="${k}" aria-selected="${k===league}">${L.label}<small>${L.home ? miItems().length + " signals" : L.props ? propSpots().length + " spots" : L.res ? "Last night" : L.off ? "Offseason" : L.ana ? "Test · " + ANA.nhl.filter(g => verdict(g).lvl !== "pass").length + " opportunities" : L.bets ? "" : L.top ? (TOP.news.length + topMoves().length) + " alerts" : L.mma ? MMA.fights.length + " fights" : gtdCount(L) + " to watch"}</small></button>`; }).join("");
+  return `<button class="tab" role="tab" data-l="${k}" aria-selected="${k===league}">${L.label}<small>${L.home ? miItems().length + " signals" : L.props ? scanRated().length + " spots" : L.res ? "Last night" : L.off ? "Offseason" : L.ana ? "Test · " + ANA.nhl.filter(g => verdict(g).lvl !== "pass").length + " opportunities" : L.bets ? "" : L.top ? (TOP.news.length + topMoves().length) + " alerts" : L.mma ? MMA.fights.length + " fights" : gtdCount(L) + " to watch"}</small></button>`; }).join("");
 
 const chips = [["all","All",""],["questionable","Questionable","var(--q)"],["doubtful","Doubtful","var(--dbt)"],["probable","Expected to play","var(--prob)"],["out","Out","var(--out)"],["cleared","Cleared","var(--ok)"]];
 $("chips").innerHTML = chips.map(([k,l,c]) =>
@@ -1725,6 +1741,8 @@ const v2click = e => {
   const mf = e.target.closest("[data-mf]");
   if (mf) { mif = mf.dataset.mf; render(); return; }
   if (e.target.closest("[data-miall]")) { miAll = true; render(); return; }
+  const ppb = e.target.closest("[data-pp]");
+  if (ppb) { ppf = ppb.dataset.pp; render(); return; }
   const pfb = e.target.closest("[data-pf]");
   if (pfb) { pf = pfb.dataset.pf; render(); return; }
 };
