@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261227191734-791fb2b0"><script>(function(){var me="20261227191734-791fb2b0";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261227232940-1e1cfe9b"><script>(function(){var me="20261227232940-1e1cfe9b";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -2955,6 +2955,7 @@ $("key").innerHTML = Object.values(ST).map(s => `<span style="--c:${s.c}"><i></i
 .ls-l{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;line-height:1.5}.ls-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ls-l b{font-weight:800}.ls-l.lo{color:var(--mute)}
 .ls-n{font-size:11.5px;color:var(--mute);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:17px}
 .ls-r{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0 0 8px;padding:7px 10px;border-radius:9px;background:var(--panel2);font-size:14px}.ls-r b{font-size:16px}.ls-r small{color:var(--mute);font-size:12.5px}
+.ls-p{margin:0 0 7px;font-size:12.5px;line-height:1.35;color:var(--mute)}.ls-p b{color:var(--q);font-weight:700}.gp>.ls-p{margin:12px 16px 0}
 .ls-b{margin:12px 14px 4px;overflow-x:auto}.ls-b table{width:100%;border-collapse:collapse;font-size:14px}.ls-b th,.ls-b td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--line)}.ls-b th{font-size:12px;color:var(--mute);font-weight:600}.ls-b th:first-child,.ls-b td:first-child{text-align:left;padding-left:0}.ls-b td:last-child{font-weight:800}
 </style>
 <script>
@@ -3075,7 +3076,12 @@ $("key").innerHTML = Object.values(ST).map(s => `<span style="--c:${s.c}"><i></i
     info.textContent = at ? `${PROVIDER.name} · updated ${clock(new Date(at))} ET` : "";
     G.forEach(g => {
       const el = !isMma(g) && rowOf(g.lg, g.away.ab, g.home.ab); if (!el) return;
-      const show = !g.noScore && sameDay(g), row = el.querySelector(".grow"), live = el.querySelector('.gp[data-p="live"]');
+      const show = !g.noScore && sameDay(g), row = el.querySelector(".grow"), live = el.querySelector('.gp[data-p="live"]'), lines = el.querySelector('.gp[data-p="lines"]');
+      // once a game has started, say plainly that the lines on its card are from before the game (read time = the card's own "Lines from ..., as of ..." text)
+      const old = lines && [...lines.children].filter(x => x.className !== "ls-p").map(x => x.textContent).join(" ").match(/, as of (?:[^.]*? read )?((?:[A-Z][a-z]{2},? (?:[A-Z][a-z]{2} \d{1,2}, )?)?\d{1,2}:\d{2} [AP]M)/), hasLines = !!el.querySelector(".grow .px");
+      const pre = show && hasLines && `<b>Pregame lines, not live odds.</b>${old ? ` Read ${esc(old[1])} ET.` : ""}`;
+      if (row) put(row, "ls-p", pre, x => row.querySelector(".grg").before(x));
+      if (lines) put(lines, "ls-p", pre, x => lines.prepend(x));
       if (row) put(row, "ls-r", show && `<span${g.state === "in" ? ' class="ls-on"' : ""}>${esc(g.status)}</span><b>${esc(g.away.ab)} ${esc(g.away.score)}, ${esc(g.home.ab)} ${esc(g.home.score)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ""}`, x => row.querySelector(".grt").after(x));
       if (live) put(live, "ls-b", show && g.cols.length && `<table><thead><tr><th>${esc(g.status)}</th>${g.cols.map(c => `<th>${esc(c)}</th>`).join("")}<th>Score</th></tr></thead><tbody>${[g.away, g.home].map(x => `<tr><td>${esc(x.name)}</td>${g.cols.map((c, i) => `<td>${esc(x.parts[i] == null ? "" : x.parts[i])}</td>`).join("")}<td>${esc(x.score)}</td></tr>`).join("")}</tbody></table>`, x => live.prepend(x));
     });
