@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261227112514-d50965c1"><script>(function(){var me="20261227112514-d50965c1";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261227140736-d50965c1"><script>(function(){var me="20261227140736-d50965c1";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -121,6 +121,7 @@ button{font:inherit;color:inherit}
 .jump a{flex:none;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:700 16px/1.1 Inter,system-ui,sans-serif;white-space:nowrap}
 .jump a small{display:block;font:500 12px Inter,system-ui,sans-serif;color:var(--mute)}
 </style>
+<!--LIVE-STRIP--><section class="wrap ls" id="ls" aria-label="Live scores" hidden><div class="ls-h"><h2>Live scores</h2><span></span></div><div class="ls-s"></div></section><!--/LIVE-STRIP-->
 <div class="wrap">
   <div class="lnote" id="lnote"></div>
   <div id="alerts"></div>
@@ -674,6 +675,12 @@ table.sp td.bp-more{text-align:left;white-space:normal;font-size:12.5px;line-hei
 <h3>How accurate is this?</h3><p>We tested it on past seasons the math had not seen: 3,256 NFL games, about 21,900 NBA games and 4,918 NHL games. The average chance landed within 3 points of what really happened in the NFL, within 1 in the NBA and within 1.5 in the NHL. For player props we tested NBA points, rebounds and assists, NHL shots on goal, and NFL receiving and rushing yards on real lines. NFL passing yards missed our accuracy check, so we do not show it. Other props are marked "Less tested".</p>
 <h3>Does a better price than your number mean a good bet?</h3><p>Not by itself. It can mean the price is out of date or that there is news we have not seen. The numbers start from the sportsbooks' own main line, so they cannot tell you the main line is wrong.</p>
 <p>Free odds comparison, line movement, injuries and player props for each game are on that game's card in the NBA, NHL and NFL tabs. Information only, not betting advice.</p></details></div></section><!--/AL-GUIDE-->
+<!--LIVE-GUIDE--><section class="wrap" id="live-scores"><div class="ref fs-g"><details><summary><h2>Live scores: NFL, NBA, NHL, MLB and UFC</h2></summary>
+<p>Free live scores sit at the top of the Home tab and at the top of each sport's tab, next to the odds comparison, line movement, injuries and player props for the same game.</p>
+<h3>How often do the live scores update?</h3><p>About every 30 seconds while a game is on. They pause when this page is in the background and catch up when you come back.</p>
+<h3>What do the live scores show?</h3><p>The score and the time left in the quarter or period, with possession and down and distance in the NFL. Baseball shows the inning, outs and count. UFC shows the round, the winner and when the fight ended.</p>
+<h3>Where can I see the score by quarter or period?</h3><p>Tap an NFL, NBA or NHL score to open that game's card. If the game has started, its Live tab shows the score by quarter or period.</p>
+<p>Scores can run behind the broadcast, so check your sportsbook before acting on one. Information only, not betting advice.</p></details></div></section><!--/LIVE-GUIDE-->
 <section class="wrap">
   <div class="ref">
     <h2>How this board is sourced</h2>
@@ -2675,5 +2682,153 @@ $("key").innerHTML = Object.values(ST).map(s => `<span style="--c:${s.c}"><i></i
   }
 }
 </script><!--RFOLD-END-->
+<!--LIVE-SCORES-START-->
+<style>
+.ls{padding-top:14px}.ls-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 8px}.ls-h h2{margin:0;font-size:17px}.ls-h span{font-size:12px;color:var(--mute);text-align:right}
+.ls-s{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.ls-s::-webkit-scrollbar{display:none}
+.ls-c{flex:none;width:158px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 11px;text-align:left;color:inherit;font:inherit}button.ls-c{cursor:pointer}.ls-c.on{border-color:var(--acc)}.ls-c.mma{width:200px}
+.ls-t{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--mute);margin-bottom:5px;white-space:nowrap}
+.ls-on{color:var(--acc);font-weight:700}.ls-on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:5px;vertical-align:1px}
+.ls-l{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600;line-height:1.5}.ls-l span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ls-l b{font-weight:800}.ls-l.lo{color:var(--mute)}
+.ls-n{font-size:11.5px;color:var(--mute);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:17px}
+.ls-r{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0 0 8px;padding:7px 10px;border-radius:9px;background:var(--panel2);font-size:14px}.ls-r b{font-size:16px}.ls-r small{color:var(--mute);font-size:12.5px}
+.ls-b{margin:12px 14px 4px;overflow-x:auto}.ls-b table{width:100%;border-collapse:collapse;font-size:14px}.ls-b th,.ls-b td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--line)}.ls-b th{font-size:12px;color:var(--mute);font-weight:600}.ls-b th:first-child,.ls-b td:first-child{text-align:left;padding-left:0}.ls-b td:last-child{font-weight:800}
+</style>
+<script>
+/* LIVE SCORES. Hosted copy only: added by hosting/build_site.py from app-build/livescores/live.html.
+
+   >>> DATA SOURCE: ESPN's public scoreboard feed (site.api.espn.com). PRE-LAUNCH PREVIEW ONLY. <<<
+   ESPN's terms allow personal, non-commercial use, so this MUST be removed or replaced with a licensed
+   feed before launch (lawyer list L53; planned replacement: BALLDONTLIE, called through our own server so
+   the key stays out of the page).
+
+   TO CHANGE PROVIDER: replace the PROVIDER object only. Everything below it reads just this shape:
+     PROVIDER.name                        credit shown next to the scores
+     PROVIDER.fetchGames(lg, day, signal) lg = nfl|nba|nhl|mlb|mma, day = "YYYYMMDD" (US Eastern)
+       -> Promise of [{id, lg, state: "pre"|"in"|"post", start: Date, status: "Q3 8:42", note: "3rd & 7 at KC 35",
+                       noScore: bool, cols: ["1","2",...], away: side, home: side}]
+          side = {ab, name, score, win: bool, parts: ["7","3",...]}   ab must match the app's team codes */
+(() => {
+  const PROVIDER = (() => {
+    const PATH = {nfl: "football/nfl", nba: "basketball/nba", nhl: "hockey/nhl", mlb: "baseball/mlb", mma: "mma/ufc"};
+    const CODE = {nhl: {UTA: "UTAH"}};                 // ESPN code -> app code, where they differ
+    const REG = {nfl: 4, nba: 4, nhl: 3, mlb: 9};
+    const ot = (lg, p) => p - REG[lg] === 1 ? "OT" : lg === "nhl" ? "SO" : (p - REG[lg]) + "OT";
+    const per = (lg, p) => p > REG[lg] ? ot(lg, p) : (lg === "nhl" ? "P" : "Q") + p;
+    const status = (lg, st) => {
+      const t = st.type || {}, n = t.name || "", p = st.period || 0;
+      if (t.state !== "in" || lg === "mlb" || /DELAY|SUSPEND/.test(n)) return t.shortDetail || t.description || "";
+      if (n === "STATUS_HALFTIME") return "Halftime";
+      if (n === "STATUS_END_PERIOD") return "End " + per(lg, p);
+      return lg === "nhl" && p > 4 ? "Shootout" : per(lg, p) + " " + (st.displayClock || "");
+    };
+    const note = (lg, c) => {
+      const s = c.situation || {};
+      if (lg === "nfl" && s.downDistanceText) {
+        const T = c.competitors.find(x => x.id === s.possession);
+        return (T ? T.team.abbreviation + " " : "") + s.downDistanceText;
+      }
+      if (lg === "mlb" && s.outs != null) return `${s.outs} out, count ${s.balls || 0}-${s.strikes || 0}`;
+      return "";
+    };
+    const game = (lg, e) => {
+      const c = e.competitions[0], st = c.status || e.status, t = st.type;
+      const side = w => {
+        const x = c.competitors.find(y => y.homeAway === w), ab = x.team.abbreviation;
+        return {ab: (CODE[lg] || {})[ab] || ab, name: x.team.shortDisplayName || ab, score: x.score, win: !!x.winner, parts: (x.linescores || []).map(l => l.displayValue)};
+      };
+      const away = side("away"), home = side("home"), n = Math.max(away.parts.length, home.parts.length);
+      return {id: e.id, lg, state: t.state, start: new Date(e.date), status: status(lg, st), note: t.state === "in" ? note(lg, c) : "",
+        noScore: t.state === "pre" || /POSTPONED|CANCEL/.test(t.name), cols: Array.from({length: n}, (_, i) => lg === "mlb" || i < REG[lg] ? String(i + 1) : ot(lg, i + 1)), away, home};
+    };
+    const bouts = e => e.competitions.map((c, i) => {
+      const st = c.status, [a, b] = [...c.competitors].sort((x, y) => x.order - y.order), end = `R${st.period} ${st.displayClock}`;
+      const side = x => ({ab: "", name: x.athlete.shortName || x.athlete.displayName, score: x.winner ? "W" : "", win: !!x.winner, parts: []});
+      return {id: e.id + "-" + (c.id || i), lg: "mma", ord: i, state: st.type.state, start: new Date(c.date || e.date), noScore: st.type.state !== "post",
+        status: st.type.state === "in" ? (/END/.test(st.type.name) ? "End R" + st.period : end) : st.type.shortDetail || "", note: st.type.state === "post" && st.period ? "Ended " + end : (c.type || {}).abbreviation || "", cols: [], away: side(a), home: side(b)};
+    });
+    return {name: "ESPN", fetchGames: async (lg, day, signal) => {
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${PATH[lg]}/scoreboard?dates=${day}`, {signal, credentials: "omit", referrerPolicy: "no-referrer"});
+      if (!r.ok) throw new Error("scores " + r.status);
+      return ((await r.json()).events || []).flatMap(e => { try { return lg === "mma" ? bouts(e) : [game(lg, e)]; } catch (err) { return []; } });   // one odd game never hides the rest
+    }};
+  })();
+
+  // ----- everything below is provider-neutral -----
+  const LGS = ["nfl", "nba", "nhl", "mlb", "mma"], SEC = 1000, MIN = 60 * SEC;
+  const LIVE_EVERY = 30 * SEC, IDLE_EVERY = 30 * MIN;
+  const S = Object.fromEntries(LGS.map(l => [l, {games: [], day: "", next: 0, fails: 0, at: 0, busy: false}]));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const et = (d, o) => new Intl.DateTimeFormat("en-US", {timeZone: "America/New_York", ...o}).format(d);
+  const clock = d => et(d, {hour: "numeric", minute: "2-digit"});
+  const etDay = d => new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"}).format(d).replace(/-/g, "");
+  const today = () => etDay(new Date(Date.now() - 6 * 60 * MIN));      // the sports day turns over at 6 AM ET, so late games stay up overnight
+  const box = document.getElementById("ls"), strip = box.querySelector(".ls-s"), info = box.querySelector(".ls-h span"), board = document.getElementById("games"), tabs = document.getElementById("tabs");
+  const tab = () => (tabs.querySelector('[aria-selected="true"]') || {dataset: {}}).dataset.l;
+  const wanted = () => { const t = tab(); return t === "home" ? LGS : LGS.includes(t) ? [t] : []; };
+
+  // ask again every 30 s only while a game in that league is on; otherwise wait for the next start
+  const wait = G => {
+    if (G.some(g => g.state === "in")) return LIVE_EVERY;
+    const now = Date.now(), up = G.filter(g => g.state === "pre").map(g => g.start - now);
+    return up.length ? Math.max(MIN, Math.min(IDLE_EVERY, ...up)) : IDLE_EVERY;
+  };
+  async function load(lg) {
+    const s = S[lg], day = today(), ac = new AbortController(), t = setTimeout(() => ac.abort(), 10 * SEC);
+    s.busy = true;
+    try {
+      const G = await PROVIDER.fetchGames(lg, day, ac.signal);
+      Object.assign(s, {games: G, day, fails: 0, at: Date.now(), next: Date.now() + wait(G)});
+    } catch (e) { s.fails++; s.next = Date.now() + Math.min(15 * MIN, LIVE_EVERY * 2 ** s.fails); }
+    clearTimeout(t); s.busy = false; draw(); plan();
+  }
+  let timer = 0;
+  function plan() {
+    clearTimeout(timer); if (document.hidden) return;                 // nothing is requested while the page is in the background
+    const due = [];
+    wanted().forEach(lg => { const s = S[lg]; if (s.day && s.day !== today()) s.next = 0; if (s.busy) return; if (s.next <= Date.now()) load(lg); else due.push(s.next); });
+    if (due.length) timer = setTimeout(plan, Math.max(SEC, Math.min(...due) - Date.now()));
+  }
+
+  const isMma = g => g.lg === "mma", rank = {in: 0, pre: 1, post: 2};
+  const line = (g, x, y) => `<div class="ls-l${g.state === "post" && y.win ? " lo" : ""}"><span>${esc(isMma(g) ? x.name : x.ab)}</span><b>${g.noScore ? "" : esc(x.score)}</b></div>`;
+  const when = g => g.state === "in" ? `<span class="ls-on">${esc(g.status)}</span>` : `<span>${g.state === "pre" ? clock(g.start) + " ET" : esc(g.status)}</span>`;
+  const card = g => { const T = isMma(g) || g.lg === "mlb" ? "div" : "button";
+    return `<${T} class="ls-c${g.state === "in" ? " on" : ""}${isMma(g) ? " mma" : ""}"${T === "button" ? ` data-ls="${esc(g.lg)}|${esc(g.away.ab)}|${esc(g.home.ab)}"` : ""}><div class="ls-t">${when(g)}<span>${isMma(g) ? "UFC" : g.lg.toUpperCase()}</span></div>${line(g, g.away, g.home)}${line(g, g.home, g.away)}<div class="ls-n">${esc(g.note)}</div></${T}>`; };
+  const rowOf = (lg, a, h) => document.getElementById(`g-${lg}-${a}-${h}`) || document.getElementById(`g-${lg}-${h}-${a}`);
+  // the board may already show tomorrow's slate: only mark a card when the page date is this game's date (NFL cards cover the week)
+  const sameDay = g => { if (g.lg === "nfl") return true; const m = (document.getElementById("when").textContent || "").match(/[A-Z][a-z]{2} \d{1,2}\b/); return !m || m[0] === et(g.start, {month: "short", day: "numeric"}); };
+  const put = (host, cls, html, place) => { let el = host.querySelector("." + cls); if (!html) { if (el) el.remove(); return; } if (!el) { el = document.createElement("div"); el.className = cls; place(el); } if (el._h !== html) { el.innerHTML = html; el._h = html; } };
+
+  function draw() {
+    const L = wanted(), G = L.flatMap(l => S[l].day === today() ? S[l].games : []);
+    G.sort((a, b) => rank[a.state] - rank[b.state] || a.start - b.start || (a.ord || 0) - (b.ord || 0));
+    box.hidden = !G.length;
+    const html = G.map(card).join("");
+    if (strip._h !== html) { strip.innerHTML = html; strip._h = html; }
+    const n = G.filter(g => g.state === "in").length, at = Math.max(...L.map(l => S[l].at), 0);
+    box.querySelector("h2").textContent = n ? `Live scores · ${n} on now` : "Live scores";
+    info.textContent = at ? `${PROVIDER.name} · updated ${clock(new Date(at))} ET` : "";
+    G.forEach(g => {
+      const el = !isMma(g) && rowOf(g.lg, g.away.ab, g.home.ab); if (!el) return;
+      const show = !g.noScore && sameDay(g), row = el.querySelector(".grow"), live = el.querySelector('.gp[data-p="live"]');
+      if (row) put(row, "ls-r", show && `<span${g.state === "in" ? ' class="ls-on"' : ""}>${esc(g.status)}</span><b>${esc(g.away.ab)} ${esc(g.away.score)}, ${esc(g.home.ab)} ${esc(g.home.score)}</b>${g.note ? `<small>${esc(g.note)}</small>` : ""}`, x => row.querySelector(".grt").after(x));
+      if (live) put(live, "ls-b", show && g.cols.length && `<table><thead><tr><th>${esc(g.status)}</th>${g.cols.map(c => `<th>${esc(c)}</th>`).join("")}<th>Score</th></tr></thead><tbody>${[g.away, g.home].map(x => `<tr><td>${esc(x.name)}</td>${g.cols.map((c, i) => `<td>${esc(x.parts[i] == null ? "" : x.parts[i])}</td>`).join("")}<td>${esc(x.score)}</td></tr>`).join("")}</tbody></table>`, x => live.prepend(x));
+    });
+  }
+
+  strip.addEventListener("click", e => {
+    const b = e.target.closest("[data-ls]"); if (!b) return;
+    const [lg, a, h] = b.dataset.ls.split("|");
+    openTarget(lg); const el = rowOf(lg, a, h); if (el) revealRow(el.id, "live");
+  });
+  let was = tab();
+  new MutationObserver(() => { if (was !== tab()) { was = tab(); strip.scrollLeft = 0; } draw(); plan(); }).observe(board, {childList: true});     // the app redraws the board on every tab change
+  document.addEventListener("visibilitychange", plan);
+  window.addEventListener("online", () => { LGS.forEach(l => { if (S[l].fails) S[l].next = 0; }); plan(); });
+  plan();
+})();
+</script>
+<!--LIVE-SCORES-END-->
 </body>
 </html>
