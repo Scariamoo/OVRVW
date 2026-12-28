@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261228131907-654888bf"><script>(function(){var me="20261228131907-654888bf";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261228132407-81ed9d9d"><script>(function(){var me="20261228132407-81ed9d9d";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -89,9 +89,9 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Mon Dec 28, 8:18 AM ET</b></span>
+      <span class="pver">Page version <b>Mon Dec 28, 8:24 AM ET</b></span>
     </div>
-    <div class="tabs" id="tabs"></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
   </div>
 </header>
 
@@ -525,13 +525,9 @@ table.sp td.bp-more{text-align:left;white-space:normal;font-size:12.5px;line-hei
 .pitch{margin:2px 0 6px;font-size:15px;line-height:1.4;color:#C9CFD6;max-width:70ch}.pitch b{color:var(--ink)}
 .safe{margin:0 0 6px;font-size:13px;line-height:1.4;color:#A9B1BA}.safe a{color:inherit}
 body[data-tab]:not([data-tab=home]) .pitch{display:none}
-/* two rows of tabs: Home and the sports, then the tools. Everything fits, so nothing scrolls sideways. */
-#tabs{display:grid;grid-template-columns:none;gap:4px;overflow:visible}
-#tabs .trow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-#tabs .t-tools{border-top:1px solid var(--line);padding-top:4px}
-#tabs .tab{padding:0 4px;white-space:normal;line-height:1.1}#tabs .tab small{white-space:nowrap}#tabs .tab small:empty{display:none}
-#tabs .t-tools .tab{font-size:14px}
-@media(max-width:760px){#tabs .t-tools{grid-template-columns:repeat(3,minmax(0,1fr))}#tabs .t-tools .tab{font-size:13px;min-height:44px}#tabs .trow .tab{padding:0 2px}}
+/* one strip of tabs that swipes sideways; on a computer it is tightened so every tab fits */
+#tabs .tab small:empty{display:none}
+@media(min-width:1000px){#tabs{gap:1px;padding:5px 3px}#tabs .tab{padding:0 5px;font-size:14px}#tabs .tab small{font-size:10.5px}#tabs .tab[data-l=bets]{white-space:normal;line-height:1.1;width:96px;flex:0 0 96px}}
 /* a faded right edge says "there is more this way"; panel.js sets .more-r only while something is off screen */
 .more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),rgba(0,0,0,.12));mask-image:linear-gradient(to right,#000 calc(100% - 44px),rgba(0,0,0,.12))}
 .bar .srch{order:-1;flex:0 0 170px}
@@ -1470,20 +1466,23 @@ document.addEventListener("input", e => { const i = e.target; if (!i.matches || 
   if (!bad) { if (m) m.remove(); return; } if (!m) { m = document.createElement("div"); m.className = "fr-e"; m.setAttribute("role", "alert"); w.append(m); } m.textContent = "Numbers only: enter an American price such as −130 or +160."; }, true);
 
 // runs after every redraw
+let frAt = "";
 function frAfter() {
   document.body.dataset.tab = league;
+  const T = document.getElementById("tabs"), a = T.querySelector('[aria-selected="true"]');
+  if (a && frAt !== league) { frAt = league; T.scrollLeft = a.offsetLeft - T.offsetLeft - (T.clientWidth - a.offsetWidth) / 2; }   // bring the open tab into sight, only when it changes
   frEdge();
 }
-const FRS = ".ls-s,.gtabs,.fchips,#chips";
+const FRS = ".tabs,.ls-s,.gtabs,.fchips,#chips";
 function frEdge() { document.querySelectorAll(FRS).forEach(x => x.classList.toggle("more-r", x.scrollWidth - x.clientWidth - x.scrollLeft > 6)); }
 document.addEventListener("scroll", e => { if (e.target.matches && e.target.matches(FRS)) frEdge(); }, true);
 window.addEventListener("resize", frEdge); window.addEventListener("load", frAfter);
 document.addEventListener("click", () => setTimeout(frEdge, 0));
 { let t = 0; new MutationObserver(() => { if (!t) t = requestAnimationFrame(() => { t = 0; frEdge(); }); }).observe(document.body, {childList: true, subtree: true}); }
 
-// ----- tabs in two rows: Home and each sport first, then the tools. A new tab joins the tools unless it is listed here. -----
+// ----- one strip of tabs: Home, the sports, then the tools in ORDER. A new tab joins the tools unless it is listed here. -----
 const FRSP = ["home", "nhl", "nba", "nfl", "mma", "mlb"];
-const frTabs = f => [["Sports", FRSP.filter(k => ORDER.includes(k))], ["Tools", ORDER.filter(k => !FRSP.includes(k))]].map(([n, K]) => `<div class="trow t-${n.toLowerCase()}" role="tablist" aria-label="${n}">${K.map(f).join("")}</div>`).join("");
+const frTabs = f => [...FRSP.filter(k => ORDER.includes(k)), ...ORDER.filter(k => !FRSP.includes(k))].map(f).join("");
 
 // ----- Money & moves, NBA and NHL: opening line next to the line now, one sportsbook only -----
 function frMoves(lg, g, note) {
