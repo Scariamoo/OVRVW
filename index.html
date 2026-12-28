@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261228132407-81ed9d9d"><script>(function(){var me="20261228132407-81ed9d9d";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261228132821-dc665515"><script>(function(){var me="20261228132821-dc665515";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -89,7 +89,7 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Mon Dec 28, 8:24 AM ET</b></span>
+      <span class="pver">Page version <b>Mon Dec 28, 8:28 AM ET</b></span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -1480,8 +1480,8 @@ window.addEventListener("resize", frEdge); window.addEventListener("load", frAft
 document.addEventListener("click", () => setTimeout(frEdge, 0));
 { let t = 0; new MutationObserver(() => { if (!t) t = requestAnimationFrame(() => { t = 0; frEdge(); }); }).observe(document.body, {childList: true, subtree: true}); }
 
-// ----- one strip of tabs: Home, the sports, then the tools in ORDER. A new tab joins the tools unless it is listed here. -----
-const FRSP = ["home", "nhl", "nba", "nfl", "mma", "mlb"];
+// ----- one strip of tabs in Ryan's order (Dec 28): Home, Opportunity Report, Props, the sports, then the rest as they stand in ORDER. -----
+const FRSP = ["home", "bets", "props", "nhl", "nba", "nfl", "mma", "mlb"];
 const frTabs = f => [...FRSP.filter(k => ORDER.includes(k)), ...ORDER.filter(k => !FRSP.includes(k))].map(f).join("");
 
 // ----- Money & moves, NBA and NHL: opening line next to the line now, one sportsbook only -----
