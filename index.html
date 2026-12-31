@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261231173048-38321e3b"><script>(function(){var me="20261231173048-38321e3b";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261231174128-c0bc84c1"><script>(function(){var me="20261231174128-c0bc84c1";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Thu Dec 31, 12:30 PM ET</b></span>
+      <span class="pver">Page version <b>Thu Dec 31, 12:41 PM ET</b></span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -572,19 +572,21 @@ body[data-tab]:not([data-tab=home]) .pitch{display:none}
 .pr-bar b small{display:block;font-weight:500;font-size:13px}.pr-one{padding:0}.pr-lg{grid-column:1/-1;list-style:none;margin:2px 0 0;padding:0 0 0 12px;border-left:3px solid var(--blue)}.pr-l .pr-lg li{display:block;border:0;padding:4px 0}.pr-lg b{font-size:14.5px}.pr-lg span{font-size:13px}.pr-lg .w b{color:var(--acc)}.pr-lg .l b{color:#F08A8A}
 </style><!--/PRAC-CSS-->
 <!--LY-CSS--><style>
-/* Accent system (Ryan, Dec 31): emerald = OVRVW and the Opportunity Report, blue = Play Money, violet = simulator and anything live, pink = player props. Red/yellow/light blue belong to Hot/Warm/Cold only. */
-:root{--vio:#B9A2FF;--vio-b:#7C5CE0;--vio-t:#211B38;--pnk:#FF9CCB;--pnk-b:#C4528C;--pnk-t:#321A28;--blu-t:#14233A;--em-t:#13291F}
-.sm .sm-tag{color:var(--vio);border-color:var(--vio-b)}.pr .pr-tag{color:var(--glacier);border-color:var(--blue)}
-.tab[data-l=props] small{color:var(--pnk)}.tab[data-l=sim] small{color:var(--vio)}.tab[data-l=playmoney] small{color:var(--glacier)}.tab[aria-selected=true] small{color:inherit!important}
+/* Accent system (Ryan, Dec 31): emerald = OVRVW and the Opportunity Report, blue = Play Money, the simulator and anything live, rose gold = player props. No purple, no pink. Red/yellow/light blue mean Hot/Warm/Cold. */
+:root{--rose:#F4C0B4;--rose-b:#CF8F84;--rose-t:#3A2422;--blu-t:#14233A;--em-t:#13291F}
+.sm .sm-tag{color:var(--glacier);border-color:var(--blue)}.pr .pr-tag{color:var(--glacier);border-color:var(--blue)}
+.tab[data-l=props] small{color:var(--rose)}.tab[data-l=sim] small{color:var(--glacier)}.tab[data-l=playmoney] small{color:var(--glacier)}.tab[aria-selected=true] small{color:inherit!important}
 .ly,.ly *{box-sizing:border-box}.ly{max-width:860px;margin:0 auto;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.ly h2{font-size:22px;line-height:1.2;margin:0}.ly p{margin:0}
 .ly .d{color:#C9CFD6;font-size:15px;line-height:1.5;max-width:70ch}.ly .f{color:#A9B1BA;font-size:13px;line-height:1.45}
 .ly button{font-family:Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}.ly :focus-visible{outline:3px solid var(--glacier);outline-offset:2px}
 .ly .tiles{margin:0}
-.ly-who{display:none}.ly .ly-who{display:grid;gap:10px;padding:0;margin:0;width:auto;max-width:none}.ly-who p{font-size:16px;line-height:1.5;color:#C9CFD6;max-width:66ch}.ly-who p.ly-lead{font-size:19px;line-height:1.35;font-weight:600;color:var(--ink)}.ly-who p.ly-fine{font-size:14px;color:#A9B1BA}.ly-who b{color:var(--ink)}
+.ly-who{display:none}.ly .ly-who{display:grid;gap:12px;padding:22px 18px 18px;margin:0;width:auto;max-width:none;border-radius:18px;background:var(--acc);color:#0D0F11}.ly-who .ly-k{font:700 13px/1.3 Inter,sans-serif}.ly .ly-who h2{font-size:clamp(38px,11vw,56px);line-height:1.02;letter-spacing:-.035em;font-weight:800}.ly-who p{font-size:16px;line-height:1.5;max-width:62ch}.ly-who p.ly-lead{font-size:20px;line-height:1.3;font-weight:700}.ly-who p.ly-fine{font-size:14px;font-weight:600}
+.ly-who ul{list-style:none;margin:4px 0 0;padding:2px 16px;border-radius:12px;background:#0D0F11;color:var(--ink);display:grid}.ly-who li{padding:12px 0}.ly-who li+li{border-top:1px solid var(--line)}.ly-who li b{display:block;font-size:17px;line-height:1.3;color:var(--acc)}.ly-who li span{font-size:15px;line-height:1.45;color:#C9CFD6}
+@media(min-width:760px){.ly .ly-who{padding:32px 30px 26px}.ly-who ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:4px 20px}.ly-who li+li{border:0}}
 .ly-nav{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .ly-n{--c:var(--line);--t:var(--panel);--k:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;padding:13px 14px;border:1px solid var(--c);border-radius:14px;background:var(--t);width:100%;min-height:64px}
 .ly-n b{font-size:18px;line-height:1.25}.ly-n span{font-size:14.5px;line-height:1.4;color:#C9CFD6;grid-column:1}.ly-n em{font-style:normal;font-weight:600;font-size:13.5px;color:var(--k);grid-column:1;margin-top:3px}.ly-n i{font:400 26px/1 Inter,sans-serif;color:var(--k);grid-column:2;grid-row:1/4}
-.ly-n.em{--c:var(--acc);--t:var(--em-t);--k:var(--acc)}.ly-n.pk{--c:var(--pnk-b);--t:var(--pnk-t);--k:var(--pnk)}.ly-n.vi{--c:var(--vio-b);--t:var(--vio-t);--k:var(--vio)}.ly-n.bl{--c:var(--blue);--t:var(--blu-t);--k:var(--glacier)}
+.ly-n.em{--c:var(--acc);--t:var(--em-t);--k:var(--acc)}.ly-n.pk{--c:var(--rose-b);--t:var(--rose-t);--k:var(--rose)}.ly-n.bl{--c:var(--blue);--t:var(--blu-t);--k:var(--glacier)}
 .ly-sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ly-sp .ly-n{min-height:0}.ly-sp :last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:760px){.ly-nav,.ly-sp{grid-template-columns:repeat(2,minmax(0,1fr))}.ly-sp{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr))}.ly-sp :last-child:nth-child(odd){grid-column:auto}}
 .ly-box{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.ly-box>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:13px 14px 6px}.ly-box>header h2{font-size:18px}.ly-box>header span{font-size:13px;color:#A9B1BA;text-align:right}
@@ -593,12 +595,12 @@ body[data-tab]:not([data-tab=home]) .pitch{display:none}
 .ly-lv{display:inline-block;padding:2px 9px;border-radius:999px;font:700 12px/1.5 Inter,sans-serif;color:#0D0F11;background:#8a919c;white-space:nowrap}.ly-lv.hot{background:#E06464}.ly-lv.warm{background:#E5BF55}.ly-lv.cold{background:#6BADE5}
 .ly-key{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.ly-key table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.35}.ly-key th{font-size:12.5px;color:#A9B1BA;font-weight:600;text-align:left;padding:9px 10px}.ly-key td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:middle}.ly-key td:nth-child(2){font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.ly-key td:first-child{border-left:6px solid #8a919c}.ly-key tr.hot td:first-child{border-left-color:#E06464}.ly-key tr.warm td:first-child{border-left-color:#E5BF55}.ly-key tr.cold td:first-child{border-left-color:#6BADE5}.ly-key p{padding:10px 12px;border-top:1px solid var(--line)}
 .ly-s{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.ly-s>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px;min-height:56px}.ly-s>summary::-webkit-details-marker{display:none}.ly-s>summary h2{font-size:21px}.ly-s>summary span{grid-column:1;font-size:13.5px;color:#A9B1BA}.ly-s>summary::after{content:"+";grid-column:2;grid-row:1/3;font:400 26px/1 Inter,sans-serif;color:var(--acc)}.ly-s[open]>summary::after{content:"−"}
-.ly-s.vi{border-color:var(--vio-b)}.ly-s.vi>summary{background:var(--vio-t)}.ly-s.vi>summary::after{color:var(--vio)}.ly-s.pk{border-color:var(--pnk-b)}.ly-s.pk>summary{background:var(--pnk-t)}.ly-s.pk>summary::after{color:var(--pnk)}.ly-s.em{border-color:var(--acc)}.ly-s.em>summary{background:var(--em-t)}.ly-s.bl{border-color:var(--blue)}.ly-s.bl>summary{background:var(--blu-t)}.ly-s.bl>summary::after{color:var(--glacier)}
+.ly-s.pk{border-color:var(--rose-b)}.ly-s.pk>summary{background:var(--rose-t)}.ly-s.pk>summary::after{color:var(--rose)}.ly-s.em{border-color:var(--acc)}.ly-s.em>summary{background:var(--em-t)}.ly-s.bl{border-color:var(--blue)}.ly-s.bl>summary{background:var(--blu-t)}.ly-s.bl>summary::after{color:var(--glacier)}
 .ly-b{padding:4px 14px 14px;border-top:1px solid var(--line);display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.ly-b>.d{padding-top:8px}.ly-b h3{font-size:16px;margin:10px 0 0}.ly-b h3 small{font-weight:500;color:#A9B1BA;font-size:13px}.ly-b .none{color:#C9CFD6;font-size:15px;padding:4px 0}
 .ly-i{border-top:1px solid var(--line)}.ly-i>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;align-items:center}.ly-i>summary::-webkit-details-marker{display:none}.ly-i b{font-size:16px;line-height:1.3}.ly-i small{grid-column:1/-1;font-size:13px;color:#A9B1BA;line-height:1.4}.ly-i .why{padding:0 0 12px;font-size:14px;line-height:1.5;color:#d5d8de}
 .ly-o>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;min-height:44px;padding:11px 0}
-.ly-t{overflow-x:auto}.ly-t table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.ly-t th{text-align:right;font-size:12.5px;color:#A9B1BA;font-weight:600;padding:6px 5px;vertical-align:bottom;line-height:1.3}.ly-t td{text-align:right;padding:9px 5px;border-top:1px solid var(--line)}.ly-t th:first-child,.ly-t td:first-child{text-align:left;padding-left:0}.ly-t td small{display:block;font-size:12.5px;color:#A9B1BA}.ly-t tr[data-open]{cursor:pointer}.ly-t td b.p{color:var(--vio)}
-.ly-c{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.ly-c button{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700;font-size:16px;padding:6px}.ly-c small{display:block;font-weight:500;font-size:12.5px;color:#A9B1BA}.ly-c [aria-pressed=true]{background:var(--pnk-t);border-color:var(--pnk-b)}.ly-c [aria-pressed=true] small{color:var(--pnk)}
+.ly-t{overflow-x:auto}.ly-t table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}.ly-t th{text-align:right;font-size:12.5px;color:#A9B1BA;font-weight:600;padding:6px 5px;vertical-align:bottom;line-height:1.3}.ly-t td{text-align:right;padding:9px 5px;border-top:1px solid var(--line)}.ly-t th:first-child,.ly-t td:first-child{text-align:left;padding-left:0}.ly-t td small{display:block;font-size:12.5px;color:#A9B1BA}.ly-t tr[data-open]{cursor:pointer}.ly-t td b.p{color:var(--glacier)}
+.ly-c{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.ly-c button{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700;font-size:16px;padding:6px}.ly-c small{display:block;font-weight:500;font-size:12.5px;color:#A9B1BA}.ly-c [aria-pressed=true]{background:var(--rose-t);border-color:var(--rose-b)}.ly-c [aria-pressed=true] small{color:var(--rose)}
 .ly .orx,.ly .t5{border:0;margin:0;background:none;border-radius:0}.ly-x .disc,.ly-x .mcn,.ly-x .fine{padding-left:0!important;padding-right:0!important}.ly-x .an-sc,.ly-x>div{padding-left:0!important;padding-right:0!important}.ly-x h3{margin-left:0!important;margin-right:0!important}
 #t5w.ly{padding-top:16px}#t5w.ly[hidden]{display:none}#t5w .hsub{margin:0!important}
 /* other features' guides show on Home; the simulator and play money guides also show on their own tab */
@@ -611,15 +613,21 @@ body:is([data-tab=bets],[data-tab=props],[data-tab=sim],[data-tab=playmoney],[da
 .ly-calls>div{border-top:1px solid var(--line);padding:10px 0}.ly-calls p{font-size:16px;line-height:1.35;margin:2px 0!important}.ly-calls small{display:block;font-size:13px;line-height:1.4;color:#A9B1BA}.ly-calls small small{display:inline}
 .ly-x>p{font-size:14.5px!important;line-height:1.5;color:#C9CFD6!important;margin:0 0 8px!important}
 .ly-t td:not(:first-child) small{white-space:nowrap}
+.ly-e{border-top:1px solid var(--line)}.ly-e>summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:4px 12px;align-items:center;min-height:52px;padding:8px 0}.ly-e>summary::-webkit-details-marker{display:none}.ly-e>summary::after{content:"+";font:400 20px/1 Inter,sans-serif;color:var(--acc);text-align:right}.ly-e[open]>summary::after{content:"−"}.ly-e>summary b{font-size:15.5px;line-height:1.35;font-weight:600}.ly-e>summary span{text-align:right;font-weight:700;font-size:15px;line-height:1.3}.ly-e>summary small{display:block;font-weight:500;font-size:13px;color:#A9B1BA}
+.ly-e>div{padding:0 0 12px}.ly-e p{margin:0 0 6px;font-size:14px;line-height:1.5;color:#C9CFD6}.ly-pc{display:flex;justify-content:space-between;gap:12px;padding:8px 0 8px 12px;border-left:3px solid var(--line);font-size:14.5px;line-height:1.35}.ly-pc small{display:block;font-size:13px;color:#A9B1BA}.ly-pc b.w{color:var(--acc)}.ly-pc b.lo{color:var(--out)}.ly-e .ly-o>summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14.5px;min-height:44px;padding:11px 0}.ly-ex{margin:18px 0}.ly-ex .ly-b{padding-top:12px}
+.rec details.ly-e{margin:0;padding:0}
 </style><!--/LY-CSS-->
 <main class="wrap">
   <div class="games" id="games"></div>
 </main>
-<!--LY-WHO--><section class="wrap ly-who" id="who-we-are"><h2>Who we are</h2>
-<p class="ly-lead">OVRVW is a free sports information site for people who like to do their own homework.</p>
-<p>We put the <b>odds comparison</b>, <b>line movement</b>, <b>injury news</b> and <b>player props</b> for NBA, NFL and NHL games in one place, plus the next UFC card. You see what changed and why, then make up your own mind.</p>
-<p><b>How it works:</b> open a sport, tap a game, and see where the line opened, where it is now, who is hurt and what each sportsbook is charging. When our numbers beat the price, we rate it from Cold to Hot. On many days very little does, and we say so.</p>
-<p class="ly-fine">No sign-up. We don't take bets or sell betting advice.</p></section><!--/LY-WHO-->
+<!--LY-WHO--><section class="wrap ly-who" id="who-we-are"><small class="ly-k">Who we are</small>
+<h2>Every angle.<br>Zero agenda.</h2>
+<p class="ly-lead">OVRVW is your free, one-stop pre-game research hub for the NBA, NFL, NHL and UFC.</p>
+<p>Odds comparison across sportsbooks, line movement, injury news and player props, in one place. You get the full picture. You make the call.</p>
+<ul><li><b>Know what moved</b><span>Where the line opened, where it is now, and the injury news around it.</span></li>
+<li><b>Know when to sit it out</b><span>When the price looks fair, we say there's no opportunity. Most games, that's the answer.</span></li>
+<li><b>See how our calls did</b><span>We grade them against the final score and show the misses too.</span></li></ul>
+<p class="ly-fine">No sign-up. We don't take bets, and no sportsbook pays us.</p></section><!--/LY-WHO-->
 <!-- Opportunity Report tab (key "bets"; block refreshed by the build script) + yesterday's result. Home shows a short preview. -->
 <div class="wrap hb" id="t5w" hidden>
 <div class="h2s"><h2>Today's Opportunity Report</h2><button data-goto="res">Track record ›</button></div>
@@ -3319,7 +3327,7 @@ nvBoard = () => "";                                          // Ryan, Dec 31: th
     <div><h2>${esc(head)}</h2><p class="f" style="margin-top:4px">${esc(lyDay())}${stamp ? " · " + esc(stamp) : ""}</p></div>
     ${lySec("ly-games", "em", "Game lines", ready ? cnt(gl) : "Ratings come with the full update", game)}
     ${lySec("scan", "pk", "Prop bets", ready ? cnt(pl) : "Ratings come with the full update", prop)}
-    ${lySec("ly-live", "vi", "Live opportunities", "What to watch for during the games", live.h)}
+    ${lySec("ly-live", "bl", "Live opportunities", "What to watch for during the games", live.h)}
     ${lySec("ly-exp", "", "Expert calls", "Outside experts, separate from our numbers", EXN ? "<i></i>" : `<p class="none">Today's expert calls ${lySoon}.</p>`)}
     ${lySec("ly-ana", "", "Analyst Lens: our own calls", "Human judgment, graded on its own record", ANN ? "<i></i>" : `<p class="none">No calls from our analyst are posted for today yet.</p>`)}
     ${ready && note ? `<details class="ly-o"><summary>About today's numbers</summary><p class="f">${note}</p></details>` : ""}
@@ -3349,7 +3357,7 @@ renderHome = function () {
       ${lyN("bets", "em", "Opportunity Report", "Where our numbers beat the price today: game lines, prop bets, live moments and expert calls.", R.ready ? `${R.hot} Hot, ${R.warm} Warm, ${R.cold} Cold today` : "Today's ratings come around 1 PM ET")}
       ${lyN("props", "pk", "Player props", "Every prop that clears the price, by sport.", ps.length ? `${ps.length} rated right now` : "")}
       <div class="ly-sp">${["nba", "nhl", "nfl", "mma", "mlb"].filter(k => ORDER.includes(k)).map(card).join("")}</div>
-      ${lyN("sim", "vi", "Game Simulator", "Play a matchup thousands of times before it starts, or check a live price while you watch.", "Testing")}
+      ${lyN("sim", "bl", "Game Simulator", "Play a matchup thousands of times before it starts, or check a live price while you watch.", "Testing")}
       ${lyN("playmoney", "bl", "Play Money", s.plays.length || s.old.length ? `You have ${prCash(S.cash)} to use${S.open.length ? `, with ${frN(S.open.length, "play")} still to finish` : ""}.` : "Try single plays and parlays with $1,000,000 in play money. No sign-in, no real money.", s.plays.length ? `${frN(left, "play")} left today` : "Testing")}
       ${lyN("res", "", "Results", "How the lines moved, how the games finished, and every call we've graded.", T ? `Last graded: ${esc(T.date)}` : "")}
       ${lyN("ana", "", "Analytics", "What our own model says, in plain numbers, and how it has done.", "Testing")}
@@ -3401,11 +3409,33 @@ renderAna = function () {
   const h = $("lythw"); if (LY.thw) { const d = document.createElement("details"); d.className = "ly-s"; d.innerHTML = `<summary><h2 style="font-size:18px">What price would change a rating</h2><span>The number that moves a spot to Warm or Hot</span></summary><div class="ly-b"></div>`; d.lastChild.append(LY.thw); h.replaceWith(d); } else h.remove();
 };
 
+// ----- Track record: each source is one line, and the full list of experts opens on tap (Ryan, Dec 31) -----
+const lyU = (v, u, d) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d) + u;
+const lyCall = p => { const s = p.selection || "", l = p.line ? " " + p.line : ""; return p.market === "ot_goal" ? s + " scores in OT" : p.market === "team_total" ? s + l + " team total" : p.market === "rounds" ? s + l + " rounds" : p.market === "player_prop" || p.market === "method" ? s : p.market === "moneyline" ? s + " moneyline" : p.market === "moneyline_3way" ? s + " to win in regulation" : s + l + (p.market === "puck_line" ? " puck line" : ""); };
+function lySrc(r, name, calls) {
+  const day = t => { const d = new Date(/^\d{4}-\d\d-\d\d$/.test(t || "") ? t + "T12:00" : t); return isNaN(d) ? "" : d.toLocaleDateString("en-US", {timeZone: "America/New_York", month: "short", day: "numeric"}); };
+  const C = (calls || []).slice().sort((a, b) => String(b.event_start).localeCompare(String(a.event_start))), RS = {win: "Won", loss: "Lost", push: "Tied", void: "Void"}, N = 10;
+  const row = p => `<div class="ly-pc"><span>${esc(lyCall(p))}${p.price ? ` (${esc(p.price)})` : ""}<small>${esc(p.event.replace("@", " at "))} · ${esc(day(p.event_start))}</small></span><b class="${p.result === "win" && p.status === "graded" ? "w" : p.result === "loss" && p.status === "graded" ? "lo" : ""}">${p.status === "graded" ? RS[p.result] || esc(p.result) : "Pending"}</b></div>`;
+  return `<details class="ly-e"><summary><b>${esc(name)}</b><span>${r.graded ? `${r.w}-${r.l}${r.p ? "-" + r.p : ""}` : "None graded"}${r.units_n ? `<small>${lyU(r.units, " units", 1)}</small>` : `<small>no prices</small>`}</span></summary><div><p>${frN(r.picks, "call")}, ${r.graded} graded${r.v ? ` (${r.v} void)` : ""}${r.pending ? `, ${r.pending} pending` : ""}. ${r.units_n ? `Units count the ${r.units_n} with a price.` : "No price was published, so there are no units."}${r.clv_close_n ? ` Closing-line value: ${lyU(r.clv_close, " points", 1)} on average over ${frN(r.clv_close_n, "call")}.` : ""}</p>${C.slice(0, N).map(row).join("")}${C.length > N ? `<details class="ly-o"><summary>Show ${C.length - N} older</summary>${C.slice(N).map(row).join("")}</details>` : ""}</div></details>`;
+}
+function lyRec() {
+  const R = document.querySelector("#games #record"); if (!R) return;
+  const S = LEDGER.by_source, H = t => [...R.querySelectorAll(":scope > h3")].find(h => h.textContent.startsWith(t)), box = h => { const d = document.createElement("div"); d.innerHTML = h; return d; };
+  const a = H("By source");
+  if (a && a.nextElementSibling.matches(".an-sc")) a.nextElementSibling.replaceWith(box(`<p class="osrc" style="margin:0 0 6px">Won-lost record, then units won or lost at 1 unit a call. Tap a source for the detail.</p>` + S.filter(r => !/^Model verdicts|^Expert: |^All named experts|^OT scorer/.test(r.group)).map(r => lySrc(r, grpName(r.group))).join("")));
+  const e = H("Named experts"), all = S.find(r => /^All named experts/.test(r.group)); if (!e || !all) return;
+  const X = S.filter(r => /^Expert: /.test(r.group)).sort((x, y) => y.graded - x.graded || y.picks - x.picks || x.group.localeCompare(y.group));
+  const by = {}; for (const p of LEDGER.picks) if (p.source_type === "expert") (by[p.source_name] = by[p.source_name] || []).push(p);
+  const d = document.createElement("details"); d.className = "ly-s ly-ex"; d.innerHTML = `<summary><h2 style="font-size:18px">Experts we track</h2><span>${frN(X.length, "expert")}, ${all.w}-${all.l}-${all.p} combined. Tap to see the list.</span></summary><div class="ly-b"><p class="d">Tap a name to see that expert's calls.</p><div>${X.map(r => { const n = r.group.replace(/^Expert: /, ""); return lySrc(r, n, by[n]); }).join("")}</div></div>`;
+  e.before(d); const B = d.lastChild; let n = e.nextElementSibling; e.remove();
+  while (n && n.tagName !== "H3" && n.tagName !== "DETAILS") { const m = n.nextElementSibling; if (n.matches(".an-sc")) n.remove(); else B.append(n); n = m; }
+}
+
 // ----- after every redraw -----
 { const s = $("key") && $("key").closest(".ref"); if (s) s.classList.add("ly-src"); }
 render = (f => function () { f(); const L = DATA.leagues[league], R = LY.rep || {};
   if (L.bets) $("tally").textContent = R.ready ? `${R.hot} Hot, ${R.warm} Warm, ${R.cold} Cold` : "";
-  if (L.res) { const rg = [...document.querySelectorAll("#games > .rg")].filter(x => x.querySelector(".rr")); for (const x of rg) { const d = document.createElement("details"); d.className = "ly-g"; d.innerHTML = `<summary>${esc(x.querySelector("h3").textContent)}<span>See ${frN(x.querySelectorAll(".rr").length, "game")}</span></summary>`; x.querySelector("h3").remove(); x.replaceWith(d); d.append(x); } }
+  if (L.res) { const rg = [...document.querySelectorAll("#games > .rg")].filter(x => x.querySelector(".rr")); for (const x of rg) { const d = document.createElement("details"); d.className = "ly-g"; d.innerHTML = `<summary>${esc(x.querySelector("h3").textContent)}<span>See ${frN(x.querySelectorAll(".rr").length, "game")}</span></summary>`; x.querySelector("h3").remove(); x.replaceWith(d); d.append(x); } lyRec(); }
 })(render);
 /*LY-END*/
 render = (f => function () { f(); frAfter(); })(render);
