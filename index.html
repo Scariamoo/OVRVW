@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261231181815-ac0574ec"><script>(function(){var me="20261231181815-ac0574ec";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20261231195050-0bb2f729"><script>(function(){var me="20261231195050-0bb2f729";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Thu Dec 31, 1:18 PM ET</b></span>
+      <span class="pver">Page version <b>Thu Dec 31, 2:50 PM ET</b></span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -623,8 +623,9 @@ body:is([data-tab=bets],[data-tab=props],[data-tab=sim],[data-tab=playmoney],[da
 .sm .sm-w div:last-child{background:#C9CFD6!important}
 .pr .up,.pr-lg .w b{color:#35C794}
 body[data-tab=sim] #game-simulator summary::marker,body[data-tab=playmoney] #play-money-account summary::marker{color:var(--glacier)}
-/* pinned tab strip; the sport tabs' filter bar pins right under it */
-.ly-top{position:sticky;top:0;z-index:20;background:var(--bg);padding:max(6px,env(safe-area-inset-top)) 0 6px;border-bottom:1px solid transparent}.ly-top.on{border-color:var(--line)}.ly-top .tabs{margin:0}.top{padding-bottom:4px}
+/* pinned logo row, then the tab strip; the sport tabs' filter bar pins right under it */
+.ly-brand{position:sticky;top:0;z-index:21;background:var(--bg);padding:max(8px,env(safe-area-inset-top)) 0 4px}.ly-brand .brand{margin:0;gap:10px}.ly-brand .logo{width:36px;height:36px}.ly-brand .lk{gap:4px}.ly-brand .wm{font-size:22px}.ly-brand .ds{font-size:9.5px}
+.ly-top{position:sticky;top:var(--brandh,0px);z-index:20;background:var(--bg);padding:4px 0 6px;border-bottom:1px solid transparent}.ly-top.on{border-color:var(--line)}.ly-top .tabs{margin:0}.top{padding:4px 0;background:none}
 .bar{top:var(--tabh,0px)}html{scroll-padding-top:var(--tabh,0px)}.ly-top.on~.bar,.ly-top.on~* .bar{border-top-color:transparent}
 </style><!--/LY-CSS-->
 <main class="wrap">
@@ -3371,7 +3372,7 @@ function lyMoves(items) {                                    // three moves for 
   return items.filter(x => x.k === "line" || x.cats.includes("lines") && x.mv.length).filter(big).slice(0, 3); }
 renderHome = function () {
   const items = miItems(), mv = topMoves(), LG3 = ["nba", "nhl", "nfl"], nG = lg => (DATA.leagues[lg].games || []).length, gtd = LG3.reduce((a, lg) => a + gtdCount(DATA.leagues[lg]), 0), R = LY.rep || {};
-  const as = ["nba", "nhl", "nfl"].flatMap(lg => Object.values(ODDS[lg] || {})).map(o => o && o.asOf).find(Boolean); if (as) $("upd").textContent = "lines, " + as.replace(/^DraftKings line read/, "DraftKings, read");
+  const as = ["nba", "nhl", "nfl"].flatMap(lg => Object.values(ODDS[lg] || {})).map(o => o && o.asOf).filter(Boolean).map(t => { const m = /(\d+):(\d+) ([AP])M/.exec(t); return [m ? (m[1] % 12 + (m[3] === "P" ? 12 : 0)) * 60 + +m[2] : -1, t]; }).sort((x, y) => y[0] - x[0]).map(x => x[1])[0]; if (as) $("upd").textContent = "lines, " + as.replace(/^DraftKings line read/, "DraftKings, read");
   const news = TOP.news.length; $("tally").textContent = `${frN(LG3.reduce((a, lg) => a + nG(lg), 0), "game")} · ${frN(mv.length, "major line move")}${news ? ` · ${frN(news, "news item")}` : ""}`;
   const F = [["all", "All"], ["money", "Money"], ["lines", "Lines"], ["news", "News"], ["props", "Props"], ["model", "Model"]], cnt = f => f === "all" ? items.length : items.filter(x => x.cats.includes(f)).length, shown = items.filter(x => mif === "all" || x.cats.includes(mif));
   const ps = scanRated().filter(r => lyOn(r.lg, r.k)), s = prSettle(prLoad()), S = prSum(s), left = Math.max(0, PRMAX - S.today), T = typeof TAPE === "undefined" ? null : TAPE, pre = lyMoves(items);
@@ -3459,10 +3460,11 @@ function lyRec() {
   while (n && n.tagName !== "H3" && n.tagName !== "DETAILS") { const m = n.nextElementSibling; if (n.matches(".an-sc")) n.remove(); else B.append(n); n = m; }
 }
 
-// ----- the tab strip stays pinned to the top while the page scrolls (Ryan, Dec 31) -----
-{ const T = $("tabs"), H = T.closest("header"), W = document.createElement("div"); W.className = "ly-top"; W.innerHTML = `<div class="wrap"></div>`; H.after(W); W.firstChild.append(T);
-  const size = () => document.documentElement.style.setProperty("--tabh", W.offsetHeight + "px"), start = () => H.offsetTop + H.offsetHeight;
-  size(); if (window.ResizeObserver) new ResizeObserver(size).observe(W); else addEventListener("resize", size);
+// ----- the logo and name, then the tab strip, stay pinned to the top while the page scrolls (Ryan, Dec 31) -----
+{ const T = $("tabs"), H = T.closest("header"), add = (c, k, put) => { const d = document.createElement("div"); d.className = c; d.innerHTML = `<div class="wrap"></div>`; put(d); d.firstChild.append(k); return d; };
+  const N = add("ly-brand", H.querySelector(".brand"), d => H.before(d)), W = add("ly-top", T, d => H.after(d)), css = document.documentElement.style;
+  const size = () => { css.setProperty("--brandh", N.offsetHeight + "px"); css.setProperty("--tabh", N.offsetHeight + W.offsetHeight + "px"); }, start = () => H.offsetTop + H.offsetHeight - N.offsetHeight;
+  size(); if (window.ResizeObserver) { const o = new ResizeObserver(size); o.observe(N); o.observe(W); } else addEventListener("resize", size);
   addEventListener("scroll", () => W.classList.toggle("on", scrollY > start()), {passive: true});
   T.addEventListener("click", e => { if (e.target.closest(".tab") && scrollY > start()) scrollTo({top: start() + 1, behavior: "instant"}); }); }   // a new page opens at its start, not halfway down
 
