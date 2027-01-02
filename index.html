@@ -55,7 +55,7 @@ button{font:inherit;color:inherit}
 .uth .rd{margin-top:8px;font-size:14px;color:#d5d8de}
 .uth .rd b{color:var(--ink)}
 </style>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20270101181421-c564a07e"><script>(function(){var me="20270101181421-c564a07e";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-cache"><meta name="ovrvw-build" content="20270102013930-a9ef72dd"><script>(function(){var me="20270102013930-a9ef72dd";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ovrvw-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem("ovrvw-r-"+m[1])){sessionStorage.setItem("ovrvw-r-"+m[1],"1");location.replace(location.pathname+"?v="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script></head>
 <body>
 
 <style>
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit}
       <span class="live"><i></i><b id="when"></b></span>
       <span>Last pulled <b id="upd"></b></span>
       <span id="tally"></span>
-      <span class="pver">Page version <b>Fri Jan 1, 1:12 PM ET</b></span>
+      <span class="pver">Page version <b>Fri Jan 1, 8:38 PM ET</b></span>
     </div>
     <div class="tabs" role="tablist" id="tabs"></div>
   </div>
@@ -531,6 +531,10 @@ table.sp td.bp-more{text-align:left;white-space:normal;font-size:12.5px;line-hei
 .gs-c.big{padding:0;gap:10px}.gs-c.big button{min-height:132px;padding:16px}.gs-c.big b{font-size:19px;margin-bottom:6px}.gs-c.big span{font-size:14.5px;line-height:1.4}.gs-c.one{grid-template-columns:1fr}
 .gr:has(>.gbody>.gp[data-p=sim]:not([hidden])) .gbody>.gs-c,.gr:has(>.gbody>.gp[data-p=live]:not([hidden])) .gbody>.gs-c{display:none}
 @media(max-width:560px){.gs-c.big{grid-template-columns:1fr}.gs-c.big button{min-height:0}}
+.gs-h{display:flex;align-items:center;gap:12px}.gs-h .gs-t{margin:0;min-width:0}.gs-h .gs-bk{flex:none;min-height:44px}
+#gsb>.bk>details:first-child>summary,.gs [data-gsp=in]>.bk>details:first-child>summary{padding:8px 0 6px}#gsb .bk-b .ht-o,.gs .bk-b .ht-o{margin-top:0;padding:10px 12px}
+.lv-n p,.bk-b .lv-n p{margin:8px 0 0;font-size:14px}.lv-n .lv-b{margin:8px 0 0;max-width:460px;min-height:44px}#gsb .ht-f.nl-f,.gs .ht-f.nl-f{margin:8px 0 10px}#gsb .lv-w,.gs .lv-w{margin:4px 0 8px}.lv-c p{margin:10px 0 0}
+.lv-w{background:#3A4150!important}
 .ref.sm-gd{margin:12px 0;padding:0 16px}.sm-gd summary{cursor:pointer;min-height:44px;padding:11px 0;color:var(--acc);line-height:1.35}.sm-gd summary h2{display:inline;margin:0;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink,#fff)}.sm-gd h3{font-size:16px;margin:20px 0 4px}.sm-gd table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 14px}.sm-gd th,.sm-gd td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}.sm-gd th{color:var(--mute);font-size:12px}
 </style><!--/SIM-CSS-->
 <!--RVF-CSS--><style>
@@ -2112,33 +2116,37 @@ function nlMove(G, p, q, live) {
   return `<table class="ht-m"><thead><tr><th>Since tip-off</th><th>Before</th><th>Now</th><th>Change</th></tr></thead><tbody><tr><td>Win chance</td><td class="n">${c0}%</td><td class="n">${c1}%</td><td class="n"><b>${mv(dc)}</b></td></tr>
     <tr><td>Price needs<small>${htMl(G.ml[G.t])} to ${live}</small></td><td class="n">${b0}%</td><td class="n">${b1}%</td><td class="n"><b>${mv(db)}</b></td></tr></tbody></table><p>${Math.abs(e) < 4 ? "The price and the win chance have moved about the same amount." : `Next to our win chance, the price now asks for ${Math.abs(e)} points ${e < 0 ? "less" : "more"} than it did before tip-off.`}</p>`;
 }
-function nlOut(G) {
+// Top box (data-nlo) keeps one height; the price comparison (data-nlc) and the injury note (data-nlj) sit under what you tap, so typing never moves them (Ryan, Jan 1 2027: controls and result first).
+function nlOut(G, cmp) {
   const n = parseInt(G.a, 10), nm = G.n[G.t], p = nlP(nlS(G), G.m, nlT(G)), w = .08 * Math.sqrt(p * (1 - p)), oq = (G.o || []).length ? [.13, .65].map(k => nlP(nlS(G, k), G.m, nlT(G))) : [p, p], lo = Math.max(.01, Math.min(...oq) - w), hi = Math.min(.99, Math.max(...oq) + w), st = `${nm} ${nlSt(G.m)}, ${nlW(G)}`;
   const p1 = nlP(nlS(G, 0), G.m, nlT(G)), ou = (G.o || []).length ? `<p>Without ${esc((G.o || []).map(o => nlVal(G)[+o[0]][+o[1]][0]).join(", "))} for the rest of the game. With everyone available, it would be ${htPc(p1)}.</p>` : "";
-  const box = r => `<div class="ht-r"><div><small>Our win chance</small><b>${htPc(p)}</b><small>fair price ${nlFair(p)}</small><small>range ${htPc(lo)} to ${htPc(hi)}</small></div>${r}</div>${ou}`;
-  if (!(n >= 100)) return box("") + `<p>${st}. ${G.a ? "Moneylines start at 100. Enter a number like 250." : "Enter your book's live moneyline to compare."}</p>`;
+  const box = r => `<div class="ht-r"><div><small>${nm} win chance</small><b>${nlPc(p)}</b><small>${nlRg(p, lo, hi)}</small></div>${r}</div>`, fp = nlFair(p);
+  if (cmp === 2) return ou;
+  if (!(n >= 100)) return cmp ? (G.a ? "<p>Moneylines start at 100. Enter a number like 250.</p>" : "") : box(`<div><small>Fair price</small><b>${fp === "no fair price" ? "None" : fp}</b><small>no book's cut in it</small></div>`);
   const q = htImp(G.g === "-" ? -n : n), d = Math.round(100 * Math.abs(q - p)), pr = (G.g === "-" ? "−" : "+") + n;
   const v = q > hi ? ["Priced above our number", `by about ${nlPt(d)}. You would be paying for a bigger chance than the ${nm} have by our numbers.`, "var(--out)"]
     : q < lo ? ["Priced below our number", `by about ${nlPt(d)}. The price asks for less than our numbers give the ${nm}. Check who has the ball, who is on the floor and any injury first, because the book sees those and this doesn't.`, "var(--acc)"]
     : ["In line with our number", `${d ? `The gap is about ${nlPt(d)}, which is` : "The two match, which is"} inside our range. There is no clear difference either way.`, "var(--q)"];
-  return box(`<div><small>${pr} needs</small><b>${Math.round(1000 * q) / 10}%</b><small>to break even</small></div>`) + `<p><b style="color:${v[2]}">${v[0]}</b> ${v[1]}</p>${nlMove(G, p, q, pr)}<p class="ht-s">${st}, live price ${pr}.</p>`;
+  return !cmp ? box(`<div><small>${pr} needs</small><b>${Math.round(1000 * q) / 10}%</b><small>fair price ${fp === "no fair price" ? "none" : fp}</small></div>`) : `<p><b style="color:${v[2]}">${v[0]}</b> ${v[1]}</p>${nlMove(G, p, q, pr)}<p class="ht-s">${st}, live price ${pr}.</p>`;
 }
 const nlDrop = G => { const t = nlT(G), s0 = G.s + nlAdj(G, .38), f = nlP(s0, -4, t), e = nlP(s0, -8, t), a = p => htMl(p >= .5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p)); return `<b>Going from down 4 to down 8:</b> with ${nlW(G)}, that takes the ${G.n[0]} from ${htPc(f)} to ${htPc(e)}. Turned into a price with no book's cut, that is ${a(f)} to ${a(e)}. A big jump in the moneyline can be a fair one.`; };
+const nlPc = p => p > .99 ? "over 99%" : p < .01 ? "under 1%" : htPc(p), nlRg = (p, lo, hi) => p > .99 || p < .01 ? "all but decided" : `range ${nlPc(lo)} to ${nlPc(hi)}`;     // also used by nhlcards/live.js
+const nlPut = (el, G) => { el.querySelector("[data-nlo]").innerHTML = nlOut(G); el.querySelector("[data-nlc]").innerHTML = nlOut(G, 1); el.querySelector("[data-nlj]").innerHTML = nlOut(G, 2); };
 function nlHTML(g) {
   const k = g.away.ab + "@" + g.home.ab, O = (ODDS.nba || {})[k], num = x => parseFloat(String(x).replace("−", "-")), sp = O && O.s ? num(O.s[0]) : NaN; if (!isFinite(sp)) return "";
   const ml = (O.ml || []).map(num), af = sp <= 0, s = Math.abs(sp), F = af ? g.away : g.home, U = af ? g.home : g.away, ok = ml.length === 2 && ml.every(v => Math.abs(v) >= 100);
-  const G = NLG[k] = {t: 0, q: 4, c: 8, m: -8, g: "+", a: "", ...(NLG[k] || {}), k, s, ml: ok ? (af ? ml : [ml[1], ml[0]]) : null, n: [esc(F.name), esc(U.name)], ab: [F.ab, U.ab]}, fn = G.n[0], w = htPre({...G, t: 0});
+  const G = NLG[k] = {t: 0, q: 1, c: 12, m: 0, g: "+", a: "", ...(NLG[k] || {}), k, s, ml: ok ? (af ? ml : [ml[1], ml[0]]) : null, n: [esc(F.name), esc(U.name)], ab: [F.ab, U.ab]}, fn = G.n[0];
   const opt = (v, l, on) => `<option value="${v}"${on ? " selected" : ""}>${l}</option>`, sel = (f, l, o) => `<label>${l}<select data-nlf="${f}">${o}</select></label>`;
-  return `<div class="bk"><details open data-nl="${k}"><summary><b>Win chance and fair price <em class="ht-t">Testing</em></b><i>Open</i><span>With 8:00 left in the 4th, the ${fn} would have a ${htPc(nlP(s, -4, 8))} win chance down 4 and ${htPc(nlP(s, -8, 8))} down 8${w == null ? "" : `, against ${htPc(w)} before the game`}.</span></summary><div class="bk-b">
-    <h4>Check your book's price</h4><p>A live moneyline is also a win chance. It tells you how often the team has to win for you to break even. ${s ? `The ${fn} were ${s}-point favorites before the game.` : "The line had this game even."}</p>
+  return `<div class="bk"><details open data-nl="${k}"><summary><b>Win chance and fair price <em class="ht-t">Testing</em></b><i>Open</i><span>Set the score and clock. Based on past games.</span></summary><div class="bk-b">
+    <div class="ht-o" data-nlo aria-live="polite">${nlOut(G)}</div><div class="lv-n" data-lvn></div>
     <div class="ht-f nl-f">${sel("t", "Team", G.n.map((n, i) => opt(i, n, G.t === i)).join(""))}${sel("q", "Quarter", NLQ.map((n, i) => opt(i + 1, n, G.q === i + 1)).join(""))}
-    ${sel("c", "Time left in quarter", Array.from({length: 12}, (_, i) => 12 - i).map(c => opt(c, c + ":00", G.c === c)).join(""))}${sel("m", "Score", Array.from({length: 51}, (_, i) => i - 25).map(m => opt(m, m < 0 ? "Down " + -m : m ? "Up " + m : "Tied", G.m === m)).join(""))}
-    <label class="w">Live moneyline<span><select data-nlf="g" aria-label="Plus or minus">${opt("-", "−", G.g === "-")}${opt("+", "+", G.g === "+")}</select><input data-nlf="a" inputmode="numeric" autocomplete="off" placeholder="Number" value="${esc(G.a)}" aria-label="Live moneyline number"></span></label></div>${nlVal(G).some(x => x.length) ? `
-    <fieldset class="lv-i"><legend>Hurt and out for the rest of the game</legend>${nlVal(G).map((P, i) => `<div><b>${G.n[i]}</b>${P.map((p, j) => `<label><input type="checkbox" data-nlx="${i}${j}"${(G.o || []).includes("" + i + j) ? " checked" : ""}><span>${esc(p[0])}</span></label>`).join("")}</div>`).join("")}</fieldset>` : ""}
-    <div class="ht-o" data-nlo aria-live="polite">${nlOut(G)}</div>
+    ${sel("c", "Time left in quarter", Array.from({length: 12}, (_, i) => 12 - i).map(c => opt(c, c + ":00", G.c === c)).join(""))}${sel("m", "Score", Array.from({length: 81}, (_, i) => i - 40).map(m => opt(m, m < 0 ? "Down " + -m : m ? "Up " + m : "Tied", G.m === m)).join(""))}
+    <label class="w">Live moneyline<span><select data-nlf="g" aria-label="Plus or minus">${opt("-", "−", G.g === "-")}${opt("+", "+", G.g === "+")}</select><input data-nlf="a" inputmode="numeric" autocomplete="off" placeholder="Number" value="${esc(G.a)}" aria-label="Live moneyline number"></span></label></div><div class="lv-c" data-nlc aria-live="polite">${nlOut(G, 1)}</div>${nlVal(G).some(x => x.length) ? `
+    <fieldset class="lv-i"><legend>Hurt and out for the rest of the game</legend>${nlVal(G).map((P, i) => `<div><b>${G.n[i]}</b>${P.map((p, j) => `<label><input type="checkbox" data-nlx="${i}${j}"${(G.o || []).includes("" + i + j) ? " checked" : ""}><span>${esc(p[0])}</span></label>`).join("")}</div>`).join("")}</fieldset>` : ""}<div class="lv-c" data-nlj aria-live="polite">${nlOut(G, 2)}</div>
     <h4>Win chance and fair price by score at this moment</h4><p>Set a quarter and time you're waiting for, tick a player who might go out, and you have your number ready before it happens. A fair price has no sportsbook cut in it.</p>
     <div data-nlt>${nlTable(G)}</div>
     <h4>How to compare them</h4>
+    <div class="bk-ev"><b>What a live moneyline tells you:</b> how often the team has to win for you to break even. ${s ? `The ${fn} were ${s}-point favorites before the game.` : "The line had this game even."}</div>
     <div class="bk-ev" data-nld>${nlDrop(G)}</div>
     <div class="bk-ev"><b>Do big favorites come back more than this says?</b> Not in our games. Favorites of 8 or more trailed by 8 or more in the 4th quarter in 515 games since 2018. They won 20% of them, the same as our number.</div>
     <div class="bk-ev"><b>The book's cut:</b> it's already inside the price, so a price can look slightly high for both teams at once.</div>
@@ -2148,10 +2156,11 @@ function nlHTML(g) {
     <div class="bk-s">Testing. Based on ${NLDATA.games.toLocaleString("en-US")} games since 2018, using the clock, the score, the pregame spread and any player you mark as out. Similar games had a pregame line within about 2 points of this one. We have no record of past live prices, so this can't show that books move too far or that betting any price makes money. Information only.</div></div></details></div>`;
 }
 document.addEventListener("input", e => { const x = e.target.dataset && e.target.dataset.nlx, el = x && e.target.closest("[data-nl]"); if (!el) return; const G = NLG[el.dataset.nl]; G.o = e.target.checked ? [...(G.o || []), x] : (G.o || []).filter(v => v !== x);
-  el.querySelector("[data-nlt]").innerHTML = nlTable(G); el.querySelector("[data-nld]").innerHTML = nlDrop(G); el.querySelector("[data-nlo]").innerHTML = nlOut(G); });
+  el.querySelector("[data-nlt]").innerHTML = nlTable(G); el.querySelector("[data-nld]").innerHTML = nlDrop(G); nlPut(el, G); });
 document.addEventListener("input", e => { const f = e.target.dataset && e.target.dataset.nlf, el = f && e.target.closest("[data-nl]"); if (!el) return; const G = NLG[el.dataset.nl]; let v = e.target.value;
   if (f === "a") { const sg = v.match(/[-−+]/); if (sg) { G.g = sg[0] === "+" ? "+" : "-"; el.querySelector('[data-nlf="g"]').value = G.g; } v = v.replace(/\D/g, "").slice(0, 5); if (v !== e.target.value) e.target.value = v; }
-  G[f] = f === "a" || f === "g" ? v : +v; if (f !== "a" && f !== "g") { el.querySelector("[data-nlt]").innerHTML = nlTable(G); el.querySelector("[data-nld]").innerHTML = nlDrop(G); } el.querySelector("[data-nlo]").innerHTML = nlOut(G); });
+  if (f === "t" && +v !== G.t) { G.m = -G.m; el.querySelector('[data-nlf="m"]').value = G.m; }     // same game, other side
+  G[f] = f === "a" || f === "g" ? v : +v; if (f !== "a" && f !== "g") { el.querySelector("[data-nlt]").innerHTML = nlTable(G); el.querySelector("[data-nld]").innerHTML = nlDrop(G); } nlPut(el, G); });
 // Live tab first (Ryan, Dec 26); the Model tab only links to it, like NFL. The scroll is handled by data-htgo in halftime/panel.js.
 const nlLink = g => { const id = "g-nba-" + g.away.ab + "-" + g.home.ab; return nlHTML(g) && `<div class="bk"><button class="ht-go" data-gt="${id}|sim" data-htgo="${id}"><b>Watching the game?</b><span>The in-game simulator has win chances and a check on your book's live price.</span></button></div>`; };
 /*NL-END*/
@@ -2209,19 +2218,20 @@ function nvRange(G, reg) {
   if (!reg && L) { const d = nvD(p0), x = G.m === -1 && L > 40 ? d.d1 : G.m === -1 && L > 30 ? d.e1 : G.m === -1 && L <= 22 && L > 15 ? d.e2 : 0; if (x && x[0] >= 150 && L <= 55) { lo = Math.min(lo, x[1] / 100); hi = Math.max(hi, x[1] / 100); } }
   return {p, lo: Math.max(.005, lo), hi: Math.min(.995, hi)};
 }
-function nvOut(G) {
-  const n = parseInt(G.a, 10), nm = G.n[G.t], reg = G.b === "reg", L = nvL(G), R = nvRange(G, reg), p0 = nvPre(G), st = L ? `${nm} ${nvSt(G.m)}, ${nvW(G)}` : `${nm} in overtime`, wh = reg ? "win in regulation" : "win, overtime included";
+// Top box (data-nvo) keeps one height; the comparison (data-nvk) sits under the controls, so typing never moves them.
+function nvOut(G, cmp) {
+  const n = parseInt(G.a, 10), nm = G.n[G.t], reg = G.b === "reg", L = nvL(G), R = nvRange(G, reg), p0 = nvPre(G), st = L ? `${nm} ${nvSt(G.m)}, ${nvW(G)}` : `${nm} in overtime`;
   const gt = !G.gc || !L ? "" : G.gc[1] === "h" ? `<p>With ${nvGn(G)} hurt, the number stays the same. In 214 games where a goalie left early after allowing no more than one goal, the backup let in about as many as expected.</p>` : `<p>With ${nvGn(G)} pulled, the other team scores about 12% more from here than usual. Without the change it would be ${htPc((x => reg ? x.r : x.w)(nvP(p0, G.m, L)))}.</p>`;
-  if (reg && !L) return `<p>A regulation bet is settled after 60 minutes. A tied game means it lost.</p>`;
-  const box = r => `<div class="ht-r"><div><small>Our chance to ${wh}</small><b>${htPc(R.p)}</b><small>fair price ${nvO(R.p)}</small><small>range ${htPc(R.lo)} to ${htPc(R.hi)}</small></div>${r}</div>${gt}`;
-  if (!(n >= 100)) return box("") + `<p>${st}. ${G.a ? "Moneylines start at 100. Enter a number like 135." : "Enter your book's live price to compare."}</p>`;
+  if (reg && !L) return cmp ? "" : `<p>A regulation bet is settled after 60 minutes. A tied game means it lost.</p>`;
+  const box = r => `<div class="ht-r"><div><small>${nm} ${reg ? "win in 60 minutes" : "win chance"}</small><b>${nlPc(R.p)}</b><small>${nlRg(R.p, R.lo, R.hi)}</small></div>${r}</div>`, fp = nvO(R.p);
+  if (!(n >= 100)) return cmp ? gt + (G.a ? "<p>Moneylines start at 100. Enter a number like 135.</p>" : "") : box(`<div><small>Fair price</small><b>${fp === "no fair price" ? "None" : fp}</b><small>no book's cut in it</small></div>`);
   const q = htImp(G.g === "-" ? -n : n), d = Math.round(100 * Math.abs(q - R.p)), pt = `${d} point${d === 1 ? "" : "s"}`, pr = (G.g === "-" ? "−" : "+") + n;
   const v = q > R.hi ? ["Priced above our number", `by about ${pt}. You would be paying for a bigger chance than the ${nm} have by our numbers.`, "var(--out)"]
     : q < R.lo ? ["Priced below our number", `by about ${pt}. The price asks for less than our numbers give the ${nm}. Check for a power play or an injury first, because the book sees those and this doesn't.`, "var(--acc)"]
     : ["In line with our number", `${d ? `The gap is about ${pt}, which is` : "The two match, which is"} inside our range. There is no clear difference either way.`, "var(--q)"];
   let mv = ""; if (!reg) { const c0 = htR(p0), c1 = htR(R.p), b0 = htR(htImp(G.ml[G.t])), b1 = htR(q), dc = c1 - c0, db = b1 - b0, e = db - dc, t = x => x ? `${x < 0 ? "down" : "up"} ${Math.abs(x)} point${Math.abs(x) === 1 ? "" : "s"}` : "no change";
     mv = `<table class="ht-m"><thead><tr><th>Since puck drop</th><th>Before</th><th>Now</th><th>Change</th></tr></thead><tbody><tr><td>Win chance</td><td class="n">${c0}%</td><td class="n">${c1}%</td><td class="n"><b>${t(dc)}</b></td></tr><tr><td>Price needs<small>${htMl(G.ml[G.t])} to ${pr}</small></td><td class="n">${b0}%</td><td class="n">${b1}%</td><td class="n"><b>${t(db)}</b></td></tr></tbody></table><p>${Math.abs(e) < 4 ? "The price and the win chance have moved about the same amount." : `Next to our win chance, the price now asks for ${Math.abs(e)} points ${e < 0 ? "less" : "more"} than it did before puck drop.`}</p>`; }
-  return box(`<div><small>${pr} needs</small><b>${Math.round(1000 * q) / 10}%</b><small>to break even</small></div>`) + `<p><b style="color:${v[2]}">${v[0]}</b> ${v[1]}</p>${mv}<p class="ht-s">${st}, ${reg ? "regulation" : "moneyline"} price ${pr}.</p>`;
+  return !cmp ? box(`<div><small>${pr} needs</small><b>${Math.round(1000 * q) / 10}%</b><small>fair price ${fp === "no fair price" ? "none" : fp}</small></div>`) : gt + `<p><b style="color:${v[2]}">${v[0]}</b> ${v[1]}</p>${mv}<p class="ht-s">${st}, ${reg ? "regulation" : "moneyline"} price ${pr}.</p>`;
 }
 const htOrd = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
 const nvGame = g => { const k = g.away.ab + "@" + g.home.ab, O = (ODDS.nhl || {})[k], ml = O && O.ml ? O.ml.map(x => parseFloat(String(x).replace("−", "-"))) : []; if (ml.length !== 2 || !ml.every(v => Math.abs(v) >= 100)) return null;
@@ -2229,17 +2239,18 @@ const nvGame = g => { const k = g.away.ab + "@" + g.home.ab, O = (ODDS.nhl || {}
   return {k, p: Math.max(a, h) / (a + h), ml: f ? [ml[1], ml[0]] : ml, n: (f ? [T[1], T[0]] : T).map(x => esc(x.name)), ab: f ? [T[1].ab, T[0].ab] : [T[0].ab, T[1].ab], gl: f ? [gl[1], gl[0]] : gl}; };
 function nvHTML(g) {
   const Z = nvGame(g); if (!Z) return "";
-  const G = NVG[Z.k] = {t: 0, q: 1, c: 10, m: -1, b: "ml", g: "+", a: "", ...(NVG[Z.k] || {}), ...Z}, fn = G.n[0], v = nvP(Z.p, -1, 50);
+  const G = NVG[Z.k] = {t: 0, q: 1, c: 20, m: 0, b: "ml", g: "+", a: "", ...(NVG[Z.k] || {}), ...Z};
   const opt = (v, l, on) => `<option value="${v}"${on ? " selected" : ""}>${l}</option>`, sel = (f, l, o) => `<label>${l}<select data-nvf="${f}">${o}</select></label>`;
-  return `<div class="bk"><details open data-nv="${Z.k}"><summary><b>Win chance and fair price <em class="ht-t">Testing</em></b><i>Open</i><span>If the ${fn} give up the first goal and trail by one with 10:00 left in the 1st, their win chance is ${htPc(v.w)}, against ${htPc(Z.p)} before the game.</span></summary><div class="bk-b">
-    <h4>Check your book's live price</h4><p>Set the score and clock, then enter the price your book shows. A price is also a win chance: it tells you how often the bet has to win for you to break even.</p>
-    <div class="ht-f nl-f">${sel("t", "Team", G.n.map((n, i) => opt(i, n, G.t === i)).join(""))}${sel("m", "Score", [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(m => opt(m, m < 0 ? "Down " + -m : m ? "Up " + m : "Tied", G.m === m)).join(""))}${sel("q", "Period", [1, 2, 3, 4].map(i => opt(i, i > 3 ? "Overtime" : NVP[i - 1], G.q === i)).join(""))}${sel("c", "Time left in period", Array.from({length: 20}, (_, i) => 20 - i).map(c => opt(c, c + ":00", G.c === c)).join(""))}</div>
+  return `<div class="bk"><details open data-nv="${Z.k}"><summary><b>Win chance and fair price <em class="ht-t">Testing</em></b><i>Open</i><span>Set the score and clock. Based on past games.</span></summary><div class="bk-b">
+    <div class="ht-o" data-nvo aria-live="polite">${nvOut(G)}</div><div class="lv-n" data-lvn></div>
+    <div class="ht-f nl-f">${sel("t", "Team", G.n.map((n, i) => opt(i, n, G.t === i)).join(""))}${sel("m", "Score", Array.from({length: 17}, (_, i) => i - 8).map(m => opt(m, m < 0 ? "Down " + -m : m ? "Up " + m : "Tied", G.m === m)).join(""))}${sel("q", "Period", [1, 2, 3, 4].map(i => opt(i, i > 3 ? "Overtime" : NVP[i - 1], G.q === i)).join(""))}${sel("c", "Time left in period", Array.from({length: 20}, (_, i) => 20 - i).map(c => opt(c, c + ":00", G.c === c)).join(""))}</div>
     <div class="ht-f">${sel("b", "Bet", opt("ml", "Moneyline, with OT", G.b === "ml") + opt("reg", "Regulation, 60 min", G.b === "reg"))}${sel("gc", "Goalie change", opt("", "None", !G.gc) + [0, 1].map(i => opt(i + "h", `${G.gl[i] ? esc(G.gl[i].split(" ").slice(1).join(" ") || G.gl[i]) : G.n[i] + " goalie"} hurt`, G.gc === i + "h") + opt(i + "p", `${G.gl[i] ? esc(G.gl[i].split(" ").slice(1).join(" ") || G.gl[i]) : G.n[i] + " goalie"} pulled (3+ goals)`, G.gc === i + "p")).join(""))}<label class="w">Live price<span><select data-nvf="g" aria-label="Plus or minus">${opt("-", "−", G.g === "-")}${opt("+", "+", G.g === "+")}</select><input data-nvf="a" inputmode="numeric" autocomplete="off" placeholder="Number" value="${esc(G.a)}" aria-label="Live price number"></span></label></div>
-    <div class="ht-o" data-nvo aria-live="polite">${nvOut(G)}</div>
+    <div class="lv-c" data-nvk aria-live="polite">${nvOut(G, 1)}</div>
     <h4>If they fall behind</h4>
     <div data-nvb>${nvBehind(G) + nvTeam(G)}</div>
     <h4>Every score at that time</h4><p>"Wins in regulation" is the 60-minute bet, where a game that reaches overtime counts as a tie. "Win chance" includes overtime and the shootout, like a normal moneyline.</p>
     <div data-nvt>${nvTable(G)}</div>
+    <div class="bk-ev"><b>What a live price tells you:</b> how often the bet has to win for you to break even.</div>
     <div class="bk-ev"><b>The book's cut:</b> it's already inside the price, so a price can look slightly high for both teams at once. "As a price" above has no cut in it.</div>
     <div class="bk-ev"><b>The starting goalie leaves:</b> hurt and pulled are different. We found 214 games since 2014 where the starter left with no more than one goal against and stayed out. The backup allowed 322 goals against 318 expected, so there's no change to make. After a goalie was pulled with three or more against (1,726 games), the other team kept scoring about 12% more than the score and clock would suggest. We can't tell how much of that is the backup and how much is a team having a bad night. Those teams won 9% of the time.</div>
     <div class="bk-ev j"><b>Not in these numbers:</b> a power play under way, injuries to skaters, and how the period has looked. A power play moves a live price right away.</div>
@@ -2256,7 +2267,8 @@ function nvBoard(L) {
 }
 document.addEventListener("input", e => { const f = e.target.dataset && e.target.dataset.nvf, el = f && e.target.closest("[data-nv]"); if (!el) return; const G = NVG[el.dataset.nv]; let v = e.target.value;
   if (f === "a") { const s = v.match(/[-−+]/); if (s) { G.g = s[0] === "+" ? "+" : "-"; el.querySelector('[data-nvf="g"]').value = G.g; } v = v.replace(/\D/g, "").slice(0, 5); if (v !== e.target.value) e.target.value = v; }
-  G[f] = "agb".includes(f) || f === "gc" ? v : +v; if (f === "t") el.querySelector("[data-nvb]").innerHTML = nvBehind(G) + nvTeam(G); if ("tqcm".includes(f) || f === "gc") el.querySelector("[data-nvt]").innerHTML = nvTable(G); el.querySelector("[data-nvo]").innerHTML = nvOut(G); });
+  if (f === "t" && +v !== G.t) { G.m = -G.m; el.querySelector('[data-nvf="m"]').value = G.m; }     // same game, other side
+  G[f] = "agb".includes(f) || f === "gc" ? v : +v; if (f === "t") el.querySelector("[data-nvb]").innerHTML = nvBehind(G) + nvTeam(G); if ("tqcm".includes(f) || f === "gc") el.querySelector("[data-nvt]").innerHTML = nvTable(G); el.querySelector("[data-nvo]").innerHTML = nvOut(G); el.querySelector("[data-nvk]").innerHTML = nvOut(G, 1); });
 
 // ---- NHL Model tab (Dec 26 2026). Team, goalie and skater numbers from NHT (build.py); lines, injuries and starters from this page's own data, so they stay current.
 const nmFl = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -2788,10 +2800,13 @@ function lvForm(k) { const g = lvGame(k), G = lvFill(k), nm = [esc(g.away.name),
     ${lvFeed(k) ? G.touched ? `<button class="lv-b" data-lvfeed>Use the live score</button>` : `<p class="lv-s">Filled in from the live score. Change anything to set your own.</p>` : ""}
     <fieldset class="lv-i"><legend>Hurt and out for the rest of the game</legend>${[0, 1].map(i => `<div><b>${nm[i]}</b>${LVK.map(([c, l]) => { const n = lvNames(k, i)[c]; return `<label><input type="checkbox" data-lvo="${i}${c}"${G.out.includes(i + c) ? " checked" : ""}><span>${n ? esc(n) : l[0].toUpperCase() + l.slice(1)}<small>${n ? l : ""}</small></span></label>`; }).join("")}</div>`).join("")}</fieldset>`; }
 function lvSay(k) { const G = lvState(k), g = lvGame(k), st = lvSt(G), [a, h] = st.s, n = [g.away.name, g.home.name], tm = st.t >= 3600 ? "at kickoff" : `with ${lvN(G.m)}:${String(Math.min(59, lvN(G.c))).padStart(2, "0")} left in the ${LVQ[+G.q - 1][1]}`; return (a === h ? `Tied at ${a}` : a > h ? `${n[0]} up ${a}–${h}` : `${n[1]} up ${h}–${a}`) + " " + tm; }
-function lvOut(k) { const G = lvState(k), g = lvGame(k), I = lvI(k), st = lvSt(G), nm = [g.away.name, g.home.name], N = 6000, p = lvWin(I, st, G.out, N), P = [p, 1 - p], inj = G.out.length; let x = "";
+function lvOut(k) { const G = lvState(k), g = lvGame(k), I = lvI(k), st = lvSt(G), nm = [g.away.name, g.home.name], N = 6000, p = lvWin(I, st, G.out, N), P = [p, 1 - p], inj = G.out.length;
+  return `<div class="lv-w"><div style="width:${100 * P[0]}%"></div></div><div class="lv-p">${[0, 1].map(i => `<div><small>${esc(nm[i])}</small><b>${lvPc(P[i])}</b><span>fair price ${lvFair(P[i])}</span></div>`).join("")}</div>`; }
+// under the form, so ticking a player never moves the form
+function lvInj(k) { const G = lvState(k), g = lvGame(k), I = lvI(k), st = lvSt(G), nm = [g.away.name, g.home.name], N = 6000, inj = G.out.length; let x = "";
   if (inj) { const z = lvWin(I, st, [], N), T = [...new Set(G.out.map(o => +o[0]))], q = T.length === 1 ? [lvWin(I, st, G.out, N, 7, "lo"), lvWin(I, st, G.out, N, 7, "hi")].map(v => T[0] ? 1 - v : v).sort((a, b) => a - b) : null, t = T[0], mn = t ? 1 - z : z;
     x = `<p>${T.length === 1 ? `Without the injur${inj > 1 ? "ies" : "y"}, the ${esc(nm[t])} would be at <b>${lvPc(mn)}</b>, a fair price of ${lvFair(mn)}. ${q[1] - q[0] >= .02 ? `The size of the drop is uncertain: their real chance could be anywhere from ${lvPc(q[0])} to ${lvPc(q[1])}.` : ""}` : `Without the injuries, the ${esc(nm[0])} would be at <b>${lvPc(z)}</b> and the ${esc(nm[1])} at <b>${lvPc(1 - z)}</b>.`}</p>`; }
-  return `<div class="lv-w"><div style="width:${100 * P[0]}%"></div></div><div class="lv-p">${[0, 1].map(i => `<div><small>${esc(nm[i])}</small><b>${lvPc(P[i])}</b><span>fair price ${lvFair(P[i])}</span></div>`).join("")}</div><p class="lv-s">${esc(lvSay(k))}${inj ? `, without ${esc(G.out.map(o => lvWhoN(k, o)).join(", "))}` : ""}.</p>${x}`; }
+  return `<p class="lv-s">${esc(lvSay(k))}${inj ? `, without ${esc(G.out.map(o => lvWhoN(k, o)).join(", "))}` : ""}.</p>${x}`; }
 function lvCheck(k) { const G = lvState(k), g = lvGame(k), nm = [g.away.name, g.home.name][G.t], n = lvN(G.a); if (!(n >= 100)) return `<p class="d">Moneylines start at 100. Enter the live number from your sportsbook.</p>`;
   const w = lvWin(lvI(k), lvSt(G), G.out, 6000), p = G.t ? 1 - w : w, q = G.g === "-" ? n / (n + 100) : 100 / (n + 100), d = Math.round(100 * Math.abs(q - p)), pt = d === 1 ? "1 point" : d + " points", wd = G.out.length ? 6 : 4;
   return `<p><b>${G.g === "-" ? "−" : "+"}${n} needs the ${esc(nm)} to win ${Math.round(1000 * q) / 10}% of the time to break even. Our number is ${lvPc(p)}.</b> ${d <= wd ? `That's a gap of ${pt}, too small to call a difference.` : q > p ? `The price asks for ${pt} more than our number.` : `The price asks for ${pt} less than our number. Check the news first: the sportsbook may know something this doesn't.`}</p>`; }
@@ -2802,8 +2817,8 @@ function lvAhead(k) { const G = lvState(k), g = lvGame(k), I = lvI(k), i = G.t, 
   return `<table><thead><tr><th>${esc(nm[i])}</th><th>Nobody hurt</th>${[0, 1].map(j => `<th>${esc(lvNames(k, j).qb || nm[j] + " quarterback")} out</th>`).join("")}</tr></thead><tbody>${[-14, -10, -7, -3, 0, 3, 7, 10, 14].map(m => { const f = ch(m); return `<tr><td class="n">${m < 0 ? "Down " + -m : m ? "Up " + m : "Tied"}</td>${lvCell(f([]))}${lvCell(f(["0qb"]))}${lvCell(f(["1qb"]))}</tr>`; }).join("")}</tbody></table>`; }
 const LVMO = [["2700", "After the 1st quarter"], ["1800", "At halftime"], ["900", "After the 3rd quarter"], ["420", "7 minutes left"]];
 function lvLive(g) { const k = g.away.ab + "@" + g.home.ab; if (!lvI(k)) return ""; const G = lvFill(k), op = (v, l, on) => `<option value="${v}"${on ? " selected" : ""}>${l}</option>`, nm = [g.away.name, g.home.name];
-  return `<div class="bk"><details open class="lv" data-lv="${k}"><summary><b>Win chance and fair price <em class="ht-t">Testing</em></b><i>Open</i><span>Set the score, the clock and any injury. See each team's chance from there.</span></summary><div class="bk-b">
-    <div data-lvform>${lvForm(k)}</div><div data-lvout aria-live="polite"></div>
+  return `<div class="bk"><details open class="lv" data-lv="${k}"><summary><b>Win chance and fair price <em class="ht-t">Testing</em></b><i>Open</i><span>Set the score and clock. It plays out the rest.</span></summary><div class="bk-b">
+    <div data-lvout aria-live="polite"></div><div data-lvform>${lvForm(k)}</div><div data-lvinj aria-live="polite"></div>
     <button class="lv-b" data-lvsim>Play out the rest and see box scores</button>
     <h4>Check a live price</h4><div class="lv-f"><label>Team<select data-lvf="t">${nm.map((n, i) => op(i, esc(n), G.t === i)).join("")}</select></label><div class="lv-t"><span class="lb">Live moneyline</span><div><select data-lvf="g" aria-label="Plus or minus">${op("-", "−", G.g === "-")}${op("+", "+", G.g === "+")}</select><input data-lvf="a" inputmode="numeric" autocomplete="off" maxlength="5" value="${esc(G.a)}" aria-label="Live moneyline number"></div></div></div><div data-lvchk aria-live="polite"></div>
     <details class="lv-d" data-lvd="next"><summary>What the next score would do to the price</summary><div></div></details>
@@ -2811,18 +2826,26 @@ function lvLive(g) { const k = g.away.ab + "@" + g.home.ab; if (!lvI(k)) return 
     <details class="lv-d"><summary>How this works and what it doesn't know</summary><p>A fair price is the win chance written as a moneyline, with no sportsbook cut in it. It's a number to compare with, not a suggestion to bet.</p><p>The rest of the game is played thousands of times, drive by drive, starting from the pregame spread and total. On 1,082 games since 2023 its win chances were within 4 points of what happened in every group, and close to a well-known public win chance model.</p>
     <p><b>Quarterback hurt:</b> in 208 games since 2013 where the starter left and didn't return, the team did about 4 points worse than expected per full game, somewhere between 1 and 7. We use 3.4. On 73 of those games since 2023, adding this brought our win chance closer to the real results.</p><p><b>Top receiver hurt:</b> about 2 points per full game (125 cases). <b>Top runner hurt:</b> close to nothing (102 cases). For both, the real effect could be zero.</p>
     <p><b>Not in it:</b> down and distance, timeouts, weather changes, how good this backup is, and other injuries. We have no record of past live prices, so this can't show that betting any price makes money. Information only.</p></div></details></details></div>`; }
-const lvDraw = (el, what) => { const k = el.dataset.lv, set = (s, f) => { const n = el.querySelector(s); if (n) n.innerHTML = f(k); }; if (what !== "price") { lvSync(el); set("[data-lvout]", lvOut); } set("[data-lvchk]", lvCheck); for (const [n, f] of [["next", lvNext], ["ahead", lvAhead]]) { const d = el.querySelector(`[data-lvd="${n}"]`); if (d && d.open && (what !== "price" || n === "ahead")) d.lastElementChild.innerHTML = f(k); } el.dataset.done = 1; };
+const lvDraw = (el, what) => { const k = el.dataset.lv, set = (s, f) => { const n = el.querySelector(s); if (n) n.innerHTML = f(k); }; if (what !== "price") { lvSync(el); set("[data-lvout]", lvOut); set("[data-lvinj]", lvInj); } set("[data-lvchk]", lvCheck); for (const [n, f] of [["next", lvNext], ["ahead", lvAhead]]) { const d = el.querySelector(`[data-lvd="${n}"]`); if (d && d.open && (what !== "price" || n === "ahead")) d.lastElementChild.innerHTML = f(k); } el.dataset.done = 1; };
 let lvTm = 0; const lvPend = new Map(), lvSoon = (el, what) => { if (lvPend.get(el) !== "form") lvPend.set(el, what); clearTimeout(lvTm); lvTm = setTimeout(() => { const P = [...lvPend]; lvPend.clear(); P.forEach(([x, w]) => lvDraw(x, w)); }, what === "form" ? 250 : 30); };     // a price edit must not cancel a pending full redraw
 // Web copy: until the reader changes something, an open tool follows the live score.
 const lvSync = el => { const k = el.dataset.lv, G = lvState(k), f = !G.touched && lvFeed(k), h = el.querySelector("[data-lvform]"); if (!f || !h || h.contains(document.activeElement)) return false; const same = G.fed && Object.keys(f).every(x => String(f[x]) === String(G[x])); if (same && h.querySelector(".lv-f + .lv-s")) return false; h.innerHTML = lvForm(k); return true; };
 setInterval(() => { if (window.OVRVW_LS && !document.hidden) document.querySelectorAll("details.lv[open]").forEach(el => { if (el.offsetParent && lvSync(el)) lvDraw(el); }); }, 5000);
-// Same for the NBA and NHL live sections (nbalive/panel.js, nhlcards/live.js): set their menus from the live score until the reader changes one.
-let lvAuto = false; const lvFill2 = () => { const S = window.OVRVW_LS; if (S && !document.hidden) for (const [lg, at, fa, st, C] of [["nba", "nl", "nlf", NLG, 12], ["nhl", "nv", "nvf", NVG, 20]]) document.querySelectorAll(`details[data-${at}][open]`).forEach(el => { if (!el.offsetParent || el.dataset.own || el.contains(document.activeElement) && document.activeElement.tagName !== "SUMMARY") return;
-  const k = el.dataset[at], G = st[k], x = S[lg] && S[lg].games.find(g => g.state === "in" && g.away.ab + "@" + g.home.ab === k); if (!G || !x) return; const m = /^[QP](\d) (\d+):(\d+)/.exec(x.status), e = /^End [QP](\d)/.exec(x.status), h = x.status === "Halftime", N = C === 12 ? 4 : 3, q = h ? 3 : m ? +m[1] : e ? +e[1] + 1 : 0; if (!q || q > N) return;
-  const mar = (lvN(x.away.score) - lvN(x.home.score)) * (G.ab[G.t] === x.away.ab ? 1 : -1), c = m ? Math.min(C, Math.max(1, Math.round(+m[2] + +m[3] / 60))) : C; for (const [f, v] of [["q", q], ["c", c], ["m", mar]]) { const s = el.querySelector(`[data-${fa}="${f}"]`); if (s && s.value !== String(v) && [...s.options].some(o => o.value === String(v))) { s.value = v; lvAuto = true; s.dispatchEvent(new Event("input", {bubbles: true})); lvAuto = false; } } }); };
+// Same for the NBA and NHL tools (nbalive/panel.js, nhlcards/live.js): their menus follow the live score until the reader changes one. data-lvn says where the numbers come from.
+let lvAuto = false; const lvFill2 = () => { const S = window.OVRVW_LS; if (S && !document.hidden) for (const [lg, at, fa, st] of [["nba", "nl", "nlf", NLG], ["nhl", "nv", "nvf", NVG]]) document.querySelectorAll(`details[data-${at}][open]`).forEach(el => { if (!el.offsetParent) return;
+  const k = el.dataset[at], G = st[k], x = S[lg] && S[lg].games.find(g => g.away.ab + "@" + g.home.ab === k), N = lg === "nba" ? 4 : 3, C = lg === "nba" ? 12 : 20, n = el.querySelector("[data-lvn]"); if (!G || !n) return;
+  const say = h => { if (n._h !== h) { n.innerHTML = h; n._h = h; } }, sc = x && !x.noScore ? `${esc(x.away.ab)} ${esc(x.away.score)}, ${esc(x.home.ab)} ${esc(x.home.score)}` : ""; if (!x || !sc) return say("");
+  if (x.state === "post") return say(`<p>Final: ${sc}. Set any score and time to look back.</p>`); if (x.state !== "in") return say("");
+  const m = /^[QP](\d) (?:(\d+):)?(\d+)/.exec(x.status), e = /^End [QP](\d)/.exec(x.status), ot = lg === "nhl" && /^OT/.test(x.status), q = x.status === "Halftime" ? 3 : m ? +m[1] : e ? +e[1] + 1 : ot ? 4 : 0, live = `${sc}, ${esc(x.status)}`;
+  if (!q || q > 4 || lg === "nhl" && q === 4 && !ot && !e) return say(`<p>Live: ${live}. This tool stops at the end of ${lg === "nba" ? "the 4th quarter" : "overtime"}.</p>`);
+  if (G.own) return say(`<button class="lv-b" data-lvlive>Use the live score: ${live}</button>`); say(`<p><b>Live:</b> ${live}</p>`);
+  const A = document.activeElement; if (A && el.contains(A) && ["q", "c", "m"].includes(A.dataset[fa])) return;     // never change a menu the reader has open
+  const M = lg === "nba" ? 40 : 8, mar = q > N ? 0 : Math.max(-M, Math.min(M, (lvN(x.away.score) - lvN(x.home.score)) * (G.ab[G.t] === x.away.ab ? 1 : -1))), c = m ? Math.min(C, Math.max(1, Math.round(+(m[2] || 0) + +m[3] / 60))) : C;
+  for (const [f, v] of [["q", q], ["c", c], ["m", mar]]) { const s = el.querySelector(`[data-${fa}="${f}"]`); if (s && s.value !== String(v)) { s.value = v; lvAuto = true; s.dispatchEvent(new Event("input", {bubbles: true})); lvAuto = false; } } }); };
 setInterval(lvFill2, 3000);
-document.addEventListener("input", e => { const el = !lvAuto && e.target.closest("[data-nl],[data-nv]"), d = e.target.dataset; if (el && ["q", "c", "m"].includes(d.nlf || d.nvf)) el.dataset.own = 1; });
-const lvScan = () => document.querySelectorAll("details.lv[open]:not([data-done])").forEach(el => { if (el.offsetParent) lvDraw(el); });
+document.addEventListener("input", e => { const el = !lvAuto && e.target.closest("[data-nl],[data-nv]"), d = e.target.dataset; if (el && ["q", "c", "m"].includes(d.nlf || d.nvf)) { (el.dataset.nl ? NLG[el.dataset.nl] : NVG[el.dataset.nv]).own = 1; if (window.OVRVW_LS) lvFill2(); } });
+document.addEventListener("click", e => { const b = e.target.closest("[data-lvlive]"), el = b && b.closest("[data-nl],[data-nv]"); if (!el) return; (el.dataset.nl ? NLG[el.dataset.nl] : NVG[el.dataset.nv]).own = 0; b.blur(); lvFill2(); });
+const lvScan = () => document.querySelectorAll("details.lv[open]:not([data-done])").forEach(el => { if (el.offsetParent) lvDraw(el); }) || lvFill2();
 new MutationObserver(() => { clearTimeout(lvScan.t); lvScan.t = setTimeout(lvScan, 60); }).observe(document.documentElement, {childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class", "open"]});
 document.addEventListener("toggle", e => { const el = e.target.closest && e.target.closest("details.lv"); if (el && e.target.open && (e.target === el || e.target.dataset.lvd)) lvSoon(el, e.target.dataset.lvd === "ahead" ? "price" : "form"); }, true);
 function lvInput(e) { const f = e.target.dataset && e.target.dataset.lvf, o = e.target.dataset && e.target.dataset.lvo; if (!f && !o) return; const el = e.target.closest("[data-lv]"); if (!el) return; const k = el.dataset.lv, G = lvState(k), sim = el.id === "smlf"; let v = e.target.value; if (e.target.tagName === "INPUT" && f) { v = v.replace(/\D/g, ""); if (v !== e.target.value) e.target.value = v; }
@@ -2914,7 +2937,7 @@ function smProp() { const S = SIMU.st, {d} = smCur(), p = smFind(), b = smBase(S
 // ---- Game Simulator: Pre-game and In-game, on the tab and inside every NFL, NHL and NBA card (Ryan, Dec 28 2026). See README.md.
 // In-game: the NFL one plays out the rest of the game. The NHL and NBA ones work out a chance from past games, so their copy must not say they simulate it.
 const GSM = {m: "", g: null, card: {}}, GSL = [["nfl", "NFL"], ["nhl", "NHL"], ["nba", "NBA"]];
-const GSIN = {nfl: "Set the score, the clock and any injury. It plays out the rest of the game thousands of times.", nhl: "Set the score and the clock. It works out each team's chance from how past games went.", nba: "Set the score, the clock and any star who is out. It works out each team's chance from how past games went."};
+const GSIN = {nfl: "Set the score and clock. It plays out the rest.", nhl: "Set the score and clock. Based on past games.", nba: "Set the score and clock. Based on past games."};
 const gsKey = g => g.away.ab + "@" + g.home.ab, gsTool = (lg, g) => lg === "nfl" ? lvLive(g) + htLive(g) : lg === "nhl" ? nvHTML(g) : nlHTML(g);
 const gsSw = (m, at) => `<div class="gs-sw" role="group" aria-label="Which simulator">${[["pre", "Pre-game", "Before it starts"], ["in", "In-game", "Once it's on"]].map(x => `<button ${at(x[0])} aria-pressed="${m === x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join("")}</div>`;
 // nothing opens by itself: first the reader chooses Pre-game or In-game
@@ -2922,9 +2945,11 @@ const gsPick = (at, inD) => `<div class="gs-c big">${[["pre", "Pre-game simulato
 // inside a game card: two buttons at the top, and a Simulator section with the same two choices
 const gsCall = (lg, id, html) => html ? `<div class="gs-c">${[["pre", "Pre-game simulator", "Play this game before it starts."], ["in", "In-game simulator", lg === "nfl" ? "Play out the rest from any score." : "Each team's chance from any score."]].map(x => `<button data-gsgo="${id}|${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join("")}</div>` : "";
 const gsPanel = (lg, g, id) => { const T = GSIN[lg] && gsTool(lg, g); if (!T) return ""; const m = GSM.card[id] || "", at = x => `data-gsset="${id}|${x}"`;
-  return `<div class="gs" data-gs="${id}" data-lg="${lg}" data-k="${gsKey(g)}"><div data-gsp=""${m ? " hidden" : ""}>${gsPick(at, GSIN[lg])}</div><div data-gsw${m ? "" : " hidden"}>${gsSw(m, at)}</div><div data-gsp="pre"${m === "pre" ? "" : " hidden"}></div><div data-gsp="in"${m === "in" ? "" : " hidden"}><p class="gs-d">${GSIN[lg]}</p>${T}</div></div>`; };
+  return `<div class="gs" data-gs="${id}" data-lg="${lg}" data-k="${gsKey(g)}"><div data-gsp=""${m ? " hidden" : ""}>${gsPick(at, GSIN[lg])}</div><div data-gsw${m ? "" : " hidden"}>${gsSw(m, at)}</div><div data-gsp="pre"${m === "pre" ? "" : " hidden"}></div><div data-gsp="in"${m === "in" ? "" : " hidden"}>${T}</div></div>`; };
 // the Live section keeps everything else and points to the in-game simulator
 const gsLive = (lg, g, id, html) => { const T = GSIN[lg] && gsTool(lg, g); return T ? `<div class="gs-c one"><button data-gsgo="${id}|in"><b>In-game simulator</b><span>${GSIN[lg]}</span></button></div>` + html.split(T).join("") : html; };
+// the logo, the tab strip and (on sport tabs) the filter bar stay pinned at the top: scroll so that el starts right under them
+const gsTop = (el, smooth) => { const h = [".ly-brand", ".ly-top", ".bar"].reduce((a, s) => a + ((document.querySelector(s) || {}).offsetHeight || 0), 0); scrollTo({top: el.getBoundingClientRect().top + scrollY - h - 8, behavior: smooth ? "smooth" : "instant"}); };
 function gsShow(id) {
   const w = document.querySelector(`[data-gs="${id}"]`); if (!w || !w.offsetParent) return; const m = GSM.card[id] || "", pre = w.querySelector('[data-gsp="pre"]');
   w.querySelectorAll(".gs-sw button").forEach(b => b.setAttribute("aria-pressed", b.dataset.gsset === id + "|" + m)); w.querySelectorAll("[data-gsp]").forEach(p => p.hidden = p.dataset.gsp !== m); w.querySelector("[data-gsw]").hidden = !m;
@@ -2939,9 +2964,9 @@ document.addEventListener("click", e => { const b = e.target.closest('[data-htgo
   if (e.isTrusted && e.target.closest('.tab[data-l="sim"]')) { GSM.m = ""; GSM.g = null; SIMU.st.lv = false; SIMU.live = null; } }, true);
 document.addEventListener("click", e => { const t = s => e.target.closest(s); let b;
   if (b = t("[data-gsset]")) { const [id, m] = b.dataset.gsset.split("|"); GSM.card[id] = m; gsShow(id); return; }
-  if (b = t("[data-gsgo]")) { const [id, m] = b.dataset.gsgo.split("|"); GSM.card[id] = m; OPEN[id] = "sim"; paintRow(id); document.querySelector(`[data-gs="${id}"]`).scrollIntoView({behavior: "smooth", block: "start"}); return; }
+  if (b = t("[data-gsgo]")) { const [id, m] = b.dataset.gsgo.split("|"); GSM.card[id] = m; OPEN[id] = "sim"; paintRow(id); gsTop(document.querySelector(`[data-gs="${id}"]`), true); return; }
   if (b = t("[data-gsm]")) { GSM.m = b.dataset.gsm; GSM.g = null; SIMU.st.lv = false; SIMU.live = null; render(); scrollTo({top: 0, behavior: "instant"}); return; }
-  if (b = t("[data-gsg]")) { const k = b.dataset.gsg; if (SIMU.st.lv) { SIMU.st.lv = false; SIMU.live = null; } GSM.g = k || null; render(); scrollTo({top: 0, behavior: "instant"}); } });
+  if (b = t("[data-gsg]")) { const k = b.dataset.gsg; if (SIMU.st.lv) { SIMU.st.lv = false; SIMU.live = null; } GSM.g = k || null; render(); const h = k && document.querySelector(".gs-h"); h ? gsTop(h) : scrollTo({top: 0, behavior: "instant"}); } });
 // the tab
 function renderSim() { const S = SIMU.st, m = GSM.m, all = GSL.map(([lg, n]) => [lg, n, (DATA.leagues[lg].games || []).filter(g => gsTool(lg, g))]);
   $("tally").textContent = ""; $("games").classList.remove("rows");
@@ -2950,7 +2975,7 @@ function renderSim() { const S = SIMU.st, m = GSM.m, all = GSL.map(([lg, n]) => 
   if (m === "pre") { S.lv = false; return smUI(B, false, true); }
   if (S.lv && S.sp === "NFL") { B.innerHTML = `<button class="lv-b" data-gsg="${S.want || SIMU.D.NFL && SIMU.D.NFL.games[S.g].id ? "nfl|" + esc(S.want || SIMU.D.NFL.games[S.g].id) : ""}">‹ Back to win chance and fair price</button><div id="gsn"></div>`; return smUI($("gsn"), true, true); }
   const [lg, k] = (GSM.g || "").split("|"), L = all.find(x => x[0] === lg), g = L && L[2].find(x => gsKey(x) === k);
-  B.innerHTML = g ? `<button class="lv-b gs-bk" data-gsg="">‹ All games</button><h2 class="gs-t">${esc(g.away.name)} at ${esc(g.home.name)}</h2><p class="gs-d">${GSIN[lg]}</p>${gsTool(lg, g)}`
+  B.innerHTML = g ? `<div class="gs-h"><button class="lv-b gs-bk" data-gsg="">‹ All games</button><h2 class="gs-t">${esc(g.away.name)} at ${esc(g.home.name)}</h2></div>${gsTool(lg, g)}`
     : all.map(([l, n, G]) => G.length ? `<h2 class="gs-t">${n}</h2><p class="gs-d">${GSIN[l]}</p><div class="gs-l">${G.map(x => `<button data-gsg="${l}|${esc(gsKey(x))}"><span><b>${esc(x.away.name)} at ${esc(x.home.name)}</b><small>${esc(x.time)}</small></span><i aria-hidden="true">›</i></button>`).join("")}</div>` : "").join("") || `<p class="gs-d">No games with a posted line right now.</p>`; }
 /*SIM-END*/
 /*PRAC-START*/
@@ -3617,7 +3642,8 @@ $("key").innerHTML = Object.values(ST).map(s => `<span style="--c:${s.c}"><i></i
   const today = () => etDay(new Date(Date.now() - 6 * 60 * MIN));      // the sports day turns over at 6 AM ET, so late games stay up overnight
   const box = document.getElementById("ls"), strip = box.querySelector(".ls-s"), info = box.querySelector(".ls-h span"), board = document.getElementById("games"), tabs = document.getElementById("tabs");
   const tab = () => (tabs.querySelector('[aria-selected="true"]') || {dataset: {}}).dataset.l;
-  const wanted = () => { const t = tab(); return t === "home" ? LGS : LGS.includes(t) ? [t] : []; };
+  const wanted = () => TABS(tab()), polled = () => tab() === "sim" ? ["nfl", "nba", "nhl"] : wanted();      // the in-game simulator follows the scores too, without the strip
+  const TABS =  t => t === "home" ? LGS : LGS.includes(t) ? [t] : [];
 
   // ask again every 30 s only while a game in that league is on; otherwise wait for the next start
   const wait = G => {
@@ -3638,7 +3664,7 @@ $("key").innerHTML = Object.values(ST).map(s => `<span style="--c:${s.c}"><i></i
   function plan() {
     clearTimeout(timer); if (document.hidden) return;                 // nothing is requested while the page is in the background
     const due = [];
-    wanted().forEach(lg => { const s = S[lg]; if (s.day && s.day !== today()) s.next = 0; if (s.busy) return; if (s.next <= Date.now()) load(lg); else due.push(s.next); });
+    polled().forEach(lg => { const s = S[lg]; if (s.day && s.day !== today()) s.next = 0; if (s.busy) return; if (s.next <= Date.now()) load(lg); else due.push(s.next); });
     if (due.length) timer = setTimeout(plan, Math.max(SEC, Math.min(...due) - Date.now()));
   }
 
